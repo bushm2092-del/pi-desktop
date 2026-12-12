@@ -152,7 +152,6 @@ export function RightPanel({
           label={t`Resize split view`}
           controls={rightPanelId}
           sizing={sizing}
-          showGuide={false}
         />
       ) : null}
       <DiscardFileDialog

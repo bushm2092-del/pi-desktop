@@ -1,0 +1,35 @@
+.gradient::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--guide-origin) - 40%),
+    var(--color-text) var(--guide-origin),
+    transparent calc(var(--guide-origin) + 40%)
+  );
+  transform-origin: center var(--guide-origin);
+  transform: scaleY(0.7);
+  transition: opacity 120ms ease, transform 180ms ease-out;
+}
+
+@media (hover: hover) {
+  .gradient:hover::after {
+    opacity: 0.32;
+  }
+}
+
+.gradient[data-resize-dragging]::after {
+  opacity: 0.5;
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient::after {
+    transition: none;
+  }
+}
