@@ -55,7 +55,7 @@ function ThreadTreeRow({
         useWorkspaceStore.getState().openThread(panelOwner);
         useRightPanelStore.getState().openSideChat(panelOwner, thread.id);
       } : undefined}
-      leading={children?.length ? (
+      trailing={children?.length ? (
         <IconButton
           size="2xs"
           className="ms-1 shrink-0"

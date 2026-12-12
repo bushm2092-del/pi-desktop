@@ -18,14 +18,14 @@ export function ThreadItem({
   thread,
   nested,
   className,
-  leading,
+  trailing,
   onOpen,
   selected,
 }: {
   thread: ListedThread;
   nested?: boolean;
   className?: string;
-  leading?: ReactNode;
+  trailing?: ReactNode;
   onOpen?: () => void;
   selected?: boolean;
 }) {
@@ -54,7 +54,6 @@ export function ThreadItem({
         className={cn("group sidebar-item flex h-(--height-token-row) items-center pe-1.5", styles.row)}
         data-selected={active ? "true" : undefined}
       >
-        {leading}
         <button
           type="button"
           aria-current={active ? "page" : undefined}
@@ -102,6 +101,7 @@ export function ThreadItem({
           />
           <ThreadActionsMenu thread={thread} />
         </div>
+        {trailing}
       </div>
       {error ? (
         <p role="alert" className="px-2 text-xs text-(--color-text-danger)">
