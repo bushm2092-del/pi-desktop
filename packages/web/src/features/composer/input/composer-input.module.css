@@ -1,0 +1,31 @@
+.input :global(.cm-editor) {
+  max-height: 25dvh;
+}
+
+.input :global(.cm-editor.cm-focused) {
+  outline: none;
+}
+
+.input :global(.cm-editor .cm-scroller) {
+  font: inherit;
+  line-height: 1.35;
+}
+
+.input :global(.cm-editor .cm-content) {
+  min-height: calc(var(--spacing) * 10);
+  padding: 0 calc(var(--spacing) * 3);
+  color: var(--color-text);
+  caret-color: currentColor;
+}
+
+.input :global(.cm-editor .cm-line) {
+  padding: 0;
+}
+
+.input :global(.cm-editor .cm-placeholder) {
+  color: var(--color-text-tertiary);
+}
+
+.input :global(.cm-editor > .cm-scroller > .cm-selectionLayer .cm-selectionBackground) {
+  background-color: var(--color-background-text-selection);
+}

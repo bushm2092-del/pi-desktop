@@ -1,0 +1,7 @@
+/* 菜单与下拉浮层的尺寸、阴影令牌。 */
+@layer theme {
+  :where(:root, [data-theme]) {
+    --shadow-dropdown-overlay: var(--shadow-xl-spread);
+    --dropdown-overlay-ring-width: 0.5px;
+  }
+}

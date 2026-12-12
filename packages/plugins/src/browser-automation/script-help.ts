@@ -1,0 +1,82 @@
+export const browserSignatures = [
+  "profiles()",
+  "listTaskSpaces()",
+  "taskSpace(nameOrId, options?)",
+  "takeOverTaskSpace(spaceId)",
+  "claimTaskSpace(spaceId)",
+  "task.page(label)",
+  "task.userPage()",
+  "task.pages()",
+  "task.tabs()",
+  "task.newPage()",
+  "task.adopt(page, options?)",
+  "task.release(label)",
+  "task.waitForControl()",
+  "task.handOff()",
+  "task.finish({keep})",
+  "task.cdp(method, params?)",
+  "page.url()",
+  "page.title()",
+  "page.info()",
+  "page.snapshot(options?)",
+  "page.screenshot(options?)",
+  "page.goto(url, options?)",
+  "page.reload(options?)",
+  "page.waitForURL(pattern, options?)",
+  "page.waitForEvent(event, options?)",
+  "page.waitForSelector(selector, options?)",
+  "page.waitForLoadState(state?, options?)",
+  "page.waitForFunction(fnOrString, argument?, options?)",
+  "page.waitForTimeout(milliseconds)",
+  "page.click(selector, options?)",
+  "page.dblclick(selector, options?)",
+  "page.hover(selector, options?)",
+  "page.dragAndDrop(source, target, options?)",
+  "page.fill(selector, value, options?)",
+  "page.selectOption(selector, values, options?)",
+  "page.focus(selector, options?)",
+  "page.press(selector, key, options?)",
+  "page.setInputFiles(selector, paths)",
+  "page.waitForFileChooser(options?)",
+  "fileChooser.isMultiple()",
+  "fileChooser.setFiles(paths)",
+  "page.close()",
+  "page.acceptDialog(promptText?)",
+  "page.dismissDialog()",
+  "page.evaluate(fnOrString, argument?)",
+  "page.fetch(url, options?)",
+  "page.cdp(method, params?, options?)",
+  "page.events()",
+  "page.mouse.click(x, y, options?)",
+  "page.mouse.move(x, y, options?)",
+  "page.mouse.down(options?)",
+  "page.mouse.up(options?)",
+  "page.mouse.wheel(deltaX, deltaY)",
+  "page.keyboard.down(key)",
+  "page.keyboard.up(key)",
+  "page.keyboard.press(key, options?)",
+  "page.keyboard.type(text, options?)",
+  "page.keyboard.insertText(text)",
+  "page.keyboard.paste(content)",
+  "download.page()",
+  "download.url()",
+  "download.suggestedFilename()",
+  "download.saveAs(path)",
+  "download.path()",
+  "download.failure()",
+  "download.cancel()",
+  "download.delete()",
+];
+
+export const browserHelp = `
+function help(topic) {
+  const entries = ${JSON.stringify(browserSignatures)}.filter(signature => {
+    const name = signature.split("(")[0];
+    return !topic || name === topic || name.startsWith(topic + ".");
+  });
+  if (!entries.length) throw new Error("Unknown browser API: " + topic);
+  const guide = entries.join("\\n");
+  text(guide);
+  return guide;
+}
+`;

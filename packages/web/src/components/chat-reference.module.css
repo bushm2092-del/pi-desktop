@@ -1,0 +1,35 @@
+.reference {
+  display: inline-flex;
+  max-width: calc(100% - 0.2em);
+  align-items: center;
+  gap: 3px;
+  margin-inline: 0.1em;
+  color: var(--color-text-composer-reference);
+  font-weight: var(--font-weight-medium);
+  vertical-align: baseline;
+}
+
+.reference > svg {
+  width: calc(1em + 2px);
+  height: calc(1em + 2px);
+  flex: none;
+  color: inherit;
+}
+
+/* Recolor the file-tree artwork for references, preserving white details such as the TS lettering. */
+.reference[data-reference-kind="file"] > svg [fill^="#"]:not([fill="#fff" i], [fill="#ffffff" i]) {
+  fill: currentColor;
+}
+
+.reference[data-reference-kind="file"] > svg > rect:first-child[stroke] {
+  fill: color-mix(in srgb, currentColor 10%, transparent);
+  stroke: transparent;
+}
+
+.reference > span {
+  /* Use the label's baseline for the inline box. */
+  align-self: baseline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

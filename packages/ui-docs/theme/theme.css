@@ -1,0 +1,16 @@
+@import "@pi-desktop/ui/theme.css";
+@source "../docs";
+@source "../src";
+@source "../../web/src";
+
+:root {
+  --rp-c-brand: var(--color-background-composer-primary);
+}
+
+:root.rp-dark {
+  --rp-c-brand: var(--color-text-info);
+}
+
+.rp-doc-layout__sidebar {
+  overscroll-behavior-y: contain;
+}

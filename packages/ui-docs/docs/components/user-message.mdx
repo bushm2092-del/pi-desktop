@@ -1,0 +1,20 @@
+# User Message 用户消息
+
+展示用户发出的对话内容、Skills 命令、文件引用和图片附件。
+
+悬停或聚焦时显示气泡下方的操作栏。展开操作菜单后，指针移入菜单时操作栏仍保持可见。
+
+## 示例
+
+下方依次展示纯文本、带空格的文件名与图片引用、显式 `/skill:` 命令，以及从历史会话恢复的 Skills 消息。最后一条混合了长文件名、多段正文和实际图片附件，可以切换主题或缩窄窗口观察换行。
+
+预览使用 `PromptReferenceContent`，与会话标题和侧栏共用引用解析及渲染。正文中的图片引用显示文件名和图标。上传的图片通过 `UserMessageBubble` 的 `images` 插槽显示缩略图。
+
+```tsx file="./_user-message.tsx" preview
+```
+
+## 导入方式
+
+```tsx
+import { UserMessageBubble } from "@pi-desktop/ui/components/user-message-bubble";
+```

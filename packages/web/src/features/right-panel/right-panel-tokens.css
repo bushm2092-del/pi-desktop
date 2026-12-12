@@ -1,0 +1,6 @@
+/* 右侧面板查看器的阴影令牌。 */
+@layer theme {
+  :where(:root, [data-theme]) {
+    --shadow-viewer-surface: 0 0 0 1px var(--color-border-subtle), var(--shadow-card);
+  }
+}

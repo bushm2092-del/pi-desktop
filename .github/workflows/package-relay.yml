@@ -1,0 +1,41 @@
+name: Package Relay
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/package-relay.yml"
+      - "scripts/package-relay.mjs"
+      - "packages/relay/**"
+      - "packages/protocol/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.base.json"
+
+permissions:
+  contents: read
+
+jobs:
+  linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm package:relay
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pi-relay-linux-x64
+          path: |
+            release/relay/pi-relay-linux-x64.tar.gz
+            release/relay/pi-relay-linux-x64.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0

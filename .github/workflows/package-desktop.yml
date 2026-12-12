@@ -1,0 +1,139 @@
+name: Package Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "v[0-9]*"
+    paths:
+      - ".github/workflows/package-desktop.yml"
+      - "packages/**"
+      - "scripts/stage-backend.mjs"
+      - "scripts/verify-desktop-package.mjs"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.base.json"
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.platform }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos
+            arch: x64
+            runner: macos-15-intel
+            extension: dmg
+            flags: --mac -c.mac.identity=- -c.mac.hardenedRuntime=false
+          - platform: macos
+            arch: arm64
+            runner: macos-15
+            extension: dmg
+            flags: --mac -c.mac.identity=- -c.mac.hardenedRuntime=false
+          - platform: windows
+            arch: x64
+            runner: windows-2025
+            extension: exe
+            flags: --win
+          - platform: windows
+            arch: arm64
+            runner: windows-11-arm
+            extension: exe
+            flags: --win
+          - platform: linux
+            arch: x64
+            runner: ubuntu-24.04
+            extension: AppImage
+            flags: --linux
+          - platform: linux
+            arch: arm64
+            runner: ubuntu-24.04-arm
+            extension: AppImage
+            flags: --linux
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          architecture: ${{ matrix.arch }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm package:desktop ${{ matrix.flags }} --${{ matrix.arch }}
+      - run: node scripts/verify-desktop-package.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          path: packages/desktop/release/*.${{ matrix.extension }}
+          archive: false
+          if-no-files-found: error
+
+  mobile:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/package-mobile.yml
+    secrets:
+      PI_ANDROID_KEYSTORE_BASE64: ${{ secrets.PI_ANDROID_KEYSTORE_BASE64 }}
+      PI_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.PI_ANDROID_KEYSTORE_PASSWORD }}
+      PI_ANDROID_KEY_ALIAS: ${{ secrets.PI_ANDROID_KEY_ALIAS }}
+      PI_ANDROID_KEY_PASSWORD: ${{ secrets.PI_ANDROID_KEY_PASSWORD }}
+      PI_IOS_CERTIFICATE_BASE64: ${{ secrets.PI_IOS_CERTIFICATE_BASE64 }}
+      PI_IOS_CERTIFICATE_PASSWORD: ${{ secrets.PI_IOS_CERTIFICATE_PASSWORD }}
+      PI_IOS_PROFILE_BASE64: ${{ secrets.PI_IOS_PROFILE_BASE64 }}
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [desktop, mobile]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pi-desktop-*
+          path: installers
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: pi-mobile-*
+          path: installers
+          merge-multiple: true
+      - name: Publish desktop and mobile installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./packages/desktop/package.json").version')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "Tag $GITHUB_REF_NAME must match the desktop version v$version"
+            exit 1
+          fi
+
+          installers=(
+            "installers/pi-desktop-$version-win-x64.exe"
+            "installers/pi-desktop-$version-win-arm64.exe"
+            "installers/pi-desktop-$version-mac-x64.dmg"
+            "installers/pi-desktop-$version-mac-arm64.dmg"
+            "installers/pi-desktop-$version-linux-x86_64.AppImage"
+            "installers/pi-desktop-$version-linux-arm64.AppImage"
+            "installers/pi-mobile-android-arm64.apk"
+            "installers/pi-mobile-ios.ipa"
+          )
+          for installer in "${installers[@]}"; do test -s "$installer"; done
+          gh release create "$GITHUB_REF_NAME" "${installers[@]}" --verify-tag \
+            --title "Pi Desktop $version" --generate-notes \
+            --notes 'Pi Mobile for Android is available as an ARM64 APK. The iOS IPA is signed for App Store Connect and can be distributed through TestFlight or the App Store.'

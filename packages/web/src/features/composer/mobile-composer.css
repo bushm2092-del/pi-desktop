@@ -1,0 +1,79 @@
+html[data-pi-client="mobile"] [data-app-shell-responsive-sidebar="true"] {
+  [data-home-hero] {
+    display: none;
+  }
+
+  [data-composer-dock] {
+    padding-block-end: calc(var(--spacing) * 3);
+  }
+
+  [data-composer-rail] {
+    margin: 0;
+    padding: 0;
+
+    [data-composer-utility-rail] {
+      padding: 0;
+      background: transparent;
+    }
+
+    [data-composer-footer-responsive] {
+      padding-block: 0;
+    }
+
+    button {
+      min-block-size: var(--pi-mobile-control-size);
+    }
+  }
+
+  [data-app-shell-main-surface] [data-composer-utility-bar-variant="home"] {
+    --composer-radius: var(--radius-2xl);
+    --composer-layout-surface-fill: var(--color-background-composer-action-bar);
+    --composer-layout-surface-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-border);
+    --padding-composer-empty-attachments: 0;
+    --spacing-composer-footer-bottom: calc(var(--spacing) * 1.5);
+    --spacing-token-button-composer: var(--pi-mobile-control-size);
+
+    [data-composer-footer-responsive] {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: var(--spacing);
+    }
+
+    [data-composer-input-row] {
+      margin: 0;
+      border-block-end: var(--border-width-hairline) solid var(--color-border);
+    }
+
+    [data-composer-input] {
+      margin: 0;
+      padding-block: calc(var(--spacing) * 2.5);
+      padding-inline: 0;
+    }
+
+    [data-composer-input] .cm-editor {
+      max-height: min(10rem, calc(var(--pi-workspace-viewport-height) * 0.3));
+    }
+
+    [data-composer-input] .cm-content {
+      min-height: 1.35em;
+      font-size: max(16px, 1em);
+    }
+
+    [data-composer-trailing-controls] {
+      grid-column: 2;
+    }
+
+    [data-composer-model-controls] {
+      justify-content: flex-start;
+    }
+
+    [data-mobile-model-chevron] {
+      display: block;
+    }
+
+    [data-composer-submit] button:disabled {
+      background: var(--app-color-background-button-secondary);
+      color: var(--color-text-tertiary);
+      opacity: 1;
+    }
+  }
+}

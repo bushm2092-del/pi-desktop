@@ -1,0 +1,84 @@
+html[data-pi-client="mobile"] {
+  [data-app-shell-frame] {
+    --pi-header-safe-inset: 0px;
+    --pi-workspace-viewport-height: min(100dvh, var(--pi-mobile-visible-height, 100dvh));
+  }
+
+  [data-app-shell-responsive-sidebar="true"] {
+    --pi-mobile-control-size: 44px;
+    --app-shell-titlebar-height: calc(var(--pi-mobile-control-size) + var(--spacing) * 3);
+    --sidebar-navigation-header-height: var(--app-shell-titlebar-height);
+
+    [data-app-shell-surface-backing] {
+      inset-inline-start: 0;
+      border-radius: 0;
+    }
+
+    .app-shell-left-panel[data-app-shell-left-panel-appearance] {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      z-index: 45;
+      width: min(84%, 24rem);
+      border-inline-end: var(--border-width-hairline) solid var(--color-border);
+      background: var(--color-background-panel);
+      outline: none;
+    }
+
+    &[data-app-shell-sidebar-open="false"] .app-shell-left-panel {
+      visibility: hidden;
+    }
+
+    [data-app-shell-titlebar] {
+      inset-inline-end: 0;
+      display: grid;
+      grid-template-columns: var(--pi-mobile-control-size) minmax(0, 1fr) auto;
+      gap: calc(var(--spacing) * 2);
+      padding-inline: calc(var(--spacing) * 3);
+      background: var(--color-surface);
+
+      [data-app-shell-header-slot="start"],
+      [data-app-shell-header-slot="end"] {
+        padding: 0;
+      }
+
+      [data-app-shell-header-slot="center"] {
+        display: contents;
+      }
+    }
+
+    [data-sidebar-navigation-root] {
+      --pi-sidebar-row-height: var(--pi-mobile-control-size);
+      --sidebar-section-gap: calc(var(--spacing) * 3);
+      border-radius: 0;
+      clip-path: none;
+    }
+
+    [data-sidebar-header-toolbar] {
+      margin-inline-start: 0;
+      padding-inline-end: 0;
+      border-block-end: var(--border-width-hairline) solid var(--color-border);
+    }
+
+    :is([data-app-shell-titlebar], [data-sidebar-header-toolbar], [data-mobile-sidebar-footer])
+      [data-slot="button"] {
+      --button-size: var(--pi-mobile-control-size);
+    }
+
+    :is([data-app-shell-titlebar] [data-slot="button"], [data-mobile-sidebar-footer] [data-uniform]) {
+      --button-radius: var(--radius-lg);
+      background-color: var(--app-color-background-button-secondary);
+    }
+
+    #sidebar-thread-list {
+      overscroll-behavior: contain;
+    }
+
+    .right-panel-split:not([hidden]) {
+      position: absolute;
+      inset: 0;
+      z-index: 43;
+      width: 100%;
+    }
+  }
+}

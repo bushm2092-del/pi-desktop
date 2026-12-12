@@ -1,0 +1,109 @@
+/* 窗口环境与页面级全局样式；只有桌面窗口专属的行为才依赖 `data-pi-window-type="electron"`。 */
+html,
+body {
+  margin: 0px;
+  width: 100%;
+  height: 100%;
+}
+body {
+  counter-reset: katexEqnNo 0 mmlEqnNo 0;
+}
+:where(:root),
+:where(:root [data-theme]) {
+  --font-ui-family: inherit;
+  --font-ui-weight: var(--font-weight-normal);
+  --font-code-family: inherit;
+}
+:root {
+  --font-weight-medium: 500;
+  --font-ui-weight: 430;
+  --font-ui-size: var(--text-base);
+  --font-code-size: 12px;
+}
+body {
+  --padding-panel-base: calc(var(--spacing) * 5);
+  --padding-panel: var(--padding-panel-base);
+  --thread-content-max-width: 48rem;
+  --markdown-wide-block-max-width: 56rem;
+  --font-code-family:
+    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-ui-size: var(--text-base);
+  --font-code-size: var(--text-sm);
+  --pi-chat-font-size-override: var(--font-ui-size);
+  --pi-chat-code-font-size-override: var(--font-code-size);
+  --spacing-token-button-composer-sm: calc(var(--spacing) * 7);
+}
+[data-pi-window-type="electron"] {
+  background: 0px 0px;
+  overflow: hidden;
+}
+[data-pi-window-type="electron"] body {
+  --cursor-interaction: default;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+[data-pi-window-type="electron"][data-pi-history-swipe-navigation] body {
+  overscroll-behavior: auto none;
+}
+[data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"]) body {
+  background: 0px 0px;
+}
+.macos-window-backdrop {
+  z-index: -1;
+  background-color: var(--app-color-background-surface-under);
+  opacity: 0;
+  position: fixed;
+  inset: 0px;
+}
+:root {
+  --pi-corner-shape: round;
+  --pi-corner-radius-scale: 1;
+}
+body {
+  color: var(--color-text);
+  font-family: var(--font-ui-family);
+  font-weight: var(--font-ui-weight);
+  background-color: rgba(0, 0, 0, 0);
+  height: 100svh;
+  padding: 0px;
+}
+#root {
+  height: 100svh;
+}
+code,
+pre {
+  font-family: var(--font-mono);
+}
+:root {
+  caret-color: var(--color-pi-editor-cursor);
+}
+:root[data-reduced-motion="true"]::view-transition-group(*),
+:root[data-reduced-motion="true"]::view-transition-old(*),
+:root[data-reduced-motion="true"]::view-transition-new(*) {
+  animation: auto ease 0s 1 normal none running none;
+}
+::selection {
+  background-color: var(--color-background-text-selection);
+  color: var(--color-text);
+}
+/* Frosted sidebar material:
+   #f6f6f6 / #181818 at 80% over the macOS "menu" vibrancy, plus a flat 50% wash of
+   the same hue (net ~90% opacity, lands on #fafafa over a white desktop). */
+
+:root[data-pi-window-backdrop="alpha"] {
+  /* Linux has no shared blur API. A stronger tint keeps text legible over the desktop. */
+}
+
+:root[data-pi-window-backdrop] .macos-window-backdrop {
+  display: none;
+}
+@layer theme {
+  :root:not([data-theme]),
+  [data-theme=""],
+  [data-theme="light"] {
+    --wallpaper-tint-enabled: true;
+  }
+  [data-theme="dark"] {
+    --wallpaper-tint-enabled: true;
+  }
+}

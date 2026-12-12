@@ -1,0 +1,402 @@
+@layer theme {
+  :root:not([data-theme]),
+  [data-theme=""],
+  [data-theme="light"] {
+    --color-background-composer-primary: #2c67c5;
+    --color-text-composer-primary: #ffffff;
+    --color-background-user-message: #e8f3fe;
+    --color-text-user-message: #0c274a;
+    --color-background-text-selection: #539af859;
+    --app-color-background-accent-active: #e8f3fe;
+    --app-color-background-button-secondary: rgba(26, 28, 31, 0.049);
+    --app-color-background-button-secondary-hover: rgba(26, 28, 31, 0.053);
+    --app-color-background-control: color-mix(
+      in oklab,
+      rgba(255, 255, 255, 0.96),
+      oklab(from var(--wallpaper-average-color, rgba(255, 255, 255, 0.96)) none a b / none) 5%
+    );
+    --color-background-control-opaque: rgb(255, 255, 255);
+    --color-background-composer-action-bar: color-mix(
+      in oklab,
+      #f6f6f6,
+      oklab(from var(--wallpaper-average-color, #f6f6f6) none a b / none) 5%
+    );
+    --app-color-background-editor-opaque: color-mix(
+      in oklab,
+      rgb(255, 255, 255),
+      oklab(from var(--wallpaper-average-color, rgb(255, 255, 255)) none a b / none) 5%
+    );
+    --app-color-background-elevated-primary: color-mix(
+      in oklab,
+      rgba(255, 255, 255, 0.96),
+      oklab(from var(--wallpaper-average-color, rgba(255, 255, 255, 0.96)) none a b / none) 5%
+    );
+    --app-color-background-elevated-primary-opaque: color-mix(
+      in oklab,
+      rgb(255, 255, 255),
+      oklab(from var(--wallpaper-average-color, rgb(255, 255, 255)) none a b / none) 5%
+    );
+    --app-color-background-elevated-secondary: color-mix(
+      in oklab,
+      rgba(255, 255, 255, 0.96),
+      oklab(from var(--wallpaper-average-color, rgba(255, 255, 255, 0.96)) none a b / none) 5%
+    );
+    --app-color-background-elevated-secondary-opaque: color-mix(
+      in oklab,
+      rgb(255, 255, 255),
+      oklab(from var(--wallpaper-average-color, rgb(255, 255, 255)) none a b / none) 5%
+    );
+    --color-background-panel: #ffffff;
+    --app-color-background-surface: #ffffff;
+    --app-color-background-surface-under: color-mix(
+      in oklab,
+      #f6f6f6,
+      oklab(from var(--wallpaper-average-color, #f6f6f6) none a b / none) 5%
+    );
+    --app-color-border: rgba(26, 28, 31, 0.078);
+    --app-color-border-heavy: rgba(26, 28, 31, 0.117);
+    --app-color-border-light: rgba(26, 28, 31, 0.049);
+    --app-color-decoration-added: #00a240;
+    --app-color-decoration-deleted: #ba2623;
+    --app-color-icon-primary: #1a1c1f;
+    --app-color-text-button-primary: #ffffff;
+    --app-color-text-foreground: #1a1c1f;
+    --app-color-text-foreground-secondary: color-mix(
+      in oklab,
+      rgba(26, 28, 31, 0.695),
+      oklab(from var(--wallpaper-average-color, rgba(26, 28, 31, 0.695)) none a b / none) 25%
+    );
+    --app-color-text-foreground-tertiary: color-mix(
+      in oklab,
+      rgba(26, 28, 31, 0.495),
+      oklab(from var(--wallpaper-average-color, rgba(26, 28, 31, 0.495)) none a b / none) 25%
+    );
+    --shadow-mode-toggle-selected: var(--shadow-md);
+    --app-color-text-secondary: color-mix(
+      in oklab,
+      color-mix(in srgb, #1a1c1f 65%, transparent),
+      oklab(from var(--wallpaper-average-color, color-mix(in srgb, #1a1c1f 65%, transparent)) none a b / none)
+        25%
+    );
+    --app-color-text-primary-solid: initial;
+    --wallpaper-rail-icon-color: color-mix(
+      in oklab,
+      var(--color-text-secondary-ghost),
+      oklab(from var(--wallpaper-average-color, var(--color-text-secondary-ghost)) none a b / none) 25%
+    );
+    --wallpaper-chrome-fill: color-mix(
+      in oklab,
+      #f6f6f6,
+      oklab(from var(--wallpaper-average-color, #f6f6f6) none a b / none) 10%
+    );
+    --app-shell-sidebar-docked-background: color-mix(
+      in srgb,
+      color-mix(in oklab, #ffffff, oklab(from var(--wallpaper-average-color, #ffffff) none a b / none) 10%)
+        50%,
+      transparent
+    );
+    --wallpaper-sidebar-text: color-mix(
+      in oklab,
+      var(--app-color-text-foreground),
+      oklab(from var(--wallpaper-average-color, var(--app-color-text-foreground)) none a b / none) 25%
+    );
+    --gray-0: color-mix(
+      in oklab,
+      var(--gray-fixed-0),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-0)) none a b / none) 5%
+    );
+    --gray-50: color-mix(
+      in oklab,
+      var(--gray-fixed-50),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-50)) none a b / none) 5%
+    );
+    --gray-75: color-mix(
+      in oklab,
+      var(--gray-fixed-75),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-75)) none a b / none) 5%
+    );
+    --gray-100: color-mix(
+      in oklab,
+      var(--gray-fixed-100),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-100)) none a b / none) 5%
+    );
+    --gray-150: color-mix(
+      in oklab,
+      var(--gray-fixed-150),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-150)) none a b / none) 5%
+    );
+    --gray-200: color-mix(
+      in oklab,
+      var(--gray-fixed-200),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-200)) none a b / none) 5%
+    );
+    --gray-300: color-mix(
+      in oklab,
+      var(--gray-fixed-300),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-300)) none a b / none) 5%
+    );
+    --gray-350: color-mix(
+      in oklab,
+      var(--gray-fixed-350),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-350)) none a b / none) 5%
+    );
+    --gray-400: color-mix(
+      in oklab,
+      var(--gray-fixed-400),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-400)) none a b / none) 5%
+    );
+    --gray-450: color-mix(
+      in oklab,
+      var(--gray-fixed-450),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-450)) none a b / none) 5%
+    );
+    --gray-500: color-mix(
+      in oklab,
+      var(--gray-fixed-500),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-500)) none a b / none) 5%
+    );
+    --gray-600: color-mix(
+      in oklab,
+      var(--gray-fixed-600),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-600)) none a b / none) 5%
+    );
+    --gray-700: color-mix(
+      in oklab,
+      var(--gray-fixed-700),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-700)) none a b / none) 5%
+    );
+    --gray-750: color-mix(
+      in oklab,
+      var(--gray-fixed-750),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-750)) none a b / none) 5%
+    );
+    --gray-800: color-mix(
+      in oklab,
+      var(--gray-fixed-800),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-800)) none a b / none) 5%
+    );
+    --gray-850: color-mix(
+      in oklab,
+      var(--gray-fixed-850),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-850)) none a b / none) 5%
+    );
+    --gray-900: color-mix(
+      in oklab,
+      var(--gray-fixed-900),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-900)) none a b / none) 5%
+    );
+    --gray-950: color-mix(
+      in oklab,
+      var(--gray-fixed-950),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-950)) none a b / none) 5%
+    );
+    --gray-1000: color-mix(
+      in oklab,
+      var(--gray-fixed-1000),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-1000)) none a b / none) 5%
+    );
+  }
+  [data-theme="dark"] {
+    --color-background-composer-primary: #2c67c5;
+    --color-text-composer-primary: #ffffff;
+    --color-background-user-message: #173e76;
+    --color-text-user-message: #f6fafe;
+    --color-background-text-selection: #3a83f799;
+    --app-color-background-accent-active: #133463;
+    --app-color-background-button-secondary: rgba(255, 255, 255, 0.052);
+    --app-color-background-button-secondary-hover: rgba(255, 255, 255, 0.078);
+    --app-color-background-control: color-mix(
+      in oklab,
+      rgba(45, 45, 45, 0.96),
+      oklab(from var(--wallpaper-average-color, rgba(45, 45, 45, 0.96)) none a b / none) 8%
+    );
+    --color-background-control-opaque: color-mix(
+      in oklab,
+      rgb(45, 45, 45),
+      oklab(from var(--wallpaper-average-color, rgb(45, 45, 45)) none a b / none) 8%
+    );
+    --color-background-composer-action-bar: color-mix(
+      in oklab,
+      #282828,
+      oklab(from var(--wallpaper-average-color, #282828) none a b / none) 8%
+    );
+    --app-color-background-editor-opaque: color-mix(
+      in oklab,
+      rgb(40, 40, 40),
+      oklab(from var(--wallpaper-average-color, rgb(40, 40, 40)) none a b / none) 8%
+    );
+    --app-color-background-elevated-primary: color-mix(
+      in oklab,
+      rgba(54, 54, 54, 0.96),
+      oklab(from var(--wallpaper-average-color, rgba(54, 54, 54, 0.96)) none a b / none) 8%
+    );
+    --app-color-background-elevated-primary-opaque: color-mix(
+      in oklab,
+      rgb(54, 54, 54),
+      oklab(from var(--wallpaper-average-color, rgb(54, 54, 54)) none a b / none) 8%
+    );
+    --app-color-background-elevated-secondary: color-mix(
+      in oklab,
+      rgba(255, 255, 255, 0.032),
+      oklab(from var(--wallpaper-average-color, rgba(255, 255, 255, 0.032)) none a b / none) 8%
+    );
+    --app-color-background-elevated-secondary-opaque: color-mix(
+      in oklab,
+      #282828,
+      oklab(from var(--wallpaper-average-color, #282828) none a b / none) 8%
+    );
+    --color-background-panel: #232323;
+    --app-color-background-surface: color-mix(
+      in oklab,
+      #181818,
+      oklab(from var(--wallpaper-average-color, #181818) none a b / none) 8%
+    );
+    --app-color-background-surface-under: color-mix(
+      in oklab,
+      #141414,
+      oklab(from var(--wallpaper-average-color, #141414) none a b / none) 8%
+    );
+    --app-color-border: rgba(255, 255, 255, 0.084);
+    --app-color-border-heavy: rgba(255, 255, 255, 0.156);
+    --app-color-border-light: rgba(255, 255, 255, 0.042);
+    --app-color-decoration-added: #40c977;
+    --app-color-decoration-deleted: #fa423e;
+    --app-color-icon-primary: rgba(255, 255, 255, 0.904);
+    --app-color-text-button-primary: rgb(13, 13, 13);
+    --app-color-text-foreground: #ffffff;
+    --app-color-text-foreground-secondary: color-mix(
+      in oklab,
+      rgba(255, 255, 255, 0.71),
+      oklab(from var(--wallpaper-average-color, rgba(255, 255, 255, 0.71)) none a b / none) 25%
+    );
+    --app-color-text-foreground-tertiary: color-mix(
+      in oklab,
+      rgba(255, 255, 255, 0.498),
+      oklab(from var(--wallpaper-average-color, rgba(255, 255, 255, 0.498)) none a b / none) 25%
+    );
+    --shadow-mode-toggle-selected: var(--shadow-md);
+    --app-color-text-secondary: color-mix(
+      in oklab,
+      color-mix(in srgb, #ffffff 65%, transparent),
+      oklab(from var(--wallpaper-average-color, color-mix(in srgb, #ffffff 65%, transparent)) none a b / none)
+        25%
+    );
+    --app-color-text-primary-solid: initial;
+    --wallpaper-rail-icon-color: color-mix(
+      in oklab,
+      var(--color-text-secondary-ghost),
+      oklab(from var(--wallpaper-average-color, var(--color-text-secondary-ghost)) none a b / none) 25%
+    );
+    --wallpaper-chrome-fill: color-mix(
+      in oklab,
+      rgb(40, 40, 40),
+      oklab(from var(--wallpaper-average-color, rgb(40, 40, 40)) none a b / none) 10%
+    );
+    --app-shell-sidebar-docked-background: color-mix(
+      in srgb,
+      color-mix(in oklab, #181818, oklab(from var(--wallpaper-average-color, #181818) none a b / none) 10%)
+        50%,
+      transparent
+    );
+    --wallpaper-sidebar-text: color-mix(
+      in oklab,
+      var(--app-color-text-foreground),
+      oklab(from var(--wallpaper-average-color, var(--app-color-text-foreground)) none a b / none) 25%
+    );
+    --gray-0: color-mix(
+      in oklab,
+      var(--gray-fixed-1000),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-1000)) none a b / none) 8%
+    );
+    --gray-50: color-mix(
+      in oklab,
+      var(--gray-fixed-950),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-950)) none a b / none) 8%
+    );
+    --gray-75: color-mix(
+      in oklab,
+      var(--gray-fixed-925),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-925)) none a b / none) 8%
+    );
+    --gray-100: color-mix(
+      in oklab,
+      var(--gray-fixed-900),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-900)) none a b / none) 8%
+    );
+    --gray-150: color-mix(
+      in oklab,
+      var(--gray-fixed-850),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-850)) none a b / none) 8%
+    );
+    --gray-200: color-mix(
+      in oklab,
+      var(--gray-fixed-800),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-800)) none a b / none) 8%
+    );
+    --gray-300: color-mix(
+      in oklab,
+      var(--gray-fixed-700),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-700)) none a b / none) 8%
+    );
+    --gray-350: color-mix(
+      in oklab,
+      var(--gray-fixed-650),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-650)) none a b / none) 8%
+    );
+    --gray-400: color-mix(
+      in oklab,
+      var(--gray-fixed-600),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-600)) none a b / none) 8%
+    );
+    --gray-450: color-mix(
+      in oklab,
+      var(--gray-fixed-550),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-550)) none a b / none) 8%
+    );
+    --gray-500: color-mix(
+      in oklab,
+      var(--gray-fixed-500),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-500)) none a b / none) 8%
+    );
+    --gray-600: color-mix(
+      in oklab,
+      var(--gray-fixed-400),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-400)) none a b / none) 8%
+    );
+    --gray-700: color-mix(
+      in oklab,
+      var(--gray-fixed-300),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-300)) none a b / none) 8%
+    );
+    --gray-750: color-mix(
+      in oklab,
+      var(--gray-fixed-250),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-250)) none a b / none) 8%
+    );
+    --gray-800: color-mix(
+      in oklab,
+      var(--gray-fixed-200),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-200)) none a b / none) 8%
+    );
+    --gray-850: color-mix(
+      in oklab,
+      #dcdcdc,
+      oklab(from var(--wallpaper-average-color, #dcdcdc) none a b / none) 8%
+    );
+    --gray-900: color-mix(
+      in oklab,
+      var(--gray-fixed-100),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-100)) none a b / none) 8%
+    );
+    --gray-950: color-mix(
+      in oklab,
+      var(--gray-fixed-75),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-75)) none a b / none) 8%
+    );
+    --gray-1000: color-mix(
+      in oklab,
+      var(--gray-fixed-0),
+      oklab(from var(--wallpaper-average-color, var(--gray-fixed-0)) none a b / none) 8%
+    );
+  }
+}

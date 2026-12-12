@@ -1,0 +1,42 @@
+{
+  "name": "pi-desktop-workspace",
+  "private": true,
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "dev": "pnpm build:server && node scripts/dev.mjs",
+    "desktop:dev": "pnpm --filter @pi-desktop/desktop build && node scripts/dev.mjs --desktop",
+    "dev:desktop": "pnpm desktop:dev",
+    "docs:dev": "pnpm --filter @pi-desktop/ui-docs dev",
+    "docs:build": "pnpm --filter @pi-desktop/ui-docs build",
+    "build": "pnpm build:server && pnpm build:relay && pnpm build:web && pnpm build:cli && pnpm --filter @pi-desktop/desktop build",
+    "typecheck": "pnpm -r typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "desktop": "pnpm build && pnpm --filter @pi-desktop/desktop start",
+    "package:desktop": "pnpm build && node scripts/stage-backend.mjs && pnpm --filter @pi-desktop/desktop package",
+    "package:relay": "node scripts/package-relay.mjs",
+    "package:server": "node scripts/package-server.mjs",
+    "build:server": "pnpm --filter @pi-desktop/server... build",
+    "build:relay": "pnpm --filter @pi-desktop/relay... build",
+    "build:web": "pnpm --filter @pi-desktop/web build",
+    "deploy:web": "node scripts/deploy-web.mjs",
+    "mobile": "pnpm --filter @pi-desktop/mobile start",
+    "mobile:ios": "pnpm --filter @pi-desktop/mobile ios",
+    "package:android": "node scripts/package-mobile-android.mjs",
+    "package:ios": "node scripts/package-mobile-ios.mjs",
+    "mobile:android": "pnpm --filter @pi-desktop/mobile android",
+    "build:cli": "pnpm --filter @pi-desktop/cli build",
+    "server": "pnpm build:server && pnpm build:web && pnpm --filter @pi-desktop/server start",
+    "relay": "pnpm build:relay && pnpm --filter @pi-desktop/relay start",
+    "relay:pair": "pnpm --filter @pi-desktop/relay pair",
+    "test:relay": "pnpm build:server && pnpm build:relay && pnpm --filter @pi-desktop/relay test",
+    "test:server": "pnpm build:server && pnpm --filter @pi-desktop/server test",
+    "test:browser": "pnpm build:server && pnpm build:web && pnpm --filter @pi-desktop/desktop build && pnpm --filter @pi-desktop/desktop test:browser"
+  },
+  "devDependencies": {
+    "prettier": "catalog:"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

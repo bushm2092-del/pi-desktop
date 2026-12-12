@@ -1,0 +1,49 @@
+.toolbar {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  -webkit-app-region: no-drag;
+}
+.breadcrumb, .group, .annotationButton {
+  border: .5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--app-color-background-elevated-primary-opaque);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 8px;
+  min-height: var(--control-height-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+.breadcrumb > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.breadcrumb > span { flex-shrink: 2; }
+.breadcrumb strong { font-weight: 500; color: var(--color-text); }
+.tools, .group { display: flex; align-items: center; }
+.tools { gap: 8px; }
+.group { padding: 2px; gap: 4px; }
+.group > button[data-state="open"], .annotationButton[aria-pressed="true"] { background: var(--color-background-secondary-ghost-hover); }
+@container (max-width: 520px) {
+  .breadcrumb > span { display: none; }
+}
+@container (max-width: 440px) {
+  .presentLabel { display: none; }
+}
+@container (max-width: 360px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .tools { flex-wrap: wrap; }
+}
+.group > button { color: var(--color-text); }
+.group[data-divided] > button + button { position: relative; }
+.group[data-divided] > button + button::before {
+  content: ""; position: absolute; inset-block: 6px; inset-inline-start: -3px;
+  border-inline-start: .5px solid var(--color-border);
+}

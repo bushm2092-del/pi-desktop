@@ -1,0 +1,45 @@
+name: Deploy Web
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-web
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Deploy to learn-codex.tech
+        env:
+          PI_WEB_SSH_TARGET: ${{ vars.PI_WEB_SSH_TARGET }}
+          PI_WEB_SSH_KEY: ${{ secrets.PI_WEB_SSH_KEY }}
+          PI_WEB_SSH_KNOWN_HOSTS: ${{ vars.PI_WEB_SSH_KNOWN_HOSTS }}
+        run: |
+          : "${PI_WEB_SSH_TARGET:?Set the repository variable PI_WEB_SSH_TARGET}"
+          : "${PI_WEB_SSH_KEY:?Set the repository secret PI_WEB_SSH_KEY}"
+          : "${PI_WEB_SSH_KNOWN_HOSTS:?Set the repository variable PI_WEB_SSH_KNOWN_HOSTS}"
+          umask 077
+          ssh_files=$(mktemp -d "$RUNNER_TEMP/pi-web-ssh.XXXXXX")
+          trap 'rm -r -- "$ssh_files"' EXIT
+          printf '%s\n' "$PI_WEB_SSH_KEY" > "$ssh_files/key"
+          printf '%s\n' "$PI_WEB_SSH_KNOWN_HOSTS" > "$ssh_files/known_hosts"
+          unset PI_WEB_SSH_KEY
+          export PI_WEB_SSH_IDENTITY_FILE="$ssh_files/key"
+          export PI_WEB_SSH_KNOWN_HOSTS_FILE="$ssh_files/known_hosts"
+          pnpm deploy:web

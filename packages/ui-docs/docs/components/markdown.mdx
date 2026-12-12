@@ -1,0 +1,37 @@
+# Markdown 富文本
+
+展示 Markdown、表格、代码和其他格式化内容。
+
+## 流式内容
+
+```tsx file="./_markdown-streaming.tsx" preview
+```
+
+向正在追加内容的正文传入 `<Markdown streaming={running}>{text}</Markdown>`。新增字符默认淡入 300ms，可通过 `fadeInDurationMs={150}` 调整时长，设为 `0` 可关闭淡入。Streamdown 在流式输出时临时补全粗体、斜体和行内代码。未写完的链接先显示文字，完整链接沿用文件或网页操作。Mermaid 围栏闭合后显示图表。系统启用减少动态效果时直接显示文字。结束或取消时将 `streaming` 设为 `false`，按完整文档渲染。
+
+## 示例
+
+```tsx file="./_markdown.tsx" preview
+```
+
+## 导入方式
+
+```tsx
+import { Markdown } from "@pi-desktop/ui/components/markdown";
+```
+
+`variant="preview"` 用于轮次摘要等紧凑展示：保留基础 Markdown 排版，链接只显示文字，图片只显示替代文字，不加载媒体或提供文件操作。
+
+## 文件链接
+
+通过 `fileLinks` 传入打开文件的回调。共享组件解析文件路径和行列坐标，显示文件图标，并提供「打开文件」右键项；调用方可以用 `renderIcon` 复用项目的文件类型图标，通过 `renderActions` 提供更多菜单项。
+
+应用和本页预览都复用文件侧栏的 `FileEntryIcon`，保留文件类型颜色。React 文件（`.jsx` / `.tsx`）显示半透明淡蓝底的原子图标。文件和网站图标统一为 16px，按文字字形居中。代码格式的文件名保留独立背景，并留出内边距。行号随正文排版，但不会在括号内断行。
+
+```tsx
+<Markdown fileLinks={{ onOpen: ({ path, location }) => openFile(path, location) }}>
+  {"查看 [修改文件](src/main.ts#L4) 或 [旧测试断言](file:///workspace/tests/main.test.ts:63:5)。"}
+</Markdown>
+```
+
+支持绝对路径、相对路径和本地 `file:` URL；`#L4C5`、`#L4-L8` 和 `:4:5` 可定位到行列，范围链接定位到起始行。HTTP(S) 链接即使含 `#L4` 也仍是网页链接。聊天按当前项目或会话目录解析相对路径，文件预览按当前文档所在目录解析；后端始终校验工作区范围。仅本机桌面连接显示外部应用、另存为和文件管理器操作。

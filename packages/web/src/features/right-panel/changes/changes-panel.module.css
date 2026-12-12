@@ -1,0 +1,153 @@
+.workspace {
+  container-type: inline-size;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.toolbar {
+  display: flex;
+  min-height: 40px;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  padding: 4px 8px 4px 12px;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.summary,
+.controls,
+.range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary {
+  min-width: 0;
+  padding-inline-end: 9px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.range {
+  min-height: 28px;
+  padding-inline: 9px 3px;
+  border-radius: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.range:is(:hover, [data-state="open"]) {
+  background: var(--color-background-secondary-ghost-hover);
+}
+
+.range:focus-visible,
+.rowButton:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}
+
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.list {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.change {
+  border-block-end: 1px solid var(--color-border);
+}
+
+.row,
+.rowButton {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.row {
+  min-height: 38px;
+  padding-inline: 4px 7px;
+}
+
+.rowButton {
+  align-self: stretch;
+  flex: 1;
+  gap: 7px;
+  padding: 6px 7px;
+  border-radius: var(--radius-md);
+  text-align: start;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.path {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.directory,
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.directory {
+  color: var(--color-text-tertiary);
+}
+
+.name {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.tree {
+  display: flex;
+  flex: 0 0 clamp(11rem, 29%, 16rem);
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.notice,
+.error {
+  padding: 14px 12px;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: var(--color-text-danger);
+}
+
+@container (width < 34rem) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .tree {
+    flex-basis: min(38%, 13rem);
+    border-inline-start: none;
+    border-block-start: 1px solid var(--color-border);
+  }
+}

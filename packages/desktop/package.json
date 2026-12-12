@@ -1,0 +1,31 @@
+{
+  "name": "@pi-desktop/desktop",
+  "productName": "Pi Desktop",
+  "description": "Desktop workspace for Pi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "package": "electron-builder --publish never",
+    "package:dir": "electron-builder --dir --publish never",
+    "test:browser": "electron test/fixtures/browser-automation.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "electron": "catalog:",
+    "electron-builder": "^26.0.0",
+    "typescript": "catalog:",
+    "@pi-desktop/platform": "workspace:*"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "catalog:",
+    "@playwright/mcp": "catalog:",
+    "@pi-desktop/protocol": "workspace:*",
+    "playwright": "catalog:"
+  }
+}

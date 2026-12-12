@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Pi Mobile",
+    "slug": "pi-desktop",
+    "version": "0.1.1",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "icon": "../desktop/build/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.pidesktop.mobile",
+      "buildNumber": "2",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.pidesktop.mobile",
+      "versionCode": 2,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Pi Mobile to scan your host’s pairing QR code.",
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-localization",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#0d0d0d"
+          }
+        }
+      ],
+      "./plugins/with-release-signing.cjs"
+    ]
+  }
+}

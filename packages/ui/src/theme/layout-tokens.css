@@ -1,0 +1,22 @@
+/* 全局布局令牌：z-index、行高、Composer 与 diff 的尺寸变量。 */
+:root {
+  --pi-window-zoom: 1;
+  --padding-row-y: calc(var(--spacing) * 1.25);
+  --height-token-nav-row: calc(var(--text-base) * 1.5 + var(--padding-row-y) * 2);
+  --height-token-row: var(--height-token-nav-row);
+  --radius-token-row: 9999px;
+  --padding-panel-base: calc(var(--spacing) * 3);
+  --padding-panel: var(--padding-panel-base);
+  --padding-toolbar: calc(var(--spacing) * 4);
+  --home-composer-inline-inset: calc(var(--spacing) * 3.25);
+  --composer-suggestion-inline-inset: calc(var(--padding-toolbar) + var(--home-composer-inline-inset));
+  --pi-chat-font-size: var(--pi-chat-font-size-override, var(--font-ui-size, 13px));
+  --pi-chat-code-font-size: var(--pi-chat-code-font-size-override, var(--font-code-size, 12px));
+  --diffs-font-family: var(--font-mono);
+  --diffs-font-size: var(--font-code-size, 12px);
+  --diffs-line-height: calc(var(--diffs-font-size, 12px) * 1.8);
+  --diffs-deletion-color-override: var(--color-pi-git-deleted);
+  --diffs-addition-color-override: var(--color-pi-git-added);
+  --diffs-gap-block: 0;
+  --diffs-min-number-column-width: 4ch;
+}

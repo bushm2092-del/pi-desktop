@@ -1,0 +1,197 @@
+.right-panel-launcher-scroll {
+  container-type: size;
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  background: var(--color-surface);
+  padding: 0 20px 32px;
+}
+
+.right-panel-launcher {
+  display: flex;
+  width: 100%;
+  max-width: 36rem;
+  flex-direction: column;
+  gap: 32px;
+  margin-inline: auto;
+  padding-top: 25cqh;
+}
+
+.right-panel-launcher-search {
+  position: relative;
+  min-width: 0;
+  z-index: 1;
+}
+
+.right-panel-launcher-search-capsule {
+  --viewer-control-height: var(--control-height-xl);
+  --color-background-viewer-control: light-dark(
+    var(--color-surface-elevated-secondary),
+    var(--color-background-composer-surface)
+  );
+  border-radius: 9999px;
+}
+
+.right-panel-launcher-search-row {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 13px 16px;
+}
+
+.right-panel-launcher-search-row > svg {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.right-panel-launcher-search-field {
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  position: relative;
+}
+
+.right-panel-launcher-search-field input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding-block: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 18px;
+  outline: none;
+}
+
+.right-panel-launcher-search-field input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.right-panel-launcher-results {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  max-height: 11rem;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface-elevated-secondary);
+  box-shadow: var(--shadow-lg);
+}
+
+.right-panel-launcher-results > li {
+  overflow: hidden;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.right-panel-launcher-results > li:is(:hover, [aria-selected="true"]) {
+  background: var(--color-background-secondary-soft-hover);
+}
+
+.right-panel-launcher-open {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.right-panel-launcher-open-header {
+  display: flex;
+  height: 28px;
+  align-items: center;
+}
+
+.right-panel-launcher-heading,
+.right-panel-launcher-card-label,
+.right-panel-launcher-hint {
+  font-size: 13px;
+  line-height: calc(13px / 0.7);
+}
+
+.right-panel-launcher-heading {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.right-panel-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.right-panel-launcher-card {
+  min-inline-size: 0;
+  border-radius: 16px;
+  text-align: center;
+}
+
+@container (width < 24rem) {
+  .right-panel-launcher-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.right-panel-launcher-card:focus-visible {
+  outline: 2px solid var(--color-ring);
+}
+
+.right-panel-launcher-card:enabled {
+  cursor: pointer;
+}
+
+.right-panel-launcher-card:disabled {
+  color: var(--color-text-tertiary);
+}
+
+.right-panel-launcher-card-content {
+  display: flex;
+  min-width: 0;
+  min-height: 88px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding-inline: 16px;
+  border-radius: inherit;
+  background: var(--color-background-secondary-soft);
+  user-select: none;
+}
+
+.right-panel-launcher-card:enabled:hover .right-panel-launcher-card-content {
+  background: var(--color-background-secondary-soft-hover);
+}
+
+.right-panel-launcher-card-icon {
+  display: flex;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-panel-launcher-card-label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.right-panel-launcher-hint {
+  color: var(--color-text-tertiary);
+}
+
+.right-panel-launcher-search > .right-panel-launcher-hint {
+  margin-top: 8px;
+}
+
+@container (min-width: 28rem) {
+  .right-panel-launcher-card-content {
+    padding-inline: 24px;
+  }
+}

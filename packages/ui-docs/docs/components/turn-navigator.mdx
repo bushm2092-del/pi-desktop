@@ -1,0 +1,30 @@
+# TurnNavigator 轮次导航
+
+会话左侧的轮次刻度。悬停时显示提问和回复摘要，点击滚动到该轮的用户消息。高亮随正文滚动更新。
+
+## 交互示例
+
+将鼠标悬停在左侧刻度上查看摘要，点击刻度跳转。也可以滚动右侧消息区，观察当前刻度随阅读位置变化。已收藏的刻度、圆点和摘要里的实心书签使用同一种黄色。再次点击图标取消收藏。本示例的收藏只在当前页面内保留。
+
+```tsx file="./_turn-navigator.tsx" preview
+```
+
+## 接入方式
+
+组件放在 `position: relative` 的消息视口旁边，需要至少两个轮次。应用把轨道绝对定位在会话面板左边缘，不给正文或输入框增加内边距。留白不足时隐藏轨道。轨道首次出现及新增轮次时，高度在 240 毫秒内平滑增长。达到高度上限后，轨道可滚动，新增刻度以淡入和横向展开提示。启用减少动态效果时立即更新。刻度点击区域宽 36px、每轮高 10px，线条固定为 2px；悬停和移开时，当前及相邻刻度的长度、颜色和透明度平滑过渡。刻度按 64 条分组，使用 `content-visibility: auto` 跳过屏幕外分组的布局和绘制。
+
+悬停摘要使用 320px 的浮层卡片，空间不足时收窄。提问标题超过一行时显示省略号；回复用三行 Markdown 摘要，超出时在末尾显示 `…`，不打开链接或加载媒体。
+
+```tsx
+import { TurnNavigator } from "@pi-desktop/ui/components/turn-navigator";
+
+<TurnNavigator
+  items={turns} // { id, prompt, response?, targetId? }[]
+  activeId={currentTurnId}
+  bookmarks={bookmarkedTurnIds}
+  onToggleBookmark={toggleBookmark}
+  onNavigate={scrollToTurn}
+/>
+```
+
+`↑` / `↓` 浏览刻度，`Home` / `End` 移到首尾，`Enter` 定位正文。提供 `onToggleBookmark` 时，`→` 将焦点移到收藏按钮。收藏状态由宿主保存；Pi Desktop 按当前工作区和会话保存在本地。

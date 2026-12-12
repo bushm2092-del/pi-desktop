@@ -1,0 +1,28 @@
+/* Pi moves four color bands across the word at ten characters per second. */
+@media (forced-colors: none) {
+  .letter {
+    animation: radius-shimmer 1.6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .letter {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes radius-shimmer {
+  0%,
+  100% {
+    color: var(--color-text-info);
+  }
+  25% {
+    color: var(--color-text-danger-soft);
+  }
+  50% {
+    color: var(--color-text-caution-soft);
+  }
+  75% {
+    color: var(--color-text-success-soft);
+  }
+}

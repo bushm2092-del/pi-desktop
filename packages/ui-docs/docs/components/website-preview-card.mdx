@@ -1,0 +1,12 @@
+# WebsitePreviewCard 网页预览卡片
+
+从 `@pi-desktop/ui/components/website-preview-card` 导入。用于在消息或资源列表中提供一个网站入口。
+
+- `title` 和 `subtitle` 默认显示「网页预览」和「网站」。有站点信息时可传入网站名称和域名。
+- 点击卡片主体或「打开」都会调用 `onOpen`。卡片占容器宽度的 100%。悬停时整张卡片显示淡底色，副标题持续显示目标网址或类型。
+- `destinations` 接收带有 `id`、`label` 和 `onSelect` 的打开位置。提供位置时显示下拉箭头，由调用方执行对应的导航。
+
+## 示例
+
+```tsx file="./_website-preview-card.tsx" preview
+```

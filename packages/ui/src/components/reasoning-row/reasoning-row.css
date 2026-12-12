@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  .reasoning-spin {
+    animation: pi-reasoning-spin 1.5s linear infinite;
+  }
+}
+
+@keyframes pi-reasoning-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

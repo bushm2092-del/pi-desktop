@@ -1,0 +1,136 @@
+/* 带变体的自定义工具类，需排在 Tailwind 生成的工具类之后。 */
+@layer utilities {
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-border\/80 {
+      border-color: color-mix(in oklab, var(--color-border) 80%, transparent);
+    }
+  }
+  :is(.\*\:text-size-chat > *) {
+    font-size: var(--pi-chat-font-size);
+  }
+  .group-focus-within\/home-suggestion-list-item\:opacity-100:is(
+    :where(.group\/home-suggestion-list-item):focus-within
+      :where(.group-focus-within\/home-suggestion-list-item\:opacity-100)
+  ),
+  .group-focus-within\/home-suggestions\:opacity-100:is(
+    :where(.group\/home-suggestions):focus-within :where(.group-focus-within\/home-suggestions\:opacity-100)
+  ) {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .group-hover\/home-suggestion-list-item\:opacity-100:is(
+      :where(.group\/home-suggestion-list-item):hover
+        :where(.group-hover\/home-suggestion-list-item\:opacity-100)
+    ),
+    .group-hover\/home-suggestions\:opacity-100:is(
+      :where(.group\/home-suggestions):hover :where(.group-hover\/home-suggestions\:opacity-100)
+    ) {
+      opacity: 1;
+    }
+    .group-hover\/sidebar-rail\:opacity-0:is(
+      :where(.group\/sidebar-rail):hover :where(.group-hover\/sidebar-rail\:opacity-0)
+    ) {
+      opacity: 0;
+    }
+    .group-hover\/sidebar-rail\:opacity-100:is(
+      :where(.group\/sidebar-rail):hover :where(.group-hover\/sidebar-rail\:opacity-100)
+    ) {
+      opacity: 1;
+    }
+    .group-hover\/sidebar-rail\:delay-150:is(
+      :where(.group\/sidebar-rail):hover :where(.group-hover\/sidebar-rail\:delay-150)
+    ) {
+      transition-delay: 0.15s;
+    }
+  }
+  .group-focus-visible\/sidebar-trigger\:opacity-0:is(
+    :where(.group\/sidebar-trigger):focus-visible :where(.group-focus-visible\/sidebar-trigger\:opacity-0)
+  ) {
+    opacity: 0;
+  }
+  .group-focus-visible\/sidebar-trigger\:opacity-100:is(
+    :where(.group\/sidebar-trigger):focus-visible :where(.group-focus-visible\/sidebar-trigger\:opacity-100)
+  ) {
+    opacity: 1;
+  }
+  .group-focus-visible\/sidebar-trigger\:delay-0:is(
+    :where(.group\/sidebar-trigger):focus-visible :where(.group-focus-visible\/sidebar-trigger\:delay-0)
+  ) {
+    transition-delay: 0s;
+  }
+  .group-data-\[placement\=below-composer\]\/home-takeover\:min-h-0:is(
+    :where(.group\/home-takeover)[data-placement="below-composer"]
+      :where(.group-data-\[placement\=below-composer\]\/home-takeover\:min-h-0)
+  ) {
+    min-height: 0px;
+  }
+  .before\:sidebar-item::before {
+    content: var(--tw-content);
+    border-radius: var(--radius-lg);
+    corner-shape: var(--pi-corner-shape);
+  }
+  .before\:composer-placeholder::before {
+    content: var(--tw-content);
+    color: var(--color-text-tertiary);
+    opacity: var(--composer-editor-placeholder-opacity, 0.5);
+  }
+  .group-data-\[appearance\=grouped\]\/nav-list\:after\:border-default:is(
+      :where(.group\/nav-list)[data-appearance="grouped"]
+        :where(.group-data-\[appearance\=grouped\]\/nav-list\:after\:border-default)
+    )::after {
+    content: var(--tw-content);
+    border-color: var(--color-border);
+  }
+  @media (hover: hover) {
+    .hover\:bg-secondary-ghost-hover:hover {
+      background-color: var(--color-background-secondary-ghost-hover);
+    }
+    .hover\:text-secondary:hover {
+      color: var(--color-text-secondary);
+    }
+    .not-disabled\:not-aria-disabled\:hover\:bg-secondary-ghost-hover:not(:disabled):not(
+        [aria-disabled="true"]
+      ):hover {
+      background-color: var(--color-background-secondary-ghost-hover);
+    }
+  }
+  .focus-visible\:ring-ring:focus-visible {
+    --tw-ring-color: var(--color-ring);
+  }
+  .focus-visible\:outline-background-composer-primary:focus-visible {
+    outline-color: var(--color-background-composer-primary);
+  }
+  .focus-visible\:outline-ring:focus-visible {
+    outline-color: var(--color-ring);
+  }
+  .focus-visible\:before\:outline-ring:focus-visible::before {
+    content: var(--tw-content);
+    outline-color: var(--color-ring);
+  }
+  .has-\[\[aria-haspopup\=menu\]\[aria-expanded\=true\]\]\:bg-secondary-ghost-hover:has(
+    [aria-haspopup="menu"][aria-expanded="true"]
+  ) {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .aria-pressed\:bg-secondary-ghost-hover[aria-pressed="true"] {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .aria-\[current\=page\]\:bg-secondary-ghost-hover[aria-current="page"] {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .data-\[app-action-sidebar-thread-selected\=true\]\:bg-secondary-ghost-hover[data-app-action-sidebar-thread-selected="true"] {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .data-\[file-drop-active\=true\]\:bg-secondary-ghost-hover[data-file-drop-active="true"] {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .data-\[state\=open\]\:bg-secondary-ghost-hover[data-state="open"] {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .data-\[highlighted\]\:bg-secondary-ghost-hover[data-highlighted] {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+  .\[\&_\.button-toolbar\]\:rounded-\(--radius-token-composer-single-line\) .button-toolbar {
+    border-radius: var(--radius-token-composer-single-line);
+  }
+}

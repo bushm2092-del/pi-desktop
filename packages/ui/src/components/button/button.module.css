@@ -1,0 +1,629 @@
+@layer components {
+  .button {
+    gap: var(--button-gap);
+    height: var(--button-size);
+    padding: 0 var(--button-gutter);
+    --button-radius: var(--control-radius-default);
+    border-radius: var(--button-radius);
+    app-region: no-drag;
+    cursor: var(--cursor-interaction, pointer);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    transition-duration: var(--transition-duration-basic);
+    transition-property: opacity, color;
+    transition-timing-function: var(--transition-ease-basic);
+    user-select: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1;
+    display: inline-block;
+    position: relative;
+  }
+  .button::before {
+    border-radius: inherit;
+    content: "";
+    corner-shape: inherit;
+    transition-duration: var(--transition-duration-basic);
+    transition-property: opacity, background-color, transform, box-shadow, border-color;
+    transition-timing-function: var(--transition-ease-basic);
+    will-change: transform;
+    display: block;
+    position: absolute;
+    inset: 0px;
+  }
+  .button::after {
+    border-radius: inherit;
+    content: "";
+    corner-shape: inherit;
+    pointer-events: none;
+    transition-duration: var(--transition-duration-basic);
+    transition-property: transform;
+    transition-timing-function: var(--transition-ease-basic);
+    will-change: transform;
+    display: block;
+    position: absolute;
+    inset: 0px;
+  }
+  .button:focus {
+    outline: none;
+  }
+  .button:focus-visible::after {
+    outline: 2px solid var(--button-ring-color, var(--color-ring));
+    outline-offset: var(--button-ring-offset, 2px);
+  }
+  .button svg:where(:not([data-no-autosize])) {
+    width: var(--button-icon-size);
+    height: var(--button-icon-size);
+  }
+  :where(.button svg:where(:not([data-no-autosize])):first-child:not(:only-child)) {
+    margin-left: var(--button-icon-offset, -1px);
+  }
+  :where(.button svg:where(:not([data-no-autosize])):last-child:not(:only-child)) {
+    margin-right: var(--button-icon-offset, -1px);
+  }
+  .button:where([data-optically-align="start"]) {
+    margin-inline-start: calc(var(--button-gutter) * -1);
+  }
+  .button:where([data-optically-align="start"][data-radius="full"]) {
+    margin-inline-start: calc(var(--button-gutter) * var(--control-gutter-pill-scaling) * -1);
+  }
+  .button:where([data-optically-align="end"]) {
+    margin-inline-end: calc(var(--button-gutter) * -1);
+  }
+  .button:where([data-optically-align="end"][data-radius="full"]) {
+    margin-inline-end: calc(var(--button-gutter) * var(--control-gutter-pill-scaling) * -1);
+  }
+  .button:where([data-optically-align="start"][data-uniform]) {
+    margin-inline-start: calc(((var(--button-size) - var(--button-icon-size)) / 2) * -1);
+  }
+  .button:where([data-optically-align="end"][data-uniform]) {
+    margin-inline-end: calc(((var(--button-size) - var(--button-icon-size)) / 2) * -1);
+  }
+  .button:where([data-size="2xs"]) {
+    --button-size: var(--control-height-2xs);
+    --button-gutter: var(--control-gutter-2xs);
+    --button-font-size: var(--control-font-size-sm);
+    --button-icon-size: var(--control-icon-size-xs);
+    --button-gap: var(--button-gap-sm);
+    --button-icon-offset: -1px;
+    --indicator-size: 11px;
+    --circular-progress-size: 11px;
+  }
+  .button:where([data-size="xs"]) {
+    --button-size: var(--control-height-xs);
+    --button-gutter: var(--control-gutter-xs);
+    --button-font-size: var(--control-font-size-md);
+    --button-icon-size: var(--control-icon-size-sm);
+    --button-gap: var(--button-gap-md);
+    --button-icon-offset: -1px;
+    --indicator-size: 12px;
+    --circular-progress-size: 12px;
+  }
+  .button:where([data-size="sm"]) {
+    --button-size: var(--control-height-sm);
+    --button-gutter: var(--control-gutter-sm);
+    --button-font-size: var(--control-font-size-md);
+    --button-icon-size: var(--control-icon-size-md);
+    --button-gap: var(--button-gap-md);
+    --button-icon-offset: -1px;
+    --indicator-size: 15px;
+    --circular-progress-size: 15px;
+  }
+  .button:where([data-size="md"]) {
+    --button-size: var(--control-height-md);
+    --button-gutter: var(--control-gutter-md);
+    --button-font-size: var(--control-font-size-md);
+    --button-icon-size: var(--control-icon-size-sm);
+    --button-gap: var(--button-gap-md);
+    --button-icon-offset: -1px;
+    --indicator-size: 15px;
+    --circular-progress-size: 15px;
+  }
+  .button:where([data-size="lg"]) {
+    --button-size: var(--control-height-lg);
+    --button-gutter: var(--control-gutter-md);
+    --button-font-size: var(--control-font-size-md);
+    --button-icon-size: var(--control-icon-size-md);
+    --button-gap: var(--button-gap-lg);
+    --button-icon-offset: -1px;
+    --indicator-size: 16px;
+    --circular-progress-size: 16px;
+  }
+  .button:where([data-size="xl"]) {
+    --button-size: var(--control-height-xl);
+    --button-gutter: var(--control-gutter-lg);
+    --button-font-size: var(--control-font-size-lg);
+    --button-icon-size: var(--control-icon-size-lg);
+    --button-gap: var(--button-gap-lg);
+    --button-icon-offset: -2px;
+    --indicator-size: 18px;
+    --circular-progress-size: 18px;
+  }
+  .button:where([data-variant="outline"], [data-variant="solid"], [data-variant="soft"]) {
+    --button-icon-offset: 0px;
+    align-items: center;
+    justify-content: center;
+    display: inline-flex;
+    color: var(--button-text-color);
+    background-color: var(--button-background-color, transparent);
+    border: 1px solid var(--button-paint-border-color, transparent);
+    font-weight: var(--font-ui-weight);
+    transition: none;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--color-ring);
+    }
+    &:is(
+      [data-selected],
+      [data-state="open"],
+      [aria-expanded="true"]:where(:not([data-suppress-active-style]))
+    ) {
+      background-color: var(--button-background-color-hover);
+      color: var(--button-text-color-hover, var(--button-text-color));
+      border-color: var(--button-paint-border-color-hover, var(--button-paint-border-color, transparent));
+    }
+    @media (hover: hover) {
+      &:where(:not(:disabled, [data-disabled], [aria-disabled="true"])):hover {
+        background-color: var(--button-background-color-hover);
+        color: var(--button-text-color-hover, var(--button-text-color));
+        border-color: var(--button-paint-border-color-hover, var(--button-paint-border-color, transparent));
+      }
+    }
+  }
+  .button:where([data-icon-size="xs"]) {
+    --button-icon-size: var(--control-icon-size-xs);
+  }
+  .button:where([data-icon-size="sm"]) {
+    --button-icon-size: var(--control-icon-size-sm);
+  }
+  .button:where([data-icon-size="md"]) {
+    --button-icon-size: var(--control-icon-size-md);
+  }
+  .button:where([data-icon-size="lg"]) {
+    --button-icon-size: var(--control-icon-size-lg);
+  }
+  .button:where([data-icon-size="xl"]) {
+    --button-icon-size: var(--control-icon-size-xl);
+  }
+  .button:where([data-icon-size="2xl"]) {
+    --button-icon-size: var(--control-icon-size-2xl);
+  }
+  .button:where([data-radius="full"]) {
+    padding: 0 calc(var(--button-gutter) * var(--control-gutter-pill-scaling));
+  }
+  .button:where([data-radius="sm"]) { --button-radius: var(--control-radius-sm); }
+  .button:where([data-radius="md"]) { --button-radius: var(--control-radius-md); }
+  .button:where([data-radius="lg"]) { --button-radius: var(--control-radius-lg); }
+  .button:where([data-radius="xl"]) { --button-radius: var(--control-radius-xl); }
+  .button:where([data-radius="full"]) { --button-radius: var(--control-radius-full); }
+  .button[data-uniform] {
+    --button-gutter: 0;
+    --button-icon-offset: 0px;
+    width: var(--button-size);
+  }
+  .button[data-variant="ghost"],
+  .button[data-variant="transparent"] {
+    --button-ring-offset: -1px;
+    color: var(--button-text-color);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"])::before {
+    background-color: var(--button-background-color);
+    opacity: 0;
+    transform: scale(var(--scale));
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"])[aria-expanded="true"]:where(
+      :not([data-suppress-active-style])
+    ),
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"])[data-state="open"] {
+    color: var(--button-text-color-hover);
+  }
+  :is(
+    :is(.button[data-variant="ghost"], .button[data-variant="transparent"])[aria-expanded="true"]:where(
+        :not([data-suppress-active-style])
+      ),
+    :is(.button[data-variant="ghost"], .button[data-variant="transparent"])[data-state="open"]
+  )::before {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"])[data-selected] {
+    color: var(--button-text-color-hover);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"])[data-selected]::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @media (hover: hover) {
+    :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where(
+        :not([data-disabled])
+      ):hover {
+      color: var(--button-text-color-hover);
+    }
+    :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where(
+        :not([data-disabled])
+      ):hover::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where(
+      :not([data-disabled])
+    ):active::before {
+    background-color: var(--button-background-color-active);
+    opacity: 1;
+    transform: scale(var(--scale));
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where(
+      :not([data-disabled])
+    ):active::after {
+    transform: scale(var(--scale));
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="primary"]) {
+    --button-background-color: var(--color-background-accent-ghost-hover);
+    --button-background-color-active: var(--color-background-accent-ghost-active);
+    --button-text-color: var(--color-text-accent-ghost);
+    --button-text-color-hover: var(--color-text-accent-ghost-hover);
+    --button-ring-color: var(--color-ring-primary-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="secondary"]) {
+    --button-background-color: var(--color-background-secondary-ghost-hover);
+    --button-background-color-active: var(--color-background-secondary-ghost-active);
+    --button-text-color: var(--color-text-secondary-ghost);
+    --button-text-color-hover: var(--color-text-secondary-ghost-hover);
+    --button-ring-color: var(--color-ring-secondary-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="danger"]) {
+    --button-background-color: var(--color-background-danger-ghost-hover);
+    --button-background-color-active: var(--color-background-danger-ghost-active);
+    --button-text-color: var(--color-text-danger-ghost);
+    --button-text-color-hover: var(--color-text-danger-ghost-hover);
+    --button-ring-color: var(--color-ring-danger-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="success"]) {
+    --button-background-color: var(--color-background-success-ghost-hover);
+    --button-background-color-active: var(--color-background-success-ghost-active);
+    --button-text-color: var(--color-text-success-ghost);
+    --button-text-color-hover: var(--color-text-success-ghost-hover);
+    --button-ring-color: var(--color-ring-success-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="warning"]) {
+    --button-background-color: var(--color-background-warning-ghost-hover);
+    --button-background-color-active: var(--color-background-warning-ghost-active);
+    --button-text-color: var(--color-text-warning-ghost);
+    --button-text-color-hover: var(--color-text-warning-ghost-hover);
+    --button-ring-color: var(--color-ring-warning-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="caution"]) {
+    --button-background-color: var(--color-background-caution-ghost-hover);
+    --button-background-color-active: var(--color-background-caution-ghost-active);
+    --button-text-color: var(--color-text-caution-ghost);
+    --button-text-color-hover: var(--color-text-caution-ghost-hover);
+    --button-ring-color: var(--color-ring-caution-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="info"]) {
+    --button-background-color: var(--color-background-info-ghost-hover);
+    --button-background-color-active: var(--color-background-info-ghost-active);
+    --button-text-color: var(--color-text-info-ghost);
+    --button-text-color-hover: var(--color-text-info-ghost-hover);
+    --button-ring-color: var(--color-ring-info-ghost);
+  }
+  :is(.button[data-variant="ghost"], .button[data-variant="transparent"]):where([data-color="discovery"]) {
+    --button-background-color: var(--color-background-discovery-ghost-hover);
+    --button-background-color-active: var(--color-background-discovery-ghost-active);
+    --button-text-color: var(--color-text-discovery-ghost);
+    --button-text-color-hover: var(--color-text-discovery-ghost-hover);
+    --button-ring-color: var(--color-ring-discovery-ghost);
+  }
+  .button[data-variant="transparent"]::before {
+    content: none;
+  }
+  .button[data-variant="solid"] {
+    --button-paint-border-color: var(--color-border);
+  }
+  .button[data-variant="solid"]:where([data-color="primary"]) {
+    --button-background-color: var(--color-background-primary-solid);
+    --button-background-color-hover: var(--color-background-primary-solid-hover);
+    --button-text-color: var(--color-text-primary-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="secondary"]) {
+    --button-background-color: var(--color-background-secondary-solid);
+    --button-background-color-hover: var(--color-background-secondary-solid-hover);
+    --button-text-color: var(--color-text-secondary-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="success"]) {
+    --button-background-color: var(--color-background-success-solid);
+    --button-background-color-hover: var(--color-background-success-solid-hover);
+    --button-text-color: var(--color-text-success-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="danger"]) {
+    --button-background-color: var(--color-background-danger-solid);
+    --button-background-color-hover: var(--color-background-danger-solid-hover);
+    --button-text-color: var(--color-text-danger-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="warning"]) {
+    --button-background-color: var(--color-background-warning-solid);
+    --button-background-color-hover: var(--color-background-warning-solid-hover);
+    --button-text-color: var(--color-text-warning-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="caution"]) {
+    --button-background-color: var(--color-background-caution-solid);
+    --button-background-color-hover: var(--color-background-caution-solid-hover);
+    --button-text-color: var(--color-text-caution-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="info"]) {
+    --button-background-color: var(--color-background-info-solid);
+    --button-background-color-hover: var(--color-background-info-solid-hover);
+    --button-text-color: var(--color-text-info-solid);
+  }
+  .button[data-variant="solid"]:where([data-color="discovery"]) {
+    --button-background-color: var(--color-background-discovery-solid);
+    --button-background-color-hover: var(--color-background-discovery-solid-hover);
+    --button-text-color: var(--color-text-discovery-solid);
+  }
+  .button[data-variant="surface"] {
+    color: var(--button-text-color);
+  }
+  .button[data-variant="surface"]::before {
+    background-color: var(--button-background-color);
+  }
+  :is(
+    .button[data-variant="surface"][aria-expanded="true"]:where(:not([data-suppress-active-style])),
+    .button[data-variant="surface"][data-state="open"],
+    .button[data-variant="surface"][data-selected]
+  )::before {
+    background-color: var(--button-background-color-hover);
+  }
+  @media (hover: hover) {
+    .button[data-variant="surface"]:where(:not([data-disabled])):hover::before {
+      background-color: var(--button-background-color-hover);
+    }
+  }
+  .button[data-variant="surface"]:where(:not([data-disabled])):active::before {
+    background-color: var(--button-background-color-active);
+  }
+  .button[data-variant="surface"]:where(:not([data-disabled])):active::before,
+  .button[data-variant="surface"]:where(:not([data-disabled])):active::after {
+    transform: scale(var(--scale));
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="primary"]) {
+    --button-background-color: var(--color-background-accent-soft-alpha);
+    --button-background-color-hover: var(--color-background-accent-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-accent-soft-alpha-active);
+    --button-text-color: var(--color-text-accent-soft);
+    --button-ring-color: var(--color-ring-primary-soft);
+  }
+  .button[data-variant="soft"]:where([data-color="secondary"]) {
+    --button-background-color: color-mix(in oklab, var(--color-text) 5%, transparent);
+    --button-background-color-hover: color-mix(in oklab, var(--color-text) 10%, transparent);
+    --button-text-color: var(--color-text);
+  }
+  .button[data-variant="surface"]:where([data-color="secondary"]) {
+    --button-background-color: var(--color-background-secondary-soft-alpha);
+    --button-background-color-hover: var(--color-background-secondary-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-secondary-soft-alpha-active);
+    --button-text-color: var(--color-text-secondary-soft);
+    --button-ring-color: var(--color-ring-secondary-soft);
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="success"]) {
+    --button-background-color: var(--color-background-success-soft-alpha);
+    --button-background-color-hover: var(--color-background-success-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-success-soft-alpha-active);
+    --button-text-color: var(--color-text-success-soft-alpha);
+    --button-border-color: var(--color-border-success-outline);
+    --button-ring-color: var(--color-ring-success-soft);
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="danger"]) {
+    --button-background-color: var(--color-background-danger-soft-alpha);
+    --button-background-color-hover: var(--color-background-danger-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-danger-soft-alpha-active);
+    --button-text-color: var(--color-text-danger-soft-alpha);
+    --button-border-color: var(--color-border-danger-outline);
+    --button-ring-color: var(--color-ring-danger-soft);
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="warning"]) {
+    --button-background-color: var(--color-background-warning-soft-alpha);
+    --button-background-color-hover: var(--color-background-warning-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-warning-soft-alpha-active);
+    --button-text-color: var(--color-text-warning-soft-alpha);
+    --button-border-color: var(--color-border-warning-outline);
+    --button-ring-color: var(--color-ring-warning-soft);
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="caution"]) {
+    --button-background-color: var(--color-background-caution-soft-alpha);
+    --button-background-color-hover: var(--color-background-caution-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-caution-soft-alpha-active);
+    --button-text-color: var(--color-text-caution-soft-alpha);
+    --button-border-color: var(--color-border-caution-outline);
+    --button-ring-color: var(--color-ring-caution-soft);
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="info"]) {
+    --button-background-color: var(--color-background-info-soft-alpha);
+    --button-background-color-hover: var(--color-background-info-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-info-soft-alpha-active);
+    --button-text-color: var(--color-text-info-soft-alpha);
+    --button-border-color: var(--color-border-info-outline);
+    --button-ring-color: var(--color-ring-info-soft);
+  }
+  :is(.button[data-variant="soft"], .button[data-variant="surface"]):where([data-color="discovery"]) {
+    --button-background-color: var(--color-background-discovery-soft-alpha);
+    --button-background-color-hover: var(--color-background-discovery-soft-alpha-hover);
+    --button-background-color-active: var(--color-background-discovery-soft-alpha-active);
+    --button-text-color: var(--color-text-discovery-soft-alpha);
+    --button-border-color: var(--color-border-discovery-outline);
+    --button-ring-color: var(--color-ring-discovery-soft);
+  }
+  .button[data-variant="surface"]::before {
+    box-shadow: 0 0 0 1px var(--button-border-color) inset;
+  }
+  .button[data-variant="surface"]:where(:not([data-disabled]))::before {
+    box-shadow:
+      0 0 0 1px var(--button-surface-border-color),
+      var(--button-surface-shadow);
+    background-color: rgba(0, 0, 0, 0);
+  }
+  @media (hover: hover) {
+    .button[data-variant="surface"]:where(:not([data-disabled])):hover::before {
+      box-shadow:
+        0 0 0 1px var(--button-border-color-hover, var(--button-text-color)),
+        var(--button-surface-shadow);
+      background-color: rgba(0, 0, 0, 0);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .button[data-variant="surface"]:where(:not([data-disabled])):hover::before {
+        box-shadow:
+          0 0 0 1px
+            color-mix(in srgb, var(--button-border-color-hover, var(--button-text-color)) 50%, transparent),
+          var(--button-surface-shadow);
+      }
+    }
+  }
+  .button[data-variant="surface"]:where(:not([data-disabled])):where([data-theme="dark"])::before {
+    background-color: var(--button-background-color);
+    box-shadow: 0 0 0 1px var(--button-border-color) inset;
+  }
+  @media (hover: hover) {
+    .button[data-variant="surface"]:where(:not([data-disabled])):where([data-theme="dark"]):hover::before {
+      background-color: var(--button-background-color-hover);
+      box-shadow: 0 0 0 1px var(--button-border-color) inset;
+    }
+  }
+  .button[data-variant="surface"]:where(:not([data-disabled])):where([data-theme="dark"]):active::before {
+    background-color: var(--button-background-color-active);
+  }
+  @container style(--theme-variant: dark) {
+    .button[data-variant="surface"]:where(:not([data-disabled])):where(:not([data-theme]))::before {
+      background-color: var(--button-background-color);
+      box-shadow: 0 0 0 1px var(--button-border-color) inset;
+    }
+    @media (hover: hover) {
+      .button[data-variant="surface"]:where(:not([data-disabled])):where(:not([data-theme])):hover::before {
+        background-color: var(--button-background-color-hover);
+        box-shadow: 0 0 0 1px var(--button-border-color) inset;
+      }
+    }
+    .button[data-variant="surface"]:where(:not([data-disabled])):where(:not([data-theme])):active::before {
+      background-color: var(--button-background-color-active);
+    }
+  }
+  .button[data-variant="surface"]:where([data-color="primary"]) {
+    --button-background-color: var(--color-background-primary-soft-alt);
+    --button-border-color: var(--color-border-primary-soft-alt);
+    --button-border-color-hover: var(--color-border-accent-outline-hover);
+    --button-text-color: var(--color-text-primary-soft-alt);
+  }
+  .button[data-variant="surface"]:where([data-color="secondary"]) {
+    --button-background-color: var(--color-background-secondary-soft-alt);
+    --button-border-color: var(--color-border-secondary-soft-alt);
+    --button-border-color-hover: var(--color-border-secondary-outline-hover);
+    --button-text-color: var(--color-text-secondary-soft-alt);
+  }
+  .button[data-variant="outline"] {
+    --button-paint-border-color: var(--button-border-color);
+    --button-paint-border-color-hover: var(--button-border-color-hover, var(--button-border-color));
+  }
+  .button[data-variant="outline"]:where([data-color="primary"]) {
+    --button-background-color-hover: var(--color-background-primary-outline-hover);
+    --button-border-color: var(--color-border-primary-outline);
+    --button-border-color-hover: var(--color-border-primary-outline-hover);
+    --button-text-color: var(--color-text-primary-outline);
+    --button-text-color-hover: var(--color-text-primary-outline-hover);
+  }
+  .button[data-variant="outline"]:where([data-color="secondary"]) {
+    --button-background-color: var(--color-background-neutral-soft-alpha);
+    --button-background-color-hover: var(--color-background-secondary-ghost-hover);
+    --button-border-color: var(--color-border);
+    --button-text-color: var(--color-text);
+  }
+  .button[data-variant="outline"]:where([data-color="danger"]) {
+    --button-background-color-hover: var(--color-background-danger-outline-hover);
+    --button-border-color: var(--color-border-danger-outline);
+    --button-border-color-hover: var(--color-border-danger-outline-hover);
+    --button-text-color: var(--color-text-danger-outline);
+    --button-text-color-hover: var(--color-text-danger-outline-hover);
+  }
+  .button[data-variant="outline"]:where([data-color="success"]) {
+    --button-background-color-hover: var(--color-background-success-outline-hover);
+    --button-border-color: var(--color-border-success-outline);
+    --button-border-color-hover: var(--color-border-success-outline-hover);
+    --button-text-color: var(--color-text-success-outline);
+    --button-text-color-hover: var(--color-text-success-outline-hover);
+  }
+  .button[data-variant="outline"]:where([data-color="warning"]) {
+    --button-background-color-hover: var(--color-background-warning-outline-hover);
+    --button-border-color: var(--color-border-warning-outline);
+    --button-border-color-hover: var(--color-border-warning-outline-hover);
+    --button-text-color: var(--color-text-warning-outline);
+    --button-text-color-hover: var(--color-text-warning-outline-hover);
+  }
+  .button[data-variant="outline"]:where([data-color="caution"]) {
+    --button-background-color-hover: var(--color-background-caution-outline-hover);
+    --button-border-color: var(--color-border-caution-outline);
+    --button-border-color-hover: var(--color-border-caution-outline-hover);
+    --button-text-color: var(--color-text-caution-outline);
+    --button-text-color-hover: var(--color-text-caution-outline-hover);
+  }
+  .button[data-variant="outline"]:where([data-color="info"]) {
+    --button-background-color-hover: var(--color-background-info-outline-hover);
+    --button-border-color: var(--color-border-info-outline);
+    --button-border-color-hover: var(--color-border-info-outline-hover);
+    --button-text-color: var(--color-text-info-outline);
+    --button-text-color-hover: var(--color-text-info-outline-hover);
+  }
+  .button[data-variant="outline"]:where([data-color="discovery"]) {
+    --button-background-color-hover: var(--color-background-discovery-outline-hover);
+    --button-border-color: var(--color-border-discovery-outline);
+    --button-border-color-hover: var(--color-border-discovery-outline-hover);
+    --button-text-color: var(--color-text-discovery-outline);
+    --button-text-color-hover: var(--color-text-discovery-outline-hover);
+  }
+  .button[disabled] {
+    pointer-events: none;
+  }
+  .button[data-disabled][data-variant]:not(
+      [data-disabled-tone="dimmed"],
+      [data-variant="outline"],
+      [data-variant="solid"],
+      [data-variant="soft"]
+    ) {
+    --button-background-color: var(--color-background-disabled);
+    --button-border-color: var(--color-border-disabled);
+    --button-text-color: var(--color-text-disabled);
+  }
+  .button[data-disabled][data-variant] {
+    cursor: not-allowed;
+    pointer-events: auto;
+  }
+  .button[data-disabled][data-variant]:is(
+      [data-disabled-tone="dimmed"],
+      [data-variant="ghost"],
+      [data-variant="transparent"]
+    ) {
+    opacity: 0.4;
+  }
+  .button:is([data-variant="outline"], [data-variant="solid"], [data-variant="soft"]):is(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ) {
+    cursor: default;
+    opacity: 0.4;
+  }
+  .button[data-disabled][data-variant]:active::before {
+    transform: scale(1);
+  }
+  .buttonInner {
+    flex-direction: inherit;
+    justify-content: center;
+    align-items: center;
+    gap: inherit;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.15s 0.1s;
+    display: flex;
+    position: relative;
+  }
+}

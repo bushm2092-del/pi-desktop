@@ -1,0 +1,23 @@
+/* Tooltip 的圆角与颜色令牌。 */
+@layer theme {
+  :where(:root),
+  :where([data-theme]) {
+    --tooltip-border-radius: var(--radius-2xl);
+    --tooltip-background-color: var(
+      --color-background-tooltip,
+      light-dark(var(--color-background-neutral-solid), var(--color-surface-elevated-secondary))
+    );
+    --tooltip-text-color: var(
+      --color-text-tooltip,
+      light-dark(var(--color-text-neutral-solid), var(--color-text))
+    );
+  }
+  @supports (corner-shape: superellipse(1.5)) {
+    :where(:root),
+    :where([data-theme]) {
+      --tooltip-border-radius: calc(
+        var(--radius-2xl-base, var(--radius-2xl)) * var(--pi-corner-radius-scale, 1.25)
+      );
+    }
+  }
+}

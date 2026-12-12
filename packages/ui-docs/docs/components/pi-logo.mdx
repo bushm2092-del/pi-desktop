@@ -1,0 +1,18 @@
+# PiLogo 品牌标识
+
+可随当前文字颜色和尺寸缩放的 Pi 标志。
+
+## 示例
+
+```tsx file="./_pi-logo.tsx" preview
+```
+
+## 导入方式
+
+```tsx
+import { PiLogo } from "@pi-desktop/ui/components/pi-logo";
+```
+
+## 启动页
+
+桌面端、Web 和移动端共用 `@pi-desktop/platform/loading`。每轮 6.4 秒，从空白开始，三色积木沿虚线提示落下，两次满行消除后合拢成 Pi，再淡出。工作区就绪时立即退出加载状态，无需等待循环结束。开启减少动态效果时显示静态 Pi。

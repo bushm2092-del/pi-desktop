@@ -1,0 +1,107 @@
+/* 应用壳的窗口外观：Electron 壁纸着色、左侧面板、页面表面，以及 vibrancy / acrylic 背板下的材质。 */
+@scope ([data-pi-window-type="electron"] :is([data-app-shell-titlebar], [data-app-shell-header-toolbar], [data-window-titlebar])) to ([data-menu-overlay-surface], [role="tab"], [popover], [role="menu"], [role="dialog"]) {
+  :scope button {
+    border-radius: var(--radius-full);
+    corner-shape: round;
+  }
+}
+[data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+  :is([data-app-shell-frame], [data-app-shell-page-surface="true"]) {
+  background: var(--color-surface-tertiary);
+}
+@supports (color: color-mix(in lab, red, red)) {
+  [data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+    :is([data-app-shell-frame], [data-app-shell-page-surface="true"]) {
+    background: color-mix(in oklab, var(--color-surface-tertiary) 70%, transparent);
+  }
+}
+[data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+  :is([data-app-shell-frame], [data-app-shell-page-surface="true"]) {
+  overflow: visible;
+}
+@container style(--wallpaper-tint-enabled: true) {
+  [data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+    :is([data-app-shell-frame], [data-app-shell-page-surface="true"]) {
+    background: var(--color-surface-tertiary);
+  }
+}
+[data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+  :is([data-app-shell-frame], [data-app-shell-page-surface="true"])[data-app-shell-page-surface="true"] {
+  background: var(--app-shell-page-window-fill);
+}
+[data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+  .app-shell-left-panel:not([data-app-shell-left-panel-appearance="content-surface"]) {
+  background: 0px 0px;
+  overflow: visible;
+}
+[data-pi-window-type="electron"]:not([data-pi-window-chrome="application-menu"])
+  .app-shell-left-panel:not([data-app-shell-left-panel-appearance="content-surface"])::after {
+  inset: 0 calc(-1 * var(--radius-2xl)) 0 auto;
+  width: var(--radius-2xl);
+  background: inherit;
+  content: "";
+  pointer-events: none;
+  position: absolute;
+}
+@container style(--wallpaper-tint-enabled: true) {
+  :root[data-appearance-preset="pi"]:is([data-pi-os="darwin"], [data-pi-os="win32"]) .app-shell-left-panel {
+    --color-text: var(--wallpaper-sidebar-text);
+  }
+  :root[data-appearance-preset="pi"]:is([data-pi-os="darwin"], [data-pi-os="win32"])
+    [data-app-shell-frame][data-app-shell-page-surface="false"] {
+    background-color: var(--app-shell-page-window-fill);
+  }
+  :root[data-appearance-preset="pi"]:is([data-pi-os="darwin"], [data-pi-os="win32"])
+    [data-app-shell-frame][data-app-shell-page-surface="false"]
+    .app-shell-left-panel[data-app-shell-left-panel-appearance="default"] {
+    background-color: var(--app-shell-sidebar-docked-background);
+  }
+}
+html[data-pi-window-type="electron"]:root [data-app-shell-frame][data-app-shell-page-surface="true"] {
+  background-image: linear-gradient(
+    var(--app-shell-sidebar-docked-background),
+    var(--app-shell-sidebar-docked-background)
+  );
+}
+html[data-pi-window-type="electron"]
+  [data-app-shell-frame][data-app-shell-page-surface="true"][data-app-shell-sidebar-open="true"]
+  [data-app-shell-surface-backing]::after {
+  content: "";
+  z-index: 45;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--border-width-hairline) var(--color-border);
+  position: absolute;
+  inset: 0px;
+}
+html[data-pi-window-type="electron"]
+  [data-app-shell-frame][data-app-shell-page-surface="true"]
+  [data-sidebar-navigation-root] {
+  background: 0px 0px !important;
+}
+/* 窗口背板材质（vibrancy / acrylic）下的应用壳。 */
+:root[data-pi-window-type="electron"][data-pi-window-backdrop]
+  [data-app-shell-frame][data-app-shell-page-surface="true"] {
+  background: transparent;
+}
+:root[data-pi-window-backdrop]
+  [data-app-shell-frame][data-app-shell-page-surface="true"][data-app-shell-sidebar-open="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  /* Fill behind the shared content surface’s rounded start corners. */
+  inline-size: calc(var(--app-shell-left-panel-width) + var(--radius-xl-base));
+  pointer-events: none;
+  background: var(--app-shell-material-wash), var(--app-shell-material-tint);
+}
+:root[data-pi-window-type="electron"]:is([data-pi-os="win32"], [data-pi-os="linux"])
+  [data-app-shell-titlebar] {
+  --spacing-token-safe-header-left: 8px;
+}
+/* 为 Windows 标题栏按钮预留位置，右侧面板展开时同样生效。 */
+:root[data-pi-window-backdrop="acrylic"] [data-app-shell-titlebar] {
+  inset-inline-end: max(var(--app-shell-titlebar-end-inset), var(--app-shell-window-controls-width));
+}
+:root[data-pi-window-backdrop="acrylic"] [data-app-shell-tab-row]:not([data-app-shell-titlebar] *) {
+  padding-inline-end: calc(var(--spacing) * 2 + var(--app-shell-window-controls-width));
+}

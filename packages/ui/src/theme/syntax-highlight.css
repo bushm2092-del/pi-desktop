@@ -1,0 +1,99 @@
+/* 语法高亮：hljs 令牌色，Markdown 代码块与文件编辑器共用。 */
+:root {
+  --color-syntax-attribute: light-dark(#b8802b, #f9dc78);
+  --color-syntax-comment: light-dark(var(--gray-fixed-550), var(--gray-fixed-250));
+  --color-syntax-error: light-dark(var(--red-600), var(--red-200));
+  --color-syntax-keyword: light-dark(#ab4f7a, #f8a6c8);
+  --color-syntax-literal: light-dark(#ac4f23, #f1a275);
+  --color-syntax-name: light-dark(#1f4e94, #63a8f8);
+  --color-syntax-string: light-dark(#3a843f, #83d197);
+  --color-syntax-variable: light-dark(#643cae, #b897f4);
+}
+code,
+pre {
+  font-family: var(--font-mono) !important;
+}
+code[class="language-plaintext"] {
+  white-space: pre-line;
+}
+code[class*="language-"],
+pre[class*="language-"],
+code.hljs {
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  tab-size: 4;
+  hyphens: none;
+  background: 0px 0px;
+  line-height: 1.5;
+}
+pre[class*="language-"] {
+  border-radius: 0.3em;
+  overflow: auto;
+}
+:not(pre) > code[class*="language-"],
+:not(pre) > code.hljs {
+  white-space: normal;
+  border-radius: 0.3em;
+  padding: 0.1em;
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: 700;
+}
+.hljs-link {
+  text-decoration: underline;
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--color-syntax-comment);
+  font-style: italic;
+}
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula,
+.hljs-operator {
+  color: var(--color-syntax-keyword);
+}
+.hljs-built_in,
+.hljs-class .hljs-title,
+.hljs-literal,
+.hljs-number {
+  color: var(--color-syntax-literal);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-meta-string {
+  color: var(--color-syntax-string);
+}
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-title,
+.hljs-selector-class,
+.hljs-selector-pseudo {
+  color: var(--color-syntax-variable);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-section,
+.hljs-selector-attr {
+  color: var(--color-syntax-attribute);
+}
+.hljs-name,
+.hljs-selector-tag,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id {
+  color: var(--color-syntax-name);
+}
+.hljs-deletion {
+  color: var(--color-syntax-error);
+}

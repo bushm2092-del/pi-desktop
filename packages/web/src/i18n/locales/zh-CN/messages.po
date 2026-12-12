@@ -1,0 +1,4144 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-21 17:26+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: zh-CN\n"
+
+#. placeholder {0}: project?.name
+#: src/features/projects/remove-project-dialog.tsx:28
+msgid "“{0}” and its chats will be removed from the sidebar. The local folder will be kept."
+msgstr "将从侧栏移除「{0}」及其聊天记录，本地文件夹会保留。"
+
+#. placeholder {0}: thread?.title
+#: src/features/settings/archived/delete-chat-dialog.tsx:25
+msgid "“{0}” and its Pi session file will be permanently deleted. This cannot be undone."
+msgstr "将永久删除「{0}」及其 Pi 会话文件，此操作无法撤销。"
+
+#. placeholder {0}: removing?.name
+#: src/features/remote/remote-host-settings.tsx:133
+msgid "“{0}” will be removed from the run location menu."
+msgstr "将从运行位置菜单移除「{0}」。"
+
+#: ../ui/src/components/markdown/file-mention.tsx:59
+msgid "(line {line})"
+msgstr "（第 {line} 行）"
+
+#: src/features/right-panel/terminal/use-terminal.ts:73
+msgid "[Could not start terminal: {reason}]"
+msgstr "[无法启动终端：{reason}]"
+
+#: src/features/right-panel/terminal/use-terminal.ts:84
+msgid "[Process exited with code {code}]"
+msgstr "[进程已退出，退出码 {code}]"
+
+#: src/features/right-panel/terminal/use-terminal.ts:88
+msgid "[The connection to the backend closed. The terminal has ended.]"
+msgstr "[与后端的连接已断开，终端已结束]"
+
+#. placeholder {0}: transportLabels[server.transport]
+#. placeholder {1}: server.tools.length
+#: src/features/settings/integrations/mcp-settings.tsx:256
+msgid "{0} · {1, plural, one {# tool} other {# tools}}"
+msgstr "{0} · {1, plural, other {# 个工具}}"
+
+#. placeholder {0}: tab.title
+#: src/features/right-panel/terminal/terminal-tab.tsx:29
+msgid "{0} terminal"
+msgstr "{0} 终端"
+
+#: src/features/conversation/codemode-row.tsx:21
+msgid "{callCount, plural, one {# call} other {# calls}}"
+msgstr "{callCount, plural, other {# 次调用}}"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:40
+msgid "{count, plural, one {# browser space} other {# browser spaces}}"
+msgstr "{count, plural, other {# 个浏览空间}}"
+
+#: src/features/settings/archived/archived-group.tsx:18
+msgid "{count, plural, one {# chat} other {# chats}}"
+msgstr "{count, plural, other {# 个聊天}}"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:56
+msgid "{count} slide"
+msgstr "{count} 张幻灯片"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:56
+msgid "{count} slides"
+msgstr "{count} 张幻灯片"
+
+#: src/features/conversation/format-time.ts:28
+msgid "{day}, {time}"
+msgstr "{day} {time}"
+
+#: src/features/right-panel/files/open-in-app-button.tsx:89
+msgid "{label} (default)"
+msgstr "{label}（默认）"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:57
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, other {# 页}}"
+
+#: src/features/settings/model-providers/auth-text.ts:79
+msgid "{provider} API key"
+msgstr "{provider} API 密钥"
+
+#: src/features/conversation/activity-summary.ts:42
+msgid "{reasoningCount, plural, one {# reasoning step} other {# reasoning steps}}"
+msgstr "{reasoningCount, plural, other {# 次思考}}"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:71
+msgid "{tabCount, plural, one {# open tab} other {# open tabs}}"
+msgstr "{tabCount, plural, other {# 个打开的标签页}}"
+
+#: src/features/conversation/compaction-notice.tsx:33
+msgid "{tokens} tokens before compaction"
+msgstr "压缩前 {tokens} 个 token"
+
+#: src/features/conversation/activity-summary.ts:39
+msgid "{toolCount, plural, one {# tool call} other {# tool calls}}"
+msgstr "{toolCount, plural, other {# 次工具调用}}"
+
+#: src/features/composer/composer.tsx:183
+msgid "A message can reference up to 20 files"
+msgstr "一条消息最多能引用 20 个文件"
+
+#: src/features/conversation/side-chat/use-side-chat.ts:44
+msgid "A message can reference up to eight conversation excerpts"
+msgstr "一条消息最多可引用八段会话摘录"
+
+#: src/i18n/error-message.ts:56
+msgid "A sign-in is already in progress for this provider"
+msgstr "此供应商已有认证正在进行"
+
+#: src/i18n/error-message.ts:24
+msgid "A skill with this name already exists"
+msgstr "已存在同名技能"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:202
+msgid "Account"
+msgstr "账号"
+
+#: src/features/threads/search-dialog.tsx:21
+msgid "Actions"
+msgstr "操作"
+
+#: src/features/remote/remote-host-settings.tsx:80
+msgid "Active"
+msgstr "当前使用"
+
+#: src/features/conversation/activity-batch.tsx:72
+#: src/features/conversation/turn-header.tsx:32
+#: src/features/conversation/turn-header.tsx:59
+msgid "Activity"
+msgstr "活动"
+
+#: src/features/sidebar/activity/activity-options.tsx:38
+msgid "Activity view options"
+msgstr "活动视图选项"
+
+#: src/features/composer/add-menu.tsx:34
+#: src/features/settings/integrations/add-integration-dialog.tsx:195
+msgid "Add"
+msgstr "添加"
+
+#: src/features/projects/project-device-picker.tsx:28
+msgid "Add a folder on <0>{device}</0>"
+msgstr "在<0>{device}</0>上添加文件夹"
+
+#: src/features/shortcuts/registry.ts:17
+msgid "Add a local folder as a project"
+msgstr "添加本地文件夹作为项目"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:174
+msgid "Add a provider to use its models in your chats."
+msgstr "添加供应商后，即可在聊天中使用其模型。"
+
+#: src/features/remote/mobile-workspace.tsx:61
+#: src/features/remote/remote-host-settings.tsx:66
+msgid "Add host"
+msgstr "添加主机"
+
+#: src/features/composer/add-menu.tsx:39
+msgid "Add images"
+msgstr "添加图片"
+
+#: src/features/composer/add-menu.tsx:17
+msgid "Add images or a project"
+msgstr "添加图片或项目"
+
+#: src/features/composer/add-menu.tsx:17
+msgid "Add images, files, or a project"
+msgstr "添加图片、文件或项目"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:70
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:71
+msgid "Add level"
+msgstr "添加档位"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:46
+msgid "Add MCP server"
+msgstr "添加 MCP 服务器"
+
+#: src/features/settings/model-providers/provider-model-list.tsx:71
+msgid "Add model"
+msgstr "添加模型"
+
+#: src/features/sidebar/section-actions.tsx:66
+msgid "Add new project"
+msgstr "添加新项目"
+
+#: src/features/composer/add-menu.tsx:51
+msgid "Add project"
+msgstr "添加项目"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:82
+#: src/features/settings/model-providers/model-provider-settings.tsx:170
+msgid "Add provider"
+msgstr "添加供应商"
+
+#: src/features/remote/remote-host-dialog.tsx:92
+msgid "Add remote host"
+msgstr "添加远程主机"
+
+#: src/features/remote/remote-location-menu.tsx:53
+msgid "Add remote host…"
+msgstr "添加远程主机…"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:46
+msgid "Add skill"
+msgstr "添加技能"
+
+#: src/features/right-panel/tabs/tab-strip.tsx:141
+msgid "Add tab"
+msgstr "添加标签页"
+
+#: src/features/conversation/side-chat/conversation-actions.tsx:43
+#: src/features/conversation/side-chat/selection-actions.tsx:29
+msgid "Add to conversation"
+msgstr "添加到对话"
+
+#: src/features/composer/use-draft-images.ts:48
+msgid "Add up to 4 images with a combined size of 512 KB or less"
+msgstr "最多添加 4 张图片，总大小不能超过 512 KB"
+
+#. placeholder {0}: added.length
+#: src/features/settings/model-providers/custom-provider-form.tsx:107
+msgid "Added {0} models to the draft."
+msgstr "已将 {0} 个模型加入草稿。"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:195
+msgid "Adding…"
+msgstr "正在添加…"
+
+#: src/features/right-panel/browser/address-bar.tsx:39
+msgid "Address bar"
+msgstr "地址栏"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:83
+msgid "Agent is in control"
+msgstr "Agent 正在控制"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:64
+msgid "Agent is paused"
+msgstr "Agent 已暂停"
+
+#: src/features/right-panel/tabs/tab-item.tsx:105
+msgid "Agent is using this tab"
+msgstr "Agent 正在操作此标签"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:29
+msgid "Agent is working"
+msgstr "Agent 操作中"
+
+#: src/features/settings/settings-sections.tsx:80
+msgid "Agent resources"
+msgstr "Agent 资源"
+
+#: src/features/settings/notification-settings.tsx:66
+#: src/features/threads/search-dialog.tsx:20
+msgid "All"
+msgstr "全部"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:17
+msgid "All chats"
+msgstr "全部聊天"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:26
+#: src/features/threads/search-dialog.tsx:114
+msgid "All projects"
+msgstr "所有项目"
+
+#: src/features/right-panel/changes/changes-panel.tsx:70
+msgid "All turns"
+msgstr "全部轮次"
+
+#: src/features/settings/notification-settings.tsx:36
+msgid "Allow notifications in your browser or system settings"
+msgstr "请在浏览器或系统设置中允许通知"
+
+#: src/features/settings/integrations/skill-settings.tsx:234
+msgid "Allowed"
+msgstr "允许"
+
+#. placeholder {0}: i18n._(error)
+#: src/features/shortcuts/use-shortcut-recorder.ts:50
+msgid "Already used by “{0}”"
+msgstr "已被「{0}」使用"
+
+#: src/i18n/error-message.ts:29
+msgid "An MCP server with this name already exists"
+msgstr "已存在同名 MCP 服务器"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:41
+msgid "Annotate slide"
+msgstr "标注幻灯片"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:13
+msgid "Annotation note"
+msgstr "标注备注"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:46
+msgid "Annotations could not be saved on this device."
+msgstr "无法在此设备上保存标注。"
+
+#: src/i18n/error-message.ts:93
+msgid "Another relay connection attempt is already in progress"
+msgstr "正在进行另一项中转连接请求"
+
+#: src/features/threads/search-dialog.tsx:116
+msgid "Any time"
+msgstr "不限时间"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:123
+#: src/features/settings/model-providers/custom-provider-form.tsx:210
+msgid "API base URL"
+msgstr "API 基础地址"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:183
+#: src/features/settings/model-providers/provider-authentication.tsx:263
+#: src/features/settings/model-providers/provider-key-form.tsx:48
+#: src/features/settings/model-providers/provider-ui.tsx:24
+msgid "API key"
+msgstr "API 密钥"
+
+#: src/features/settings/model-providers/provider-ui.tsx:24
+msgid "API key configured. Enter a new key to replace it."
+msgstr "已配置 API 密钥，输入新密钥可替换。"
+
+#: src/features/settings/settings-sections.tsx:85
+msgid "API key OAuth subscription model catalog custom endpoint"
+msgstr "API 密钥 OAuth 订阅 模型目录 自定义接口"
+
+#: src/features/settings/model-providers/provider-ui.tsx:56
+msgid "API key saved"
+msgstr "已保存 API 密钥"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:220
+#: src/features/settings/model-providers/custom-provider-form.tsx:222
+msgid "API protocol"
+msgstr "API 协议"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:51
+msgid "API value for {level}"
+msgstr "{level} 的 API 参数值"
+
+#: src/features/settings/settings-sections.tsx:41
+msgid "App"
+msgstr "应用"
+
+#: src/features/settings/settings-sections.tsx:51
+msgid "Appearance"
+msgstr "外观"
+
+#: src/features/settings/model-providers/auth-text.ts:45
+msgid "Application Default Credentials"
+msgstr "应用默认凭据"
+
+#: src/features/sidebar/thread-quick-actions.tsx:19
+#: src/features/threads/thread-actions-menu.tsx:145
+msgid "Archive"
+msgstr "归档"
+
+#: src/features/settings/settings-sections.tsx:111
+msgid "archive archived delete unarchive restore"
+msgstr "已归档 归档 删除 取消归档 恢复 archived"
+
+#: src/features/projects/project-actions-menu.tsx:88
+#: src/features/shortcuts/registry.ts:19
+msgid "Archive chat"
+msgstr "归档聊天"
+
+#: src/features/shortcuts/registry.ts:19
+msgid "Archive the current chat"
+msgstr "归档当前聊天"
+
+#: src/features/threads/search-dialog.tsx:23
+#: src/features/threads/search-dialog.tsx:41
+msgid "Archived"
+msgstr "已归档"
+
+#: src/features/settings/settings-sections.tsx:110
+#: src/features/sidebar/activity/activity-options.tsx:81
+msgid "Archived chats"
+msgstr "已归档的聊天"
+
+#: src/features/settings/data-cleanup.tsx:58
+msgid "Archived conversations"
+msgstr "已归档聊天"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:58
+msgid "Arguments"
+msgstr "参数"
+
+#: src/features/composer/composer.tsx:73
+msgid "Ask anything"
+msgstr "随心输入"
+
+#: src/features/conversation/side-chat/conversation-actions.tsx:47
+#: src/features/conversation/side-chat/selection-actions.tsx:31
+#: src/features/conversation/use-conversation-content.tsx:64
+msgid "Ask in side chat"
+msgstr "在侧边聊天中提问"
+
+#: src/features/conversation/agent-message.tsx:104
+#: src/features/conversation/session-tree/branch-options.tsx:109
+msgid "Assistant"
+msgstr "助手"
+
+#. placeholder {0}: index + 1
+#: src/features/conversation/user-message.tsx:36
+msgid "Attached image {0}"
+msgstr "附件图片 {0}"
+
+#: src/features/composer/composer-queue.tsx:27
+msgid "Attached images"
+msgstr "附加图片"
+
+#: src/features/settings/integrations/mcp-settings.tsx:25
+msgid "Authentication required"
+msgstr "需要认证"
+
+#: src/features/composer/model-picker/effort-controls.tsx:21
+msgid "Automatic"
+msgstr "自动"
+
+#: src/features/settings/integrations/skill-settings.tsx:232
+msgid "Automatic model invocation"
+msgstr "模型自动调用"
+
+#: src/features/settings/model-providers/auth-text.ts:34
+msgid "AWS credentials or bearer token"
+msgstr "AWS 凭据或持有者令牌"
+
+#: src/features/settings/model-providers/auth-text.ts:36
+msgid "AWS profile"
+msgstr "AWS 配置文件"
+
+#: src/features/projects/browse-project-folders.tsx:122
+#: src/features/right-panel/browser/browser-toolbar.tsx:44
+#: src/features/settings/model-providers/add-provider-form.tsx:91
+#: src/features/shell/titlebar.tsx:69
+msgid "Back"
+msgstr "返回"
+
+#: src/features/right-panel/browser/spaces/browser-workspace-controls.tsx:18
+msgid "Back to browser overview"
+msgstr "返回浏览器总览"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:125
+msgid "Back to message"
+msgstr "返回消息"
+
+#: src/features/settings/notification-settings.tsx:11
+msgid "Background notifications"
+msgstr "后台运行通知"
+
+#: src/features/settings/model-providers/auth-text.ts:35
+msgid "Bearer token"
+msgstr "持有者令牌"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:182
+msgid "Bookmark turn"
+msgstr "收藏此轮对话"
+
+#: src/features/composer/commands/catalog.ts:20
+#: src/features/conversation/session-tree/session-tree-dialog.tsx:24
+msgid "Branch from a previous message"
+msgstr "从之前的消息创建分支"
+
+#: src/features/conversation/message-command-menu.tsx:64
+msgid "Branch to a new chat"
+msgstr "分支到新聊天"
+
+#: src/features/projects/browse-project-folders.tsx:72
+msgid "Browse folders on the selected device"
+msgstr "浏览所选设备上的文件夹"
+
+#: src/features/settings/plugin-settings.tsx:44
+msgid "Browse packages"
+msgstr "浏览插件"
+
+#: src/features/right-panel/browser/browser-overview-button.tsx:13
+#: src/features/right-panel/browser/browser-tab.tsx:118
+#: src/features/right-panel/browser/browser-tab.tsx:172
+#: src/features/right-panel/new-tab/launcher.tsx:36
+#: src/features/right-panel/tabs/tab-item.tsx:59
+#: src/features/sidebar/sidebar-actions.tsx:35
+msgid "Browser"
+msgstr "浏览器"
+
+#: src/features/settings/plugin-settings.tsx:17
+msgid "Browser automation"
+msgstr "浏览器自动化"
+
+#: src/features/settings/model-providers/auth-text.ts:6
+msgid "Browser login (default)"
+msgstr "浏览器登录（默认）"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:46
+msgid "Browser spaces"
+msgstr "浏览空间"
+
+#: src/features/settings/plugin-settings.tsx:49
+msgid "Built-in capabilities"
+msgstr "内置能力"
+
+#: src/features/conversation/usage-details.tsx:42
+msgid "Cache hit rate"
+msgstr "缓存命中率"
+
+#: src/features/conversation/usage-details.tsx:40
+msgid "Cache read"
+msgstr "缓存读取"
+
+#: src/features/conversation/usage-details.tsx:41
+msgid "Cache write"
+msgstr "缓存写入"
+
+#: src/features/conversation/tool-row.tsx:152
+msgid "Called"
+msgstr "调用了"
+
+#: src/features/conversation/activity-summary.ts:27
+msgid "Called {name}"
+msgstr "调用了 {name}"
+
+#: src/features/conversation/tool-row.tsx:152
+msgid "Calling"
+msgstr "正在调用"
+
+#: src/features/conversation/activity-summary.ts:27
+msgid "Calling {name}"
+msgstr "正在调用 {name}"
+
+#: src/features/right-panel/browser/browser-states.tsx:19
+msgid "Can't display this page here"
+msgstr "无法在此处显示"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:28
+#: src/features/conversation/user-message-editor.tsx:64
+#: src/features/projects/create-project-dialog.tsx:170
+#: src/features/projects/edit-project-dialog.tsx:81
+#: src/features/projects/remove-project-dialog.tsx:32
+#: src/features/remote/paired-devices-dialog.tsx:110
+#: src/features/remote/remote-host-dialog.tsx:156
+#: src/features/remote/remote-host-settings.tsx:140
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:28
+#: src/features/settings/archived/delete-chat-dialog.tsx:34
+#: src/features/settings/data-cleanup.tsx:38
+#: src/features/settings/integrations/add-integration-dialog.tsx:188
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:169
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:221
+#: src/features/settings/model-providers/custom-provider-form.tsx:254
+#: src/features/settings/model-providers/provider-authentication.tsx:215
+#: src/features/settings/model-providers/provider-authentication.tsx:348
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:58
+#: src/features/threads/thread-form-dialog.tsx:63
+msgid "Cancel"
+msgstr "取消"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:348
+msgid "Cancelling…"
+msgstr "正在取消…"
+
+#: src/features/composer/commands/catalog.ts:14
+msgid "Change reasoning effort"
+msgstr "调整推理强度"
+
+#: src/features/right-panel/changes/changes-panel.tsx:80
+msgid "Change scope: {scopeLabel}"
+msgstr "变更范围：{scopeLabel}"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:62
+msgid "Change trust on the computer running Pi."
+msgstr "请在运行 Pi 的电脑上修改项目信任。"
+
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:52
+#: src/features/right-panel/changes/changes-panel.tsx:173
+msgid "Changed files"
+msgstr "已更改的文件"
+
+#: src/features/right-panel/changes/changes-panel.tsx:75
+#: src/features/right-panel/file-editor/file-toolbar.tsx:86
+#: src/features/right-panel/new-tab/launcher.tsx:47
+#: src/features/right-panel/tabs/tab-item.tsx:59
+msgid "Changes"
+msgstr "变更"
+
+#: src/features/settings/plugin-settings.tsx:73
+msgid "Changes take effect the next time the agent starts a run."
+msgstr "更改将在下一次 Agent 运行开始时生效。"
+
+#: src/features/conversation/side-chat/use-side-chat.ts:33
+msgid "Chat"
+msgstr "聊天"
+
+#. placeholder {0}: thread.title
+#: src/features/threads/thread-actions-menu.tsx:38
+msgid "Chat actions: {0}"
+msgstr "聊天操作：{0}"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:64
+msgid "Chat activity"
+msgstr "聊天活动"
+
+#: src/features/composer/commands/command-dialogs.tsx:47
+msgid "Chat information"
+msgstr "聊天信息"
+
+#: src/features/shell/app-shell.tsx:129
+#: src/features/shell/titlebar.tsx:67
+#: src/features/sidebar/sidebar-panel.tsx:115
+msgid "Chat navigation"
+msgstr "会话导航"
+
+#: src/i18n/error-message.ts:13
+msgid "Chat not found"
+msgstr "会话不存在"
+
+#: src/features/sidebar/sidebar-panel.tsx:198
+msgid "Chat sidebar options"
+msgstr "聊天侧边栏选项"
+
+#: src/features/conversation/conversation-details.tsx:48
+#: src/features/conversation/conversation-details.tsx:48
+#: src/features/conversation/conversation-details.tsx:52
+#: src/features/conversation/conversation-details.tsx:53
+msgid "Chat statistics"
+msgstr "会话统计"
+
+#: src/features/settings/preference-panels.tsx:77
+#: src/features/settings/preference-panels.tsx:79
+msgid "Chat text size"
+msgstr "聊天字号"
+
+#: src/features/threads/rename-thread-dialog.tsx:41
+msgid "Chat title"
+msgstr "聊天标题"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:42
+msgid "Chat type"
+msgstr "聊天类型"
+
+#: src/features/threads/search-dialog.tsx:22
+#: src/features/threads/search-dialog.tsx:40
+msgid "Chats"
+msgstr "聊天"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:41
+msgid "Check again"
+msgstr "重新检测"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:76
+msgid "Check the server name and connection fields."
+msgstr "请检查服务器名称和连接配置。"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:33
+msgid "Checking Radius…"
+msgstr "正在检测 Radius…"
+
+#: src/features/remote/pair-phone-dialog.tsx:134
+msgid "Checking relay connection…"
+msgstr "正在检查中转连接…"
+
+#: src/features/projects/browse-project-folders.tsx:70
+#: src/features/projects/create-project-dialog.tsx:82
+msgid "Choose a folder"
+msgstr "选择文件夹"
+
+#: src/features/composer/commands/catalog.ts:13
+#: src/features/composer/model-picker/index.tsx:42
+#: src/features/composer/model-picker/index.tsx:93
+#: src/features/composer/model-picker/model-list-view.tsx:40
+#: src/features/composer/model-picker/model-list-view.tsx:41
+msgid "Choose a model"
+msgstr "选择模型"
+
+#: src/features/composer/commands/use-composer-commands.ts:103
+msgid "Choose a model by its full provider/model ID"
+msgstr "请使用完整的供应商/模型 ID 选择模型"
+
+#: src/features/composer/composer-utility-rail.tsx:83
+#: src/features/composer/composer-utility-rail.tsx:98
+msgid "Choose a project"
+msgstr "选择项目"
+
+#: src/features/composer/commands/use-composer-commands.ts:52
+#: src/i18n/error-message.ts:69
+msgid "Choose a project first"
+msgstr "请先选择项目"
+
+#: src/features/composer/add-menu.tsx:48
+msgid "Choose a project for the new chat"
+msgstr "为新聊天选择项目"
+
+#: src/features/composer/completion/use-input-completion.ts:88
+msgid "Choose a project to reference files"
+msgstr "选择一个项目以引用文件"
+
+#: src/features/composer/commands/use-composer-commands.ts:125
+#: src/i18n/error-message.ts:61
+msgid "Choose a reasoning level supported by the selected model"
+msgstr "请选择此模型支持的推理档位"
+
+#: src/i18n/error-message.ts:33
+msgid "Choose a regular file or folder in the project"
+msgstr "请选择项目中的普通文件或文件夹"
+
+#: src/features/composer/use-draft-images.ts:43
+msgid "Choose a valid PNG, JPEG, WebP, or GIF image"
+msgstr "请选择有效的 PNG、JPEG、WebP 或 GIF 图片"
+
+#: src/features/projects/create-project-dialog.tsx:82
+msgid "Choose again"
+msgstr "重新选择"
+
+#: src/features/composer/commands/use-composer-commands.ts:175
+msgid "Choose HTML, JSONL, or Markdown for export"
+msgstr "请选择 HTML、JSONL 或 Markdown 格式"
+
+#: src/features/settings/preference-panels.tsx:68
+msgid "Choose light, dark, or follow the system"
+msgstr "选择浅色、深色，或跟随系统"
+
+#: src/features/settings/preference-panels.tsx:23
+msgid "Choose the language used in Pi Desktop"
+msgstr "选择 Pi Desktop 的界面语言"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:43
+msgid "Choose where to open"
+msgstr "选择打开位置"
+
+#: src/features/settings/data-cleanup.tsx:50
+msgid "Clear"
+msgstr "清理"
+
+#: src/features/settings/settings-sections.tsx:117
+msgid "clear drafts images notifications cache"
+msgstr "清理 草稿 图片 通知 缓存"
+
+#: src/features/settings/data-cleanup.tsx:24
+msgid "Clear drafts, attachment references, and local notifications for this window."
+msgstr "清理此窗口的草稿、附件引用与本机通知记录。"
+
+#: src/features/settings/data-cleanup.tsx:23
+#: src/features/settings/data-cleanup.tsx:32
+msgid "Clear local data"
+msgstr "清理本机数据"
+
+#: src/features/settings/model-providers/provider-picker.tsx:36
+msgid "Clear search"
+msgstr "清空搜索"
+
+#. placeholder {0}: action.title
+#: src/features/shortcuts/shortcut-row.tsx:56
+msgid "Clear shortcut: {0}"
+msgstr "清除快捷键：{0}"
+
+#: src/features/settings/data-cleanup.tsx:28
+msgid "Clear…"
+msgstr "清理…"
+
+#: src/features/right-panel/browser/operation-labels.ts:14
+msgid "Clicking an element"
+msgstr "正在点击元素"
+
+#: ../ui/src/components/alert/alert.tsx:67
+#: ../ui/src/components/dialog/dialog.tsx:48
+#: src/features/remote/pair-phone-dialog.tsx:151
+#: src/features/remote/paired-devices-dialog.tsx:131
+#: src/features/remote/relay-setup-form.tsx:89
+#: src/features/settings/integrations/skill-settings.tsx:241
+msgid "Close"
+msgstr "关闭"
+
+#: src/features/right-panel/browser/spaces/browser-workspace-controls.tsx:47
+msgid "Close browser workspace"
+msgstr "关闭浏览器工作区"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:57
+msgid "Close slide thumbnails"
+msgstr "关闭幻灯片缩略图"
+
+#: src/features/right-panel/browser/browser-menu.tsx:39
+msgid "Close tab"
+msgstr "关闭标签页"
+
+#: src/features/right-panel/tabs/tab-item.tsx:115
+msgid "Close tab: {title}"
+msgstr "关闭标签页：{title}"
+
+#: src/features/right-panel/browser/operation-labels.ts:9
+msgid "Closing browser tab"
+msgstr "正在关闭浏览器标签"
+
+#: src/features/settings/plugin-settings.tsx:18
+msgid "CodeMode"
+msgstr "CodeMode"
+
+#: src/features/right-panel/changes/changes-panel.tsx:72
+msgid "Collapse all changes"
+msgstr "折叠所有变更"
+
+#: src/features/sidebar/section-actions.tsx:31
+msgid "Collapse all projects"
+msgstr "折叠全部项目"
+
+#: src/features/sidebar/thread-rows.tsx:62
+msgid "Collapse side chats"
+msgstr "收起侧边聊天"
+
+#: src/features/settings/preference-panels.tsx:97
+msgid "Comfortable"
+msgstr "宽松"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:54
+msgid "Command"
+msgstr "命令"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:37
+msgid "Command copied"
+msgstr "已复制命令"
+
+#: src/features/conversation/tool-row.tsx:85
+msgid "Command failed ({text})"
+msgstr "命令失败（{text}）"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:50
+msgid "Command output"
+msgstr "命令输出"
+
+#: src/features/right-panel/files/open-file-applications.tsx:36
+msgid "Command Prompt"
+msgstr "命令提示符"
+
+#: src/features/composer/completion/use-input-completion.ts:100
+msgid "Commands"
+msgstr "命令"
+
+#: src/features/settings/preference-panels.tsx:95
+msgid "Compact"
+msgstr "紧凑"
+
+#: src/features/composer/commands/catalog.ts:24
+msgid "Compact the current context"
+msgstr "压缩当前上下文"
+
+#: src/features/composer/composer.tsx:256
+#: src/features/conversation/run-lifecycle-status.tsx:31
+msgid "Compacting context…"
+msgstr "正在压缩上下文…"
+
+#: src/features/conversation/compaction-notice.tsx:31
+msgid "Compaction was interrupted"
+msgstr "压缩已中断"
+
+#: src/features/conversation/usage-details.tsx:44
+msgid "Compactions"
+msgstr "压缩次数"
+
+#: src/features/settings/model-providers/auth-text.ts:20
+msgid "Complete login in your browser, or paste the authorization code / redirect URL here:"
+msgstr "在浏览器中完成登录，或在此粘贴授权码或重定向地址"
+
+#: src/features/settings/model-providers/auth-text.ts:28
+msgid "Complete login in your browser, or paste the final redirect URL here:"
+msgstr "在浏览器中完成登录，或在此粘贴最终的重定向地址"
+
+#: src/features/settings/model-providers/auth-text.ts:24
+msgid "Complete sign-in in your browser, or paste the authorization code / redirect URL here:"
+msgstr "在浏览器中完成登录，或在此粘贴授权码或重定向地址"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:25
+#: src/features/settings/notification-settings.tsx:64
+msgid "Completed"
+msgstr "完成"
+
+#: src/features/composer/composer-utility-rail.tsx:71
+msgid "Composer toolbar"
+msgstr "编辑器工具栏"
+
+#: src/features/settings/model-providers/auth-text.ts:42
+msgid "Configure AWS credentials, then press Enter to continue"
+msgstr "配置 AWS 凭据后点击「继续」"
+
+#: src/features/composer/model-picker/model-list-view.tsx:76
+msgid "Configure model credentials in Pi first"
+msgstr "请先在 Pi 中配置模型凭据"
+
+#: src/features/remote/pair-phone-dialog.tsx:164
+msgid "Configure relay"
+msgstr "配置中转"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:302
+msgid "Configure through the host environment."
+msgstr "请在本机环境中配置凭据。"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:159
+msgid "Configured providers"
+msgstr "已配置的供应商"
+
+#: src/features/remote/remote-host-dialog.tsx:99
+msgid "Confirm the relay address and pair this host."
+msgstr "确认中转地址后配对这台主机。"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:112
+msgid "Connect a local command or an HTTP MCP server."
+msgstr "通过本地命令或 HTTP 地址连接 MCP 服务器。"
+
+#: src/features/settings/model-providers/radius-search.tsx:72
+msgid "Connect Radius MCP using your signed-in account. Pi can use search and other Radius tools your account can access. Your organization controls search availability and pricing."
+msgstr "使用当前登录的账号连接 Radius MCP。Pi 可使用网页搜索和此账号有权限使用的其他 Radius 工具。搜索的可用性和费用取决于组织设置。"
+
+#: src/features/remote/pair-phone-dialog.tsx:85
+msgid "Connect this computer to a relay to pair a phone."
+msgstr "请先将本机连接到中转，再配对手机。"
+
+#: src/features/remote/relay-setup-form.tsx:92
+msgid "Connect to relay"
+msgstr "连接中转"
+
+#: src/features/remote/paired-devices-dialog.tsx:81
+#: src/features/settings/integrations/mcp-settings.tsx:21
+msgid "Connected"
+msgstr "已连接"
+
+#: src/features/remote/relay-setup-form.tsx:92
+msgid "Connecting to relay…"
+msgstr "正在连接中转…"
+
+#: src/features/remote/remote-host-dialog.tsx:97
+msgid "Connecting to the host from your pairing invitation."
+msgstr "正在连接配对邀请中的主机。"
+
+#: src/features/settings/integrations/mcp-settings.tsx:144
+#: src/features/settings/integrations/mcp-settings.tsx:222
+msgid "Connecting…"
+msgstr "正在连接…"
+
+#: src/features/settings/integrations/mcp-settings.tsx:22
+msgid "Connection failed"
+msgstr "连接失败"
+
+#: src/features/conversation/tool-input-preview.tsx:11
+msgid "Content to write"
+msgstr "待写入内容"
+
+#: src/features/conversation/compaction-notice.tsx:28
+msgid "Context compacted"
+msgstr "上下文已压缩"
+
+#: src/features/conversation/run-lifecycle-status.tsx:23
+msgid "Context compaction failed."
+msgstr "上下文压缩失败。"
+
+#: src/features/conversation/conversation-usage.tsx:47
+#: src/features/conversation/usage-details.tsx:31
+msgid "Context usage"
+msgstr "上下文占用"
+
+#: src/features/conversation/compaction-notice.tsx:30
+msgid "Context was automatically compacted"
+msgstr "上下文已自动压缩"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:125
+msgid "Context window"
+msgstr "上下文窗口"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:96
+msgid "Continue"
+msgstr "继续"
+
+#: src/features/conversation/use-conversation-content.tsx:64
+msgid "Continue the conversation"
+msgstr "继续对话"
+
+#: src/features/conversation/side-chat/quote-references.tsx:16
+msgid "Conversation references"
+msgstr "会话引用"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:119
+msgid "Conversation turns"
+msgstr "会话轮次导航"
+
+#: ../ui/src/components/diff-view/diff-view.tsx:46
+#: src/features/conversation/agent-message-actions.tsx:47
+#: src/features/conversation/user-message.tsx:75
+#: src/features/right-panel/file-editor/file-workspace.tsx:157
+#: src/features/settings/model-providers/provider-authentication.tsx:149
+msgid "Copied"
+msgstr "已复制"
+
+#: src/features/composer/composer.tsx:256
+msgid "Copied to clipboard"
+msgstr "已复制到剪贴板"
+
+#: ../ui/src/components/diff-view/diff-view.tsx:46
+#: src/features/conversation/agent-message-actions.tsx:47
+#: src/features/conversation/side-chat/conversation-actions.tsx:42
+#: src/features/conversation/user-message.tsx:75
+msgid "Copy"
+msgstr "复制"
+
+#: ../ui/src/components/code-block/code-block.tsx:95
+#: src/features/settings/model-providers/provider-authentication.tsx:149
+msgid "Copy code"
+msgstr "复制代码"
+
+#: src/features/settings/model-providers/auth-text.ts:7
+msgid "Copy code login (headless)"
+msgstr "复制授权码登录（适用于无浏览器环境）"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:37
+msgid "Copy command"
+msgstr "复制命令"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:120
+#: src/features/right-panel/files/markdown-file-actions.tsx:79
+msgid "Copy file contents"
+msgstr "复制文件内容"
+
+#: src/features/right-panel/browser/browser-menu.tsx:35
+msgid "Copy link"
+msgstr "复制链接"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:60
+msgid "Copy output"
+msgstr "复制输出"
+
+#: src/features/right-panel/files/files-toolbar.tsx:97
+#: src/features/right-panel/files/markdown-file-actions.tsx:72
+msgid "Copy path"
+msgstr "复制路径"
+
+#: ../ui/src/components/markdown/table.tsx:38
+msgid "Copy table"
+msgstr "复制表格"
+
+#: src/features/composer/commands/catalog.ts:28
+msgid "Copy the last assistant reply"
+msgstr "复制助手的上一条回复"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:58
+#: src/features/right-panel/browser/browser-tab.tsx:147
+msgid "Could not change browser control"
+msgstr "无法切换浏览器控制权"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:26
+msgid "Could not check Radius. Check your connection and try again."
+msgstr "暂时无法获取 Radius 状态，请检查网络后重试。"
+
+#: src/i18n/error-message.ts:66
+msgid "Could not compact this chat"
+msgstr "无法压缩此聊天"
+
+#: src/i18n/error-message.ts:96
+msgid "Could not complete the local file operation"
+msgstr "无法完成本机文件操作"
+
+#: src/i18n/error-message.ts:94
+msgid "Could not connect to the WebSocket relay"
+msgstr "无法连接 WebSocket 中转。"
+
+#: src/features/settings/integrations/mcp-settings.tsx:198
+msgid "Could not connect. Check Pi's MCP configuration and the server status, then reconnect."
+msgstr "无法建立连接。请检查 Pi 的 MCP 配置和服务器状态，然后重新连接。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:135
+msgid "Could not copy the device code."
+msgstr "无法复制设备码。"
+
+#: src/i18n/error-message.ts:14
+msgid "Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config."
+msgstr "无法创建会话工作目录。请检查 Pi Desktop 配置中的 conversationWorkspaceRoot。"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:112
+msgid "Could not fetch models."
+msgstr "无法获取模型。"
+
+#: src/i18n/error-message.ts:53
+msgid "Could not fetch models. Check the API address and protocol, or add models manually."
+msgstr "无法获取模型。请检查 API 地址和协议，或手动添加模型。"
+
+#: src/i18n/error-message.ts:16
+msgid "Could not find the user message for this turn"
+msgstr "找不到这一轮的用户消息"
+
+#: src/features/conversation/agent-message.tsx:161
+msgid "Could not generate a reply. Try again."
+msgstr "生成失败，请重试"
+
+#: src/i18n/error-message.ts:79
+msgid "Could not initialize the backend"
+msgstr "后端初始化失败"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:60
+msgid "Could not load browser space sources"
+msgstr "无法加载浏览空间的来源信息"
+
+#: src/features/composer/model-picker/model-list-view.tsx:69
+msgid "Could not load Pi models"
+msgstr "无法读取 Pi 模型"
+
+#: src/features/settings/desktop-power-settings.tsx:57
+msgid "Could not load the power setting."
+msgstr "无法读取唤醒设置。"
+
+#: src/features/right-panel/browser/browser-tab.tsx:186
+msgid "Could not load this page. Try reloading or opening it in your browser."
+msgstr "无法加载此页面。请尝试刷新或在外部浏览器打开。"
+
+#: src/features/right-panel/right-panel.tsx:80
+msgid "Could not open browser tab"
+msgstr "无法打开浏览器标签页"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:125
+msgid "Could not open the sign-in page."
+msgstr "无法打开登录页面。"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:115
+msgid "Could not open this presentation."
+msgstr "无法打开此演示文稿。"
+
+#: src/i18n/error-message.ts:101
+msgid "Could not parse the request"
+msgstr "无法解析请求"
+
+#: src/i18n/error-message.ts:18
+msgid "Could not reach this address"
+msgstr "无法访问该网址"
+
+#: src/features/composer/use-draft-images.ts:82
+msgid "Could not read the selected images"
+msgstr "无法读取所选图片"
+
+#: src/i18n/error-message.ts:34
+msgid "Could not read this directory"
+msgstr "无法读取此目录"
+
+#. placeholder {0}: errorMessage(query.error)
+#: src/features/settings/integrations/mcp-settings.tsx:55
+msgid "Could not reconnect: {0}"
+msgstr "重新连接失败：{0}"
+
+#. placeholder {0}: errorMessage(query.error)
+#: src/features/settings/integrations/skill-settings.tsx:51
+msgid "Could not reload skills: {0}"
+msgstr "重新读取技能失败：{0}"
+
+#: src/i18n/error-message.ts:58
+msgid "Could not remove the credential from Pi"
+msgstr "无法移除 Pi 保存的凭据"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:192
+msgid "Could not remove the stored credential."
+msgstr "无法移除已保存的凭据。"
+
+#: src/features/settings/notification-settings.tsx:76
+msgid "Could not request notification permission"
+msgstr "无法请求通知权限"
+
+#: src/i18n/error-message.ts:62
+msgid "Could not save Pi's default model or reasoning effort"
+msgstr "无法保存 Pi 的默认模型或思考强度"
+
+#: src/i18n/error-message.ts:30
+msgid "Could not save Pi's MCP configuration"
+msgstr "无法保存 Pi 的 MCP 配置"
+
+#: src/i18n/error-message.ts:50
+msgid "Could not save Pi's models.json"
+msgstr "无法保存 Pi 的 models.json"
+
+#: src/i18n/error-message.ts:59
+msgid "Could not save the API key in Pi"
+msgstr "无法将 API 密钥保存到 Pi"
+
+#: src/features/settings/desktop-power-settings.tsx:57
+msgid "Could not save the power setting."
+msgstr "无法保存唤醒设置。"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:171
+msgid "Could not save the provider."
+msgstr "无法保存供应商。"
+
+#: src/i18n/error-message.ts:25
+msgid "Could not save the skill"
+msgstr "无法保存技能"
+
+#: src/i18n/error-message.ts:41
+msgid "Could not save this file"
+msgstr "无法保存此文件"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:42
+msgid "Could not share the presentation."
+msgstr "无法分享此演示文稿。"
+
+#: src/i18n/error-message.ts:20
+msgid "Could not start the terminal"
+msgstr "无法启动终端"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:49
+msgid "Could not submit the sign-in step."
+msgstr "无法提交当前登录步骤。"
+
+#: src/features/projects/create-project-dialog.tsx:138
+msgid "Create a project for a folder on the selected device"
+msgstr "为所选设备上的文件夹创建项目"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:113
+msgid "Create a skill from a description and Markdown instructions."
+msgstr "填写描述和 Markdown 指令来创建技能。"
+
+#: src/features/projects/project-select-menu.tsx:50
+msgid "Create new project…"
+msgstr "创建新项目…"
+
+#: src/features/projects/create-project-dialog.tsx:137
+#: src/features/projects/create-project-dialog.tsx:178
+msgid "Create project"
+msgstr "创建项目"
+
+#: src/features/settings/model-providers/provider-ui.tsx:59
+msgid "Credential command in models.json"
+msgstr "models.json 中的凭据命令"
+
+#: src/features/conversation/session-tree/branch-options.tsx:113
+msgid "Current branch"
+msgstr "当前分支"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:131
+msgid "Current project"
+msgstr "当前项目"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:53
+#: src/features/settings/model-providers/add-provider-form.tsx:86
+msgid "Custom model API"
+msgstr "自定义模型 API"
+
+#: src/features/settings/preference-panels.tsx:63
+msgid "Dark"
+msgstr "深色"
+
+#: src/features/settings/settings-sections.tsx:106
+msgid "Data and privacy"
+msgstr "数据与隐私"
+
+#: src/features/settings/settings-sections.tsx:116
+msgid "Data cleanup"
+msgstr "数据清理"
+
+#: src/features/settings/preference-panels.tsx:83
+#: src/features/settings/preference-panels.tsx:96
+msgid "Default"
+msgstr "默认"
+
+#: src/features/settings/archived/archived-chat-row.tsx:31
+#: src/features/settings/archived/delete-chat-dialog.tsx:42
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:66
+msgid "Delete"
+msgstr "删除"
+
+#. placeholder {0}: provider.name
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:53
+msgid "Delete “{0}” and its model catalog from Pi’s models.json?"
+msgstr "从 Pi 的 models.json 删除「{0}」及其模型目录？"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:26
+msgid "Delete annotation"
+msgstr "删除标注"
+
+#. placeholder {0}: thread.title
+#: src/features/settings/archived/archived-chat-row.tsx:30
+msgid "Delete archived chat: {0}"
+msgstr "删除已归档的聊天：{0}"
+
+#: src/features/settings/archived/delete-chat-dialog.tsx:23
+msgid "Delete chat"
+msgstr "删除聊天"
+
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:47
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:51
+msgid "Delete provider"
+msgstr "删除供应商"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:158
+msgid "Description"
+msgstr "描述"
+
+#: src/features/threads/move-thread-dialog.tsx:46
+msgid "Destination project"
+msgstr "目标项目"
+
+#: src/features/settings/model-providers/auth-text.ts:8
+msgid "Device code login (headless)"
+msgstr "设备码登录（适用于无浏览器环境）"
+
+#: src/features/settings/integrations/skill-settings.tsx:76
+msgid "Diagnostics"
+msgstr "诊断"
+
+#: src/features/settings/integrations/mcp-settings.tsx:163
+msgid "Disable"
+msgstr "停用"
+
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/skill-settings.tsx:191
+msgid "Disable skill {0}"
+msgstr "停用技能 {0}"
+
+#: src/features/settings/integrations/mcp-settings.tsx:23
+#: src/features/settings/integrations/skill-settings.tsx:165
+#: src/features/settings/integrations/skill-settings.tsx:231
+msgid "Disabled"
+msgstr "已停用"
+
+#: src/features/settings/integrations/mcp-settings.tsx:144
+#: src/features/settings/integrations/mcp-settings.tsx:222
+msgid "Disabling…"
+msgstr "正在停用…"
+
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:29
+msgid "Discard changes"
+msgstr "放弃更改"
+
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:23
+msgid "Discard unsaved changes?"
+msgstr "放弃未保存的更改？"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:47
+msgid "Dismiss"
+msgstr "关闭"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:202
+#: src/features/settings/model-providers/provider-model-row.tsx:94
+msgid "Display name"
+msgstr "显示名称"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:68
+msgid "Do not trust"
+msgstr "不信任"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:80
+msgid "Download"
+msgstr "下载"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:83
+msgid "Download original presentation"
+msgstr "下载原始演示文稿"
+
+#: src/features/right-panel/browser/operation-labels.ts:24
+msgid "Downloading a file"
+msgstr "正在下载文件"
+
+#: src/features/right-panel/browser/operation-labels.ts:16
+msgid "Dragging an element"
+msgstr "正在拖拽元素"
+
+#: src/features/right-panel/browser/operation-labels.ts:26
+msgid "Dropping onto an element"
+msgstr "正在拖放到元素"
+
+#: src/features/composer/commands/catalog.ts:21
+msgid "Duplicate the current chat"
+msgstr "复制当前聊天"
+
+#: src/features/remote/remote-host-dialog.tsx:112
+msgid "e.g. Development server"
+msgstr "例如：开发服务器"
+
+#: src/features/projects/project-actions-menu.tsx:46
+#: src/features/remote/remote-host-settings.tsx:92
+#: src/features/right-panel/file-editor/file-toolbar.tsx:88
+msgid "Edit"
+msgstr "编辑"
+
+#. placeholder {0}: host.name
+#: src/features/remote/remote-host-settings.tsx:91
+msgid "Edit {0}"
+msgstr "编辑 {0}"
+
+#: src/features/conversation/user-message.tsx:81
+#: src/features/conversation/user-message.tsx:86
+msgid "Edit and resend"
+msgstr "编辑后重发"
+
+#: src/features/projects/edit-project-dialog.tsx:42
+msgid "Edit project"
+msgstr "编辑项目"
+
+#: src/features/remote/remote-host-dialog.tsx:92
+msgid "Edit remote host"
+msgstr "编辑远程主机"
+
+#. placeholder {0}: action.title
+#: src/features/shortcuts/shortcut-row.tsx:39
+msgid "Edit shortcut: {0}"
+msgstr "编辑快捷键：{0}"
+
+#: src/features/remote/remote-host-dialog.tsx:95
+msgid "Edit the display name of this paired host."
+msgstr "编辑已配对主机的显示名称。"
+
+#: src/i18n/error-message.ts:52
+msgid "Edit this provider in Pi"
+msgstr "请在 Pi 中编辑此供应商"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:78
+msgid "Edit this provider in Pi’s models.json."
+msgstr "请在 Pi 的 models.json 中编辑此供应商。"
+
+#: src/features/conversation/activity-summary.ts:11
+#: src/features/conversation/tool-row.tsx:112
+msgid "Edited"
+msgstr "已编辑"
+
+#. placeholder {0}: files.length
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:48
+msgid "Edited {0, plural, one {# file} other {# files}}"
+msgstr "已编辑{0, plural, other {# 个文件}}"
+
+#: src/features/conversation/activity-summary.ts:11
+#: src/features/conversation/tool-row.tsx:112
+msgid "Editing"
+msgstr "正在编辑"
+
+#. placeholder {0}: formatDuration(elapsed, i18n.locale)
+#: src/features/conversation/turn-header.tsx:59
+msgid "Elapsed: {0}"
+msgstr "用时 {0}"
+
+#: src/features/settings/integrations/mcp-settings.tsx:163
+#: src/features/settings/model-providers/radius-search.tsx:32
+msgid "Enable"
+msgstr "启用"
+
+#: src/features/settings/model-providers/radius-search.tsx:70
+msgid "Enable Radius web search?"
+msgstr "启用 Radius 网页搜索？"
+
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/skill-settings.tsx:191
+msgid "Enable skill {0}"
+msgstr "启用技能 {0}"
+
+#: src/features/settings/model-providers/radius-search.tsx:78
+msgid "Enable web search"
+msgstr "启用网页搜索"
+
+#: src/features/settings/integrations/skill-settings.tsx:231
+msgid "Enabled"
+msgstr "已启用"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:23
+msgid "Enabled · Advanced with zero data retention (paid)"
+msgstr "已开启 · 高级搜索（零数据保留，付费）"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:22
+msgid "Enabled · Fast with zero data retention (paid)"
+msgstr "已开启 · 快速搜索（零数据保留，付费）"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:21
+msgid "Enabled · Free"
+msgstr "已开启 · 免费"
+
+#: src/features/settings/model-providers/auth-text.ts:75
+msgid "Enter {provider} API key"
+msgstr "输入 {provider} API 密钥"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:131
+msgid "Enter a name and an HTTP or HTTPS API base URL without credentials, a query, or a fragment."
+msgstr "请输入名称和 HTTP 或 HTTPS API 基础地址。地址中请勿填写凭据、查询参数或片段。"
+
+#: src/features/right-panel/browser/address-bar.tsx:58
+#: src/features/right-panel/new-tab/launcher-search.tsx:37
+msgid "Enter a URL"
+msgstr "输入网址"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:84
+msgid "Enter a valid name, description, and instructions for the skill."
+msgstr "请填写有效的技能名称、描述和指令。"
+
+#: src/i18n/error-message.ts:87
+msgid "Enter a valid pairing code"
+msgstr "请输入有效的配对码。"
+
+#: src/features/right-panel/new-tab/launcher-search.tsx:130
+msgid "Enter a valid URL or select a project to search files."
+msgstr "请输入有效网址，或选择项目后搜索文件。"
+
+#: src/i18n/error-message.ts:88
+msgid "Enter a WebSocket relay URL without credentials or query parameters"
+msgstr "请输入不带凭据或查询参数的 WebSocket 中继地址"
+
+#: src/features/settings/model-providers/auth-text.ts:38
+msgid "Enter Amazon Bedrock bearer token"
+msgstr "输入 Amazon Bedrock 持有者令牌"
+
+#: src/i18n/error-message.ts:46
+msgid "Enter an absolute path to a local folder"
+msgstr "请输入本机目录的绝对路径"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:71
+#: src/features/settings/model-providers/custom-provider-form.tsx:68
+#: src/features/settings/model-providers/provider-key-form.tsx:32
+msgid "Enter an API key without control characters."
+msgstr "请输入不含控制字符的 API 密钥。"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:76
+msgid "Enter an HTTP or HTTPS API base URL without credentials, a query, or a fragment."
+msgstr "请输入 HTTP 或 HTTPS API 地址，去掉凭据、查询参数和片段。"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:63
+#: src/features/settings/model-providers/provider-ui.tsx:23
+msgid "Enter API key"
+msgstr "填写 API 密钥"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:136
+msgid "Enter at least one model and use a unique ID for each row."
+msgstr "请至少添加一个模型，并为每个模型填写唯一 ID。"
+
+#: src/features/settings/model-providers/auth-text.ts:39
+msgid "Enter AWS profile name"
+msgstr "输入 AWS 配置文件名称"
+
+#: src/features/settings/model-providers/auth-text.ts:50
+msgid "Enter Cloudflare account ID"
+msgstr "输入 Cloudflare 账号 ID"
+
+#: src/features/settings/model-providers/auth-text.ts:51
+msgid "Enter Cloudflare AI Gateway ID"
+msgstr "输入 Cloudflare AI Gateway ID"
+
+#: src/features/settings/model-providers/auth-text.ts:48
+msgid "Enter Google Cloud location"
+msgstr "输入 Google Cloud 区域"
+
+#: src/features/settings/model-providers/auth-text.ts:47
+msgid "Enter Google Cloud project ID"
+msgstr "输入 Google Cloud 项目 ID"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:71
+msgid "Enter one NAME=value pair per line with distinct names."
+msgstr "每行填写一组 NAME=value，名称不能重复。"
+
+#: src/features/settings/model-providers/auth-text.ts:49
+msgid "Enter service account credentials file path"
+msgstr "输入服务账号凭据文件路径"
+
+#: src/features/remote/pair-phone-dialog.tsx:120
+msgid "Enter the HTTPS address that serves your Pi Desktop Web app."
+msgstr "输入手机可访问的 Pi Desktop Web HTTPS 地址。"
+
+#: src/features/remote/remote-host-dialog.tsx:100
+msgid "Enter the relay URL and the one-time pairing code."
+msgstr "输入中继地址和一次性配对码。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:143
+msgid "Enter this device code on the provider’s sign-in page."
+msgstr "请在供应商的登录页面输入此设备码。"
+
+#: src/features/composer/composer.tsx:355
+msgid "Enter to steer · Alt+Enter to queue a follow-up"
+msgstr "Enter 插入指令 · Alt+Enter 排队续发"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:86
+#: src/features/settings/model-providers/custom-provider-form.tsx:146
+msgid "Enter token limits as positive counts, such as 128K or 1M."
+msgstr "请输入正数作为 token 上限，例如 128K 或 1M。"
+
+#: src/features/settings/model-providers/provider-ui.tsx:57
+msgid "Environment credentials"
+msgstr "本机环境凭据"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+msgid "Environment variables (optional)"
+msgstr "环境变量（选填）"
+
+#: src/features/settings/model-providers/auth-text.ts:37
+msgid "Existing AWS credential chain"
+msgstr "已有 AWS 凭据链"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:126
+msgid "Exit presentation"
+msgstr "退出演示"
+
+#: src/features/right-panel/changes/changes-panel.tsx:72
+msgid "Expand all changes"
+msgstr "展开所有变更"
+
+#: src/features/sidebar/section-actions.tsx:30
+msgid "Expand all projects"
+msgstr "展开全部项目"
+
+#: src/features/shortcuts/registry.ts:24
+msgid "Expand or collapse the sidebar"
+msgstr "展开或收起侧边栏"
+
+#: src/features/sidebar/thread-rows.tsx:62
+msgid "Expand side chats"
+msgstr "展开侧边聊天"
+
+#. placeholder {0}: new Date(invite.data.expiresAt).toLocaleTimeString(i18n.locale, { hour: "numeric", minute: "2-digit" })
+#: src/features/remote/pair-phone-dialog.tsx:130
+msgid "Expires at {0}. Use this code once."
+msgstr "{0} 过期。此二维码只能使用一次。"
+
+#: src/features/composer/commands/command-dialogs.tsx:82
+#: src/features/conversation/conversation-details.tsx:41
+msgid "Export"
+msgstr "导出"
+
+#: src/features/composer/commands/catalog.ts:29
+#: src/features/composer/commands/command-dialogs.tsx:48
+#: src/features/conversation/conversation-details.tsx:31
+#: src/features/conversation/conversation-details.tsx:32
+msgid "Export chat"
+msgstr "导出聊天"
+
+#: src/features/settings/settings-sections.tsx:99
+msgid "extension browser automation codemode scripts tools"
+msgstr "扩展 浏览器 自动化 codemode 脚本 工具"
+
+#: src/features/conversation/activity-summary.ts:31
+#: src/features/conversation/tool-row.tsx:48
+#: src/features/settings/notification-settings.tsx:65
+msgid "Failed"
+msgstr "失败"
+
+#: src/features/settings/model-providers/provider-model-list.tsx:38
+msgid "Fetch available models"
+msgstr "获取可用模型"
+
+#: src/features/settings/model-providers/provider-model-list.tsx:38
+msgid "Fetching models…"
+msgstr "正在获取模型…"
+
+#: src/features/conversation/tool-row.tsx:101
+#: src/features/conversation/tool-row.tsx:119
+#: src/features/conversation/tool-row.tsx:139
+msgid "File"
+msgstr "文件"
+
+#: src/features/right-panel/files/open-file-applications.tsx:30
+msgid "File Explorer"
+msgstr "文件资源管理器"
+
+#: src/features/settings/integrations/skill-settings.tsx:236
+msgid "File location"
+msgstr "文件位置"
+
+#: src/features/right-panel/files/open-file-applications.tsx:32
+msgid "File Manager"
+msgstr "文件管理器"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:106
+#: src/features/right-panel/files/files-toolbar.tsx:42
+msgid "File options"
+msgstr "文件选项"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:77
+msgid "File view"
+msgstr "文件视图"
+
+#: src/features/right-panel/new-tab/launcher-search.tsx:112
+#: src/features/right-panel/new-tab/launcher.tsx:44
+#: src/features/right-panel/tabs/tab-item.tsx:59
+msgid "Files"
+msgstr "文件"
+
+#: src/features/right-panel/browser/operation-labels.ts:18
+msgid "Filling a form"
+msgstr "正在填写表单"
+
+#: src/features/right-panel/changes/changes-panel.tsx:176
+#: src/features/right-panel/changes/changes-panel.tsx:177
+msgid "Filter changed files"
+msgstr "筛选变更文件"
+
+#: src/features/files/project-file-picker.tsx:66
+#: src/features/files/project-file-picker.tsx:67
+msgid "Filter files in this folder"
+msgstr "筛选此文件夹中的文件"
+
+#: src/features/composer/commands/catalog.ts:16
+msgid "Find and resume a chat"
+msgstr "查找并继续聊天"
+
+#: src/features/right-panel/files/open-file-applications.tsx:28
+msgid "Finder"
+msgstr "访达"
+
+#: src/features/conversation/run-lifecycle-status.tsx:34
+msgid "Finishing response…"
+msgstr "正在完成回复…"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:29
+msgid "Fit to window"
+msgstr "适应窗口"
+
+#: src/features/sidebar/sidebar-header.tsx:19
+msgid "Focus current chat"
+msgstr "聚焦当前聊天"
+
+#: src/features/composer/composer-queue.tsx:34
+msgid "Follow-up"
+msgstr "待续发"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:189
+msgid "For local servers that accept any key, enter a placeholder to make the model available in Pi."
+msgstr "本地服务如果接受任意密钥，可填写占位值，让模型出现在 Pi 的可用列表中。"
+
+#: src/features/right-panel/browser/browser-toolbar.tsx:52
+#: src/features/shell/titlebar.tsx:72
+msgid "Forward"
+msgstr "前进"
+
+#: src/features/conversation/activity-summary.ts:13
+#: src/features/conversation/tool-row.tsx:49
+msgid "Found"
+msgstr "已查找"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:72
+msgid "From beginning"
+msgstr "从头开始"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:73
+msgid "From current slide"
+msgstr "从当前幻灯片开始"
+
+#: src/features/settings/settings-sections.tsx:45
+msgid "General"
+msgstr "常规"
+
+#: src/features/remote/pair-phone-dialog.tsx:160
+msgid "Generate QR code"
+msgstr "生成二维码"
+
+#: src/features/sidebar/activity/activity-thread-row.tsx:17
+#: src/features/sidebar/thread-item.tsx:45
+msgid "Generating"
+msgstr "正在生成"
+
+#: src/features/remote/pair-phone-dialog.tsx:160
+msgid "Generating…"
+msgstr "正在生成…"
+
+#: src/i18n/error-message.ts:64
+msgid "Generation ended. Send the message again."
+msgstr "生成已结束，请重新发送消息。"
+
+#: src/features/conversation/run-notifications.ts:35
+msgid "Generation failed"
+msgstr "生成失败"
+
+#: src/features/settings/model-providers/auth-text.ts:32
+msgid "GitHub Enterprise URL/domain (blank for github.com)"
+msgstr "GitHub Enterprise 地址或域名（使用 github.com 时留空）"
+
+#: src/features/files/project-file-picker.tsx:74
+msgid "Go up one level"
+msgstr "返回上一级"
+
+#: src/features/right-panel/browser/operation-labels.ts:11
+msgid "Going back"
+msgstr "正在返回上一页"
+
+#: src/features/settings/model-providers/auth-text.ts:44
+msgid "Google Cloud credentials"
+msgstr "Google Cloud 凭据"
+
+#: src/features/right-panel/browser/operation-labels.ts:21
+msgid "Handling a dialog"
+msgstr "正在处理对话框"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:66
+msgid "Hide API key"
+msgstr "隐藏 API 密钥"
+
+#: src/features/right-panel/files/files-toolbar.tsx:90
+msgid "Hide hidden files"
+msgstr "隐藏隐藏文件"
+
+#: src/features/shell/app-shell.tsx:121
+#: src/features/shell/titlebar.tsx:57
+#: src/features/sidebar/sidebar-header.tsx:35
+msgid "Hide sidebar"
+msgstr "隐藏侧边栏"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:69
+msgid "Hide tabs"
+msgstr "隐藏标签页"
+
+#: src/features/composer/models.ts:12
+msgid "High"
+msgstr "高"
+
+#: src/features/remote/remote-host-dialog.tsx:106
+msgid "Host name"
+msgstr "主机名称"
+
+#: src/features/settings/settings-sections.tsx:73
+msgid "host server public relay WebSocket WSS run location"
+msgstr "主机 服务器 公网 中继 WebSocket WSS 运行位置"
+
+#: src/features/right-panel/browser/operation-labels.ts:15
+msgid "Hovering over an element"
+msgstr "正在悬停元素"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+msgid "HTTP headers (optional)"
+msgstr "HTTP 请求头（选填）"
+
+#: src/features/conversation/session-tree/branch-options.tsx:111
+#: src/features/settings/model-providers/provider-model-row.tsx:35
+msgid "Image"
+msgstr "图片"
+
+#: src/features/composer/composer-attachments.tsx:24
+msgid "Image attachments"
+msgstr "图片附件"
+
+#: src/features/sidebar/activity/activity-options.tsx:63
+msgid "Include pinned chats"
+msgstr "包含置顶聊天"
+
+#: src/features/conversation/tool-input-preview.tsx:15
+msgid "Input preview was truncated"
+msgstr "参数预览已截断"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:143
+msgid "Input types"
+msgstr "输入类型"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:167
+msgid "Instructions (Markdown)"
+msgstr "指令（Markdown）"
+
+#: src/features/settings/integrations/integrations-panel.tsx:46
+msgid "Integration type"
+msgstr "集成类型"
+
+#: src/features/settings/settings-sections.tsx:91
+msgid "Integrations"
+msgstr "集成"
+
+#: src/i18n/error-message.ts:105
+msgid "Internal server error"
+msgstr "服务内部错误"
+
+#: src/features/conversation/activity-summary.ts:33
+#: src/features/conversation/tool-row.tsx:48
+msgid "Interrupted"
+msgstr "已中断"
+
+#: src/i18n/error-message.ts:102
+msgid "Invalid request"
+msgstr "无效请求"
+
+#: src/i18n/error-message.ts:104
+msgid "Invalid request parameters"
+msgstr "请求参数无效"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:143
+msgid "Jump to turn {turn}: {label}"
+msgstr "跳转到第 {turn} 轮：{label}"
+
+#: src/features/settings/desktop-power-settings.tsx:46
+msgid "Keep awake"
+msgstr "保持唤醒"
+
+#: src/features/settings/desktop-power-settings.tsx:47
+msgid "Keep screen on"
+msgstr "屏幕常亮"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:57
+msgid "Keep slide thumbnails open"
+msgstr "固定幻灯片缩略图"
+
+#: src/features/settings/desktop-power-settings.tsx:31
+msgid "Keep the computer awake for local tasks and paired phones while Pi Desktop runs."
+msgstr "Pi Desktop 运行期间保持电脑唤醒，让本地任务继续执行，已配对的手机也可以随时连接。"
+
+#: src/features/settings/model-providers/provider-ui.tsx:58
+msgid "Key in models.json"
+msgstr "models.json 中的密钥"
+
+#: src/features/settings/settings-sections.tsx:63
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#: src/features/settings/preference-panels.tsx:18
+msgid "Language"
+msgstr "语言"
+
+#: src/features/settings/settings-sections.tsx:46
+msgid "language English Chinese send with Enter newline keyboard"
+msgstr "语言 英文 English 简体中文 Chinese 按 Enter 发送 回车 换行 键盘"
+
+#: src/features/settings/preference-panels.tsx:84
+msgid "Large"
+msgstr "大"
+
+#: src/features/threads/search-dialog.tsx:116
+msgid "Last 30 days"
+msgstr "最近 30 天"
+
+#: src/features/threads/search-dialog.tsx:116
+msgid "Last 7 days"
+msgstr "最近 7 天"
+
+#: src/features/right-panel/changes/changes-panel.tsx:70
+msgid "Last turn"
+msgstr "上一轮"
+
+#: src/features/threads/search-dialog.tsx:115
+msgid "Last updated"
+msgstr "最近更新时间"
+
+#: src/features/settings/plugin-settings.tsx:63
+msgid "Let the agent combine tool calls in a script. When browser automation is also enabled, scripts can use its browser API."
+msgstr "让 Agent 在脚本中组合调用工具。同时开启浏览器自动化时，脚本可使用浏览器 API。"
+
+#: src/features/settings/plugin-settings.tsx:52
+msgid "Let the agent use the embedded browser in the local desktop app. This also works without CodeMode."
+msgstr "让 Agent 操作本机桌面应用的内嵌浏览器。关闭 CodeMode 后仍可使用。"
+
+#: src/features/settings/preference-panels.tsx:62
+msgid "Light"
+msgstr "浅色"
+
+#: src/features/right-panel/file-editor/source-editor.tsx:141
+msgid "Line {line} is not available in the current file view."
+msgstr "当前文件视图中无法定位到第 {line} 行。"
+
+#: src/features/conversation/activity-summary.ts:14
+#: src/features/conversation/tool-row.tsx:49
+msgid "Listed"
+msgstr "已列出"
+
+#: ../ui/src/components/markdown/unverified-image.tsx:36
+msgid "Load image"
+msgstr "加载图像"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:51
+#: src/features/settings/integrations/integration-ui.tsx:12
+msgid "Loading"
+msgstr "正在加载"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:73
+#: src/features/threads/search-dialog.tsx:132
+msgid "Loading chats…"
+msgstr "正在读取聊天…"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:37
+msgid "Loading file…"
+msgstr "正在读取文件…"
+
+#: src/features/projects/browse-project-folders.tsx:88
+msgid "Loading folders…"
+msgstr "正在加载文件夹…"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:206
+#: src/features/settings/model-providers/model-provider-settings.tsx:25
+msgid "Loading models…"
+msgstr "正在加载模型…"
+
+#: src/features/remote/paired-devices-dialog.tsx:55
+msgid "Loading paired devices…"
+msgstr "正在加载已配对设备…"
+
+#: src/features/composer/model-picker/model-list-view.tsx:64
+msgid "Loading Pi models…"
+msgstr "正在读取 Pi 模型…"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:116
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:63
+msgid "Loading presentation…"
+msgstr "正在加载演示文稿…"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:136
+msgid "Loading providers…"
+msgstr "正在加载供应商…"
+
+#: src/features/composer/completion/use-input-completion.ts:92
+#: src/features/conversation/conversation-usage.tsx:30
+#: src/features/conversation/session-tree/branch-options.tsx:119
+#: src/features/conversation/side-chat/artifact-preview.tsx:42
+#: src/features/files/project-file-picker.tsx:97
+#: src/features/right-panel/changes/changes-panel.tsx:141
+#: src/features/right-panel/files/file-tree.tsx:105
+#: src/features/right-panel/files/files-panel.tsx:157
+#: src/features/right-panel/files/files-panel.tsx:175
+#: src/features/settings/model-providers/radius-search.tsx:34
+msgid "Loading…"
+msgstr "正在读取…"
+
+#: src/features/composer/models.ts:10
+msgid "Low"
+msgstr "低"
+
+#: src/features/composer/commands/catalog.ts:33
+msgid "Manage MCP servers"
+msgstr "管理 MCP 服务器"
+
+#: src/features/composer/commands/catalog.ts:34
+msgid "Manage Pi project trust"
+msgstr "管理 Pi 项目信任"
+
+#: src/features/composer/commands/catalog.ts:32
+msgid "Manage provider credentials"
+msgstr "管理供应商凭据"
+
+#: src/features/composer/commands/catalog.ts:31
+msgid "Manage provider sign-in"
+msgstr "管理供应商登录"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:24
+msgid "Manage providers on the computer running this workspace."
+msgstr "请在运行此工作区的计算机上管理供应商。"
+
+#: src/features/remote/remote-location-menu.tsx:61
+msgid "Manage remote connections"
+msgstr "管理远程连接"
+
+#: src/features/settings/integrations/skill-settings.tsx:234
+msgid "Manual /skill invocation only"
+msgstr "不允许，仅支持显式 /skill 调用"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:43
+msgid "Map Pi’s levels to the values your API expects. Blank values use Pi’s default."
+msgstr "将 Pi 的档位映射到 API 参数值。留空时使用 Pi 的默认值。"
+
+#: src/features/sidebar/activity/activity-options.tsx:73
+msgid "Mark all as read"
+msgstr "全部标为已读"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:133
+msgid "Max output tokens"
+msgstr "最大输出 token 数"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:56
+msgid "Maximize panel"
+msgstr "进入完整视图"
+
+#: src/features/composer/models.ts:14
+msgid "Maximum"
+msgstr "最高"
+
+#: src/i18n/error-message.ts:28
+msgid "MCP server configuration not found"
+msgstr "MCP 服务器配置不存在"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:69
+msgid "MCP server URL"
+msgstr "MCP 服务器地址"
+
+#: src/features/composer/models.ts:11
+msgid "Medium"
+msgstr "中"
+
+#: src/features/conversation/user-message-editor.tsx:49
+msgid "Message"
+msgstr "消息内容"
+
+#: src/features/conversation/message-command-menu.tsx:49
+msgid "Message actions"
+msgstr "消息操作"
+
+#: src/features/composer/models.ts:9
+msgid "Minimal"
+msgstr "最低"
+
+#: src/features/remote/pair-phone-dialog.tsx:104
+#: src/features/remote/relay-setup-form.tsx:70
+msgid "Mobile Web address"
+msgstr "移动端 Web 地址"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:134
+#: src/features/settings/model-providers/provider-model-list.tsx:36
+msgid "Model catalog"
+msgstr "模型目录"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:85
+msgid "Model ID"
+msgstr "模型 ID"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:84
+msgid "Model ID for row {position}"
+msgstr "第 {position} 行模型 ID"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:93
+msgid "Model name for row {position}"
+msgstr "第 {position} 行模型名称"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:103
+msgid "Model settings for row {position}"
+msgstr "第 {position} 行模型设置"
+
+#: src/features/settings/settings-sections.tsx:84
+msgid "Models and providers"
+msgstr "模型与供应商"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:94
+#: src/features/conversation/message-command-menu.tsx:41
+#: src/features/right-panel/browser/browser-menu.tsx:23
+msgid "More actions"
+msgstr "更多操作"
+
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/skill-settings.tsx:182
+msgid "More actions for {0}"
+msgstr "查看 {0} 更多操作"
+
+#: src/features/threads/move-thread-dialog.tsx:35
+msgid "Move"
+msgstr "移动"
+
+#: src/features/threads/move-thread-dialog.tsx:33
+msgid "Move chat"
+msgstr "移动聊天"
+
+#: src/features/threads/move-thread-dialog.tsx:34
+msgid "Move this chat to a different project in the sidebar. Its working directory stays the same."
+msgstr "更改侧栏中的项目归属，聊天继续使用原执行目录。"
+
+#: src/features/threads/thread-actions-menu.tsx:72
+msgid "Move to project"
+msgstr "移动到项目"
+
+#: src/features/composer/commands/catalog.ts:19
+msgid "Navigate the session tree"
+msgstr "浏览会话树"
+
+#: src/features/right-panel/browser/operation-labels.ts:10
+msgid "Navigating"
+msgstr "正在打开网页"
+
+#: src/features/right-panel/browser/browser-toolbar.tsx:42
+msgid "Navigation"
+msgstr "导航"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:57
+msgid "New browser tab"
+msgstr "新建浏览器标签页"
+
+#: src/features/shortcuts/registry.ts:16
+#: src/features/sidebar/mobile-sidebar-footer.tsx:18
+#: src/features/sidebar/section-actions.tsx:70
+#: src/features/sidebar/sidebar-actions.tsx:23
+#: src/features/threads/search-dialog.tsx:37
+msgid "New chat"
+msgstr "新聊天"
+
+#: src/features/conversation/side-chat/conversation-actions.tsx:47
+msgid "New side chat"
+msgstr "新建侧边聊天"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:21
+#: src/features/right-panel/tabs/tab-item.tsx:68
+msgid "New tab"
+msgstr "新标签页"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:68
+#: src/features/threads/search-dialog.tsx:134
+msgid "No archived chats"
+msgstr "没有已归档的聊天"
+
+#: src/features/files/project-file-picker.tsx:100
+#: src/features/right-panel/files/file-tree.tsx:105
+msgid "No available files in this directory"
+msgstr "此目录没有可用文件"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:53
+msgid "No browser spaces yet"
+msgstr "还没有打开的浏览空间"
+
+#: src/features/sidebar/project-section.tsx:48
+msgid "No chats"
+msgstr "没有聊天"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:75
+#: src/features/sidebar/sidebar-panel.tsx:199
+msgid "No chats yet"
+msgstr "暂无聊天"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:45
+#: src/features/conversation/tool-row.tsx:79
+msgid "No command details"
+msgstr "无命令详情"
+
+#: src/features/right-panel/changes/changes-panel.tsx:143
+msgid "No file changes in this range."
+msgstr "这个范围内没有文件变更。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:327
+msgid "No interactive authentication methods available."
+msgstr "暂无可用的交互式认证方式。"
+
+#: src/features/right-panel/changes/change-row.tsx:76
+msgid "No line-by-line diff was recorded for this file."
+msgstr "这次操作没有记录逐行差异。"
+
+#: src/features/composer/completion/use-input-completion.ts:85
+msgid "No matching commands"
+msgstr "没有匹配的命令"
+
+#: src/features/composer/completion/use-input-completion.ts:94
+#: src/features/right-panel/changes/changes-panel.tsx:143
+msgid "No matching files"
+msgstr "没有匹配的文件"
+
+#: src/features/files/project-file-picker.tsx:99
+msgid "No matching files in this folder"
+msgstr "此文件夹中没有匹配的文件"
+
+#: src/features/settings/integrations/mcp-settings.tsx:72
+msgid "No matching MCP servers"
+msgstr "没有匹配的 MCP 服务器"
+
+#: src/features/conversation/session-tree/branch-options.tsx:119
+msgid "No matching messages"
+msgstr "没有匹配的消息"
+
+#: src/features/composer/model-picker/model-list-view.tsx:76
+msgid "No matching models"
+msgstr "没有匹配的模型"
+
+#: src/features/settings/model-providers/provider-picker.tsx:60
+msgid "No matching providers"
+msgstr "没有匹配的供应商"
+
+#: src/features/threads/search-dialog.tsx:135
+msgid "No matching results"
+msgstr "没有匹配的结果"
+
+#: src/features/settings/settings-dialog.tsx:68
+msgid "No matching settings"
+msgstr "没有匹配的设置"
+
+#: src/features/shortcuts/shortcuts-panel.tsx:36
+msgid "No matching shortcuts"
+msgstr "没有匹配的快捷键"
+
+#: src/features/settings/integrations/skill-settings.tsx:60
+msgid "No matching skills"
+msgstr "没有匹配的技能"
+
+#: src/features/right-panel/files/files-panel.tsx:193
+msgid "No matching workspace files"
+msgstr "未找到匹配的工作区文件"
+
+#: src/features/settings/integrations/mcp-settings.tsx:64
+msgid "No MCP servers are configured. Add a server to get started."
+msgstr "还没有配置 MCP 服务器。请先添加一个服务器。"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:43
+msgid "No models are available in this workspace."
+msgstr "此工作区暂无可用模型。"
+
+#: src/i18n/error-message.ts:71
+msgid "No models are available. Configure a model and credentials in Pi."
+msgstr "没有可用模型，请先在 Pi 中配置模型和凭据"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:109
+msgid "No new models were added."
+msgstr "没有新模型可添加。"
+
+#: src/features/remote/paired-devices-dialog.tsx:65
+msgid "No paired devices yet."
+msgstr "暂无已配对设备。"
+
+#: src/features/projects/project-select-menu.tsx:47
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:68
+msgid "No project"
+msgstr "不在项目中"
+
+#: src/features/projects/browse-project-folders.tsx:107
+msgid "No project folders are available on this device. Set projectBrowseRoots in the server config to choose where to browse."
+msgstr "此设备没有可浏览的项目文件夹。请在服务端配置中通过 projectBrowseRoots 指定目录。"
+
+#: src/features/sidebar/sidebar-panel.tsx:172
+msgid "No projects yet"
+msgstr "暂无项目"
+
+#: src/features/remote/remote-host-settings.tsx:112
+msgid "No remote hosts yet"
+msgstr "暂无远程主机"
+
+#: src/features/projects/edit-project-dialog.tsx:65
+#: src/features/projects/project-actions-menu.tsx:55
+msgid "No section"
+msgstr "无分区"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:78
+msgid "No session"
+msgstr "无会话归属"
+
+#: src/features/projects/browse-project-folders.tsx:118
+msgid "No subfolders"
+msgstr "没有子文件夹"
+
+#: src/features/settings/integrations/mcp-settings.tsx:238
+msgid "No tools were found."
+msgstr "没有读取到工具。"
+
+#: src/features/settings/model-providers/provider-ui.tsx:61
+msgid "Not configured"
+msgstr "未配置"
+
+#: src/features/settings/model-providers/radius-search.tsx:76
+msgid "Not now"
+msgstr "暂不开启"
+
+#: src/features/shortcuts/shortcut-row.tsx:35
+msgid "Not set"
+msgstr "未设置"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:296
+msgid "Not signed in"
+msgstr "未登录"
+
+#: src/features/settings/notification-settings.tsx:59
+#: src/features/settings/notification-settings.tsx:61
+msgid "Notification events"
+msgstr "通知事件"
+
+#: src/features/settings/settings-sections.tsx:57
+msgid "Notifications"
+msgstr "通知"
+
+#: src/features/composer/models.ts:8
+msgid "Off"
+msgstr "关闭"
+
+#: src/features/remote/paired-devices-dialog.tsx:81
+msgid "Offline"
+msgstr "离线"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:62
+msgid "One argument per line"
+msgstr "每行一个参数"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:78
+msgid "One NAME=value per line"
+msgstr "每行填写一组 NAME=value"
+
+#: src/features/remote/pair-phone-dialog.tsx:128
+msgid "One-time phone pairing QR code"
+msgstr "一次性手机配对二维码"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:76
+msgid "Only complete text files can be copied."
+msgstr "仅可复制完整的文本文件。"
+
+#: src/i18n/error-message.ts:31
+msgid "Only files inside the project can be opened"
+msgstr "只能打开项目目录内的文件"
+
+#: src/i18n/error-message.ts:36
+msgid "Only regular files can be previewed"
+msgstr "只能预览普通文件"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:17
+#: src/features/right-panel/new-tab/launcher.tsx:29
+msgid "Open"
+msgstr "打开"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:22
+msgid "Open {name}"
+msgstr "打开 {name}"
+
+#: src/features/right-panel/changes/changes-panel.tsx:26
+msgid "Open a chat to see its file changes."
+msgstr "打开聊天后即可查看该会话的文件变更。"
+
+#: src/features/composer/commands/use-composer-commands.ts:51
+msgid "Open a chat to use this command"
+msgstr "打开一个聊天后再使用此命令"
+
+#: ../ui/src/components/markdown/file-mention.tsx:48
+msgid "Open file"
+msgstr "打开文件"
+
+#: src/features/projects/project-actions-menu.tsx:72
+#: src/features/threads/thread-actions-menu.tsx:80
+msgid "Open file sidebar"
+msgstr "打开文件侧栏"
+
+#: src/features/right-panel/changes/change-row.tsx:56
+#: src/features/right-panel/changes/change-row.tsx:57
+msgid "Open file: {name}"
+msgstr "打开文件：{name}"
+
+#: src/features/shortcuts/registry.ts:17
+#: src/features/threads/search-dialog.tsx:38
+msgid "Open folder"
+msgstr "打开文件夹"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:53
+#: src/features/right-panel/files/open-in-app-button.tsx:49
+msgid "Open in {name}"
+msgstr "在 {name} 中打开"
+
+#: src/features/right-panel/browser/address-bar.tsx:78
+#: src/features/right-panel/browser/browser-menu.tsx:32
+#: src/features/right-panel/browser/browser-states.tsx:23
+msgid "Open in external browser"
+msgstr "在外部浏览器打开"
+
+#: src/features/remote/pair-phone-dialog.tsx:96
+msgid "Open Pi Mobile on your phone and scan the pairing QR code to connect to this computer."
+msgstr "在手机上打开 Pi Mobile，扫描配对二维码即可连接本机。"
+
+#: src/features/right-panel/new-tab/launcher-tab.tsx:129
+msgid "Open project file"
+msgstr "打开项目文件"
+
+#: src/features/composer/commands/catalog.ts:30
+#: src/features/shortcuts/registry.ts:20
+msgid "Open settings"
+msgstr "打开设置"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:63
+msgid "Open side chat"
+msgstr "打开侧边聊天"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:116
+msgid "Open sign-in page"
+msgstr "打开登录页面"
+
+#: src/features/shortcuts/registry.ts:20
+msgid "Open the settings dialog"
+msgstr "打开设置弹窗"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:58
+#: src/features/right-panel/files/open-in-app-button.tsx:50
+msgid "Open with"
+msgstr "打开方式"
+
+#: src/features/right-panel/browser/operation-labels.ts:8
+msgid "Opening browser tab"
+msgstr "正在打开浏览器标签"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:37
+msgid "Organization settings"
+msgstr "组织设置"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:60
+msgid "Output copied"
+msgstr "已复制输出"
+
+#: src/features/conversation/usage-details.tsx:38
+msgid "Output tokens"
+msgstr "输出 token"
+
+#: src/features/conversation/tool-row.tsx:165
+msgid "Output was truncated"
+msgstr "输出已截断"
+
+#: src/features/remote/pair-phone-dialog.tsx:95
+#: src/features/remote/pair-phone-dialog.tsx:182
+msgid "Pair a phone"
+msgstr "配对手机"
+
+#: src/features/remote/mobile-workspace.tsx:37
+msgid "Pair a Pi host to use your workspace on this device."
+msgstr "配对一台 Pi 主机，即可在此设备上使用工作区。"
+
+#: src/features/remote/remote-host-dialog.tsx:164
+msgid "Pair host"
+msgstr "配对主机"
+
+#: src/features/remote/paired-devices-dialog.tsx:69
+msgid "Paired device"
+msgstr "已配对设备"
+
+#: src/features/remote/paired-devices-dialog.tsx:53
+#: src/features/remote/paired-devices-dialog.tsx:146
+msgid "Paired devices"
+msgstr "已配对设备"
+
+#: src/features/remote/remote-host-dialog.tsx:132
+msgid "Pairing code"
+msgstr "配对码"
+
+#: src/features/remote/remote-host-dialog.tsx:164
+msgid "Pairing…"
+msgstr "正在配对…"
+
+#: src/features/right-panel/tabs/tab-strip.tsx:108
+msgid "Panel tabs"
+msgstr "分栏标签页"
+
+#: src/features/settings/model-providers/auth-text.ts:16
+msgid "Paste the code Anthropic shows after you sign in:"
+msgstr "粘贴 Anthropic 登录后显示的授权码"
+
+#: src/features/remote/pair-phone-dialog.tsx:86
+msgid "Phone pairing requires a WSS relay address."
+msgstr "配对手机需要 WSS 中转地址。"
+
+#: src/features/settings/settings-dialog.tsx:96
+msgid "Pi Desktop preferences"
+msgstr "Pi Desktop 偏好"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:54
+msgid "Pi loads project configuration and project resources from trusted folders."
+msgstr "Pi 会加载受信任目录中的项目配置和项目资源。"
+
+#: src/features/settings/plugin-settings.tsx:25
+msgid "Pi Package Catalog"
+msgstr "Pi 官方插件目录"
+
+#: src/features/right-panel/browser/browser-tab.tsx:107
+#: src/features/right-panel/browser/browser-tab.tsx:185
+msgid "Pi pages can't be opened in the embedded browser for security reasons."
+msgstr "为了安全，不能在内嵌浏览器中打开 Pi 自己的页面。"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:52
+msgid "Pi project trust"
+msgstr "Pi 项目信任"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:188
+msgid "Pi uses the credential stored in auth.json before this API key."
+msgstr "Pi 会优先使用 auth.json 中已保存的凭据。"
+
+#: src/i18n/error-message.ts:49
+msgid "Pi's models.json changed. Reopen the provider settings and try again."
+msgstr "Pi 的 models.json 已更改。请重新打开供应商设置后重试。"
+
+#: src/i18n/error-message.ts:48
+msgid "Pi's models.json could not be loaded or edited. Check the file in Pi."
+msgstr "无法加载或编辑 Pi 的 models.json，请在 Pi 中检查文件。"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:155
+msgid "Pi’s models.json needs attention before custom providers can be edited."
+msgstr "编辑自定义供应商前，请先检查 Pi 的 models.json。"
+
+#: src/features/projects/project-actions-menu.tsx:43
+#: src/features/sidebar/sidebar-panel.tsx:154
+#: src/features/sidebar/thread-quick-actions.tsx:18
+#: src/features/threads/thread-actions-menu.tsx:135
+msgid "Pin"
+msgstr "置顶"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:18
+msgid "Pinned chats"
+msgstr "已置顶的聊天"
+
+#: src/features/settings/settings-sections.tsx:98
+msgid "Plugins"
+msgstr "插件"
+
+#: src/features/settings/desktop-power-settings.tsx:23
+msgid "Power mode"
+msgstr "电源模式"
+
+#: src/features/conversation/activity-summary.ts:21
+#: src/features/conversation/tool-row.tsx:67
+msgid "Preparing {name}"
+msgstr "正在准备 {name}"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:373
+msgid "Preparing sign-in…"
+msgstr "正在准备登录…"
+
+#: src/features/conversation/activity-batch.tsx:62
+#: src/features/conversation/run-lifecycle-status.tsx:35
+msgid "Preparing tool calls…"
+msgstr "正在准备工具调用…"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:30
+msgid "Present"
+msgstr "演示"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:45
+msgid "Presentation controls"
+msgstr "演示文稿控件"
+
+#: src/features/shortcuts/shortcut-row.tsx:26
+msgid "Press a new shortcut, or Esc to cancel"
+msgstr "按下新的快捷键，Esc 取消"
+
+#: src/features/right-panel/browser/operation-labels.ts:20
+msgid "Pressing a key"
+msgstr "正在按键"
+
+#: src/features/settings/desktop-power-settings.tsx:22
+msgid "Prevent automatic sleep"
+msgstr "防止电脑自动睡眠"
+
+#: src/features/settings/settings-sections.tsx:36
+msgid "prevent automatic sleep keep awake keep screen on power"
+msgstr "防止电脑自动睡眠 保持唤醒 屏幕常亮 电源模式"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:83
+msgid "Preview"
+msgstr "预览"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:34
+msgid "Preview side chat: {title}"
+msgstr "预览侧边聊天：{title}"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:77
+msgid "Priorities"
+msgstr "优先事项"
+
+#: src/features/projects/project-select-menu.tsx:33
+#: src/features/settings/archived/archived-chats-panel.tsx:50
+#: src/features/settings/integrations/mcp-settings.tsx:153
+#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/settings/integrations/skill-settings.tsx:176
+#: src/features/settings/integrations/skill-settings.tsx:229
+#: src/features/sidebar/sidebar-panel.tsx:170
+#: src/features/threads/search-dialog.tsx:113
+msgid "Project"
+msgstr "项目"
+
+#: src/features/sidebar/project-item.tsx:90
+msgid "Project actions for {label}"
+msgstr "{label} 的项目操作"
+
+#: src/i18n/error-message.ts:26
+msgid "Project context is missing"
+msgstr "缺少项目上下文"
+
+#: src/features/projects/project-device-picker.tsx:23
+msgid "Project device"
+msgstr "项目所在设备"
+
+#: src/features/projects/create-project-dialog.tsx:149
+#: src/features/projects/create-project-dialog.tsx:150
+#: src/features/projects/edit-project-dialog.tsx:49
+msgid "Project name"
+msgstr "项目名称"
+
+#: src/i18n/error-message.ts:44
+msgid "Project not found"
+msgstr "项目不存在"
+
+#: src/features/files/project-file-picker.tsx:62
+#: src/features/files/project-file-picker.tsx:75
+#: src/features/right-panel/files/files-toolbar.tsx:48
+msgid "Project root"
+msgstr "项目根目录"
+
+#: src/features/sidebar/sidebar-panel.tsx:171
+msgid "Project sidebar options"
+msgstr "项目侧边栏选项"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:131
+msgid "Project: {projectName}"
+msgstr "项目：{projectName}"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:53
+msgid "Provider default"
+msgstr "供应商默认值"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:193
+msgid "Provider ID"
+msgstr "供应商 ID"
+
+#: src/features/composer/composer-queue.tsx:14
+msgid "Queued messages"
+msgstr "排队消息"
+
+#: src/features/threads/search-dialog.tsx:39
+msgid "Quick actions"
+msgstr "快捷操作"
+
+#: src/features/conversation/activity-summary.ts:7
+msgid "Ran a command"
+msgstr "已运行命令"
+
+#: src/features/conversation/activity-summary.ts:8
+msgid "Ran a script"
+msgstr "运行了脚本"
+
+#: src/features/conversation/activity-summary.ts:9
+#: src/features/conversation/tool-row.tsx:101
+msgid "Read"
+msgstr "已读取"
+
+#: src/features/conversation/agent-message-actions.tsx:52
+msgid "Read aloud"
+msgstr "朗读"
+
+#: src/features/conversation/activity-summary.ts:9
+#: src/features/conversation/tool-row.tsx:101
+msgid "Reading"
+msgstr "正在读取"
+
+#: src/features/right-panel/browser/operation-labels.ts:22
+msgid "Reading console messages"
+msgstr "正在读取控制台消息"
+
+#: src/features/right-panel/browser/operation-labels.ts:28
+msgid "Reading network requests"
+msgstr "正在读取网络请求"
+
+#: src/features/right-panel/browser/operation-labels.ts:12
+msgid "Reading the page"
+msgstr "正在读取页面"
+
+#: src/features/conversation/usage-details.tsx:39
+msgid "Reasoning (included in output)"
+msgstr "推理（计入输出）"
+
+#: src/features/composer/model-picker/effort-controls.tsx:20
+msgid "Reasoning effort"
+msgstr "推理强度"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:36
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:38
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:39
+msgid "Reasoning levels"
+msgstr "推理等级"
+
+#: src/features/sidebar/sidebar-panel.tsx:196
+msgid "Recent"
+msgstr "最近"
+
+#: src/features/settings/integrations/mcp-settings.tsx:67
+#: src/features/settings/integrations/mcp-settings.tsx:247
+msgid "Reconnect"
+msgstr "重新连接"
+
+#: src/features/rpc/connection-notice.tsx:18
+msgid "Reconnecting · Attempt {reconnectAttempt}"
+msgstr "正在重新连接 · 第 {reconnectAttempt} 次"
+
+#: src/features/settings/integrations/mcp-settings.tsx:52
+msgid "Reconnecting MCP servers and checking their tools…"
+msgstr "正在重新连接 MCP 服务器并检查工具…"
+
+#: src/features/settings/integrations/mcp-settings.tsx:247
+msgid "Reconnecting…"
+msgstr "正在重新连接…"
+
+#: src/features/conversation/usage-details.tsx:43
+msgid "Recorded model calls"
+msgstr "有用量记录的模型调用"
+
+#: src/features/composer/add-menu.tsx:43
+#: src/features/composer/completion/use-input-completion.ts:100
+#: src/features/files/project-file-picker.tsx:59
+msgid "Reference project files"
+msgstr "引用项目文件"
+
+#: src/features/files/project-file-picker.tsx:77
+msgid "Reference this folder"
+msgstr "引用此文件夹"
+
+#: src/features/right-panel/changes/changes-panel.tsx:95
+#: src/features/right-panel/changes/changes-panel.tsx:96
+#: src/features/right-panel/file-editor/file-toolbar.tsx:115
+#: src/features/right-panel/files/files-toolbar.tsx:40
+msgid "Refresh"
+msgstr "刷新"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:97
+msgid "Refresh presentation"
+msgstr "重新加载演示文稿"
+
+#: src/features/right-panel/browser/browser-menu.tsx:29
+msgid "Reload"
+msgstr "重新加载"
+
+#: src/features/right-panel/browser/browser-toolbar.tsx:64
+msgid "Reload page"
+msgstr "重新加载页面"
+
+#: src/features/composer/commands/catalog.ts:36
+msgid "Reload Pi resources"
+msgstr "重新加载 Pi 资源"
+
+#: src/features/conversation/conversation-usage.tsx:67
+msgid "Remaining"
+msgstr "剩余空间"
+
+#: src/features/settings/settings-sections.tsx:58
+msgid "reminders background permissions"
+msgstr "提醒 后台 权限"
+
+#: src/features/settings/settings-sections.tsx:72
+msgid "Remote connections"
+msgstr "远程连接"
+
+#: src/features/remote/remote-location-items.tsx:36
+msgid "Remote hosts"
+msgstr "远程主机"
+
+#: ../ui/src/components/list-field/list-field.tsx:40
+#: src/features/projects/remove-project-dialog.tsx:42
+#: src/features/remote/paired-devices-dialog.tsx:95
+#: src/features/remote/remote-host-settings.tsx:102
+#: src/features/remote/remote-host-settings.tsx:151
+msgid "Remove"
+msgstr "移除"
+
+#. placeholder {0}: host.name
+#: src/features/remote/remote-host-settings.tsx:101
+msgid "Remove {0}"
+msgstr "移除 {0}"
+
+#: src/features/conversation/side-chat/quote-references.tsx:25
+msgid "Remove conversation reference"
+msgstr "移除会话引用"
+
+#: src/features/remote/paired-devices-dialog.tsx:118
+msgid "Remove device"
+msgstr "移除设备"
+
+#: src/features/remote/paired-devices-dialog.tsx:87
+msgid "Remove device {name} ({id})"
+msgstr "移除设备 {name}（{id}）"
+
+#. placeholder {0}: image.name
+#: src/features/composer/composer-attachments.tsx:36
+msgid "Remove image: {0}"
+msgstr "移除图片：{0}"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:60
+msgid "Remove level {level}"
+msgstr "移除 {level} 档位"
+
+#: src/features/projects/edit-project-dialog.tsx:76
+msgid "Remove local project"
+msgstr "移除本地项目"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:115
+msgid "Remove model row {position}"
+msgstr "移除第 {position} 行模型"
+
+#: src/features/projects/project-actions-menu.tsx:92
+#: src/features/projects/remove-project-dialog.tsx:27
+msgid "Remove project"
+msgstr "移除项目"
+
+#: src/features/remote/remote-host-settings.tsx:131
+msgid "Remove remote host"
+msgstr "移除远程主机"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:182
+msgid "Remove turn bookmark"
+msgstr "取消收藏此轮对话"
+
+#: src/features/remote/paired-devices-dialog.tsx:118
+msgid "Removing…"
+msgstr "正在移除…"
+
+#: src/features/threads/thread-actions-menu.tsx:64
+msgid "Rename"
+msgstr "重命名"
+
+#: src/features/composer/commands/catalog.ts:17
+#: src/features/threads/rename-thread-dialog.tsx:27
+msgid "Rename chat"
+msgstr "重命名聊天"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:67
+msgid "Reorder model {position} with the arrow keys"
+msgstr "用方向键移动第 {position} 行模型"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:319
+msgid "Replace key"
+msgstr "更换密钥"
+
+#: src/features/conversation/run-notifications.ts:35
+msgid "Reply complete"
+msgstr "回复已完成"
+
+#: src/features/shell/app-shell.tsx:151
+msgid "Resize sidebar"
+msgstr "调整侧栏宽度"
+
+#: src/features/right-panel/right-panel.tsx:152
+msgid "Resize split view"
+msgstr "调整分栏宽度"
+
+#: src/features/right-panel/browser/operation-labels.ts:27
+msgid "Resizing the page"
+msgstr "正在调整页面大小"
+
+#: src/features/right-panel/terminal/terminal-tab.tsx:33
+msgid "Restart terminal"
+msgstr "重新启动终端"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:144
+msgid "Restore default models"
+msgstr "恢复默认模型"
+
+#. placeholder {0}: action.title
+#: src/features/shortcuts/shortcut-row.tsx:48
+msgid "Restore default: {0}"
+msgstr "恢复默认：{0}"
+
+#: src/features/settings/data-cleanup.tsx:59
+msgid "Restore or delete chats from the archive."
+msgstr "在归档列表中恢复或删除聊天。"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:56
+msgid "Restore panel"
+msgstr "退出完整视图"
+
+#: ../ui/src/components/command-menu/command-menu.tsx:171
+msgid "Result type"
+msgstr "结果类型"
+
+#: src/features/composer/model-picker/model-list-view.tsx:71
+#: src/features/projects/browse-project-folders.tsx:95
+#: src/features/remote/pair-phone-dialog.tsx:166
+#: src/features/remote/paired-devices-dialog.tsx:129
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:65
+#: src/features/settings/integrations/integration-ui.tsx:49
+#: src/features/settings/model-providers/add-provider-form.tsx:130
+#: src/features/settings/model-providers/model-provider-settings.tsx:133
+#: src/features/settings/model-providers/radius-search.tsx:30
+#: src/features/sidebar/activity/activity-sidebar.tsx:70
+msgid "Retry"
+msgstr "重试"
+
+#: src/features/conversation/message-command-menu.tsx:59
+msgid "Retry in a new branch"
+msgstr "在新分支重试"
+
+#. placeholder {0}: liveStatus.attempt
+#. placeholder {1}: liveStatus.maxAttempts
+#: src/features/conversation/run-lifecycle-status.tsx:33
+msgid "Retrying response ({0}/{1})…"
+msgstr "正在重试回复（{0}/{1}）…"
+
+#. placeholder {0}: liveStatus.attempt
+#. placeholder {1}: liveStatus.maxAttempts
+#: src/features/conversation/run-lifecycle-status.tsx:30
+msgid "Retrying summary ({0}/{1})…"
+msgstr "正在重试摘要（{0}/{1}）…"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:74
+msgid "Return to Agent"
+msgstr "交还给 Agent"
+
+#. placeholder {0}: host?.name ?? t`This computer`
+#: src/features/remote/remote-location-menu.tsx:29
+msgid "Run location: {0}"
+msgstr "运行位置：{0}"
+
+#: src/features/conversation/activity-summary.ts:7
+msgid "Running a command"
+msgstr "正在运行命令"
+
+#: src/features/conversation/activity-summary.ts:8
+msgid "Running a script"
+msgstr "正在运行脚本"
+
+#: src/features/right-panel/browser/operation-labels.ts:23
+msgid "Running a script on the page"
+msgstr "正在运行页面脚本"
+
+#: src/features/projects/edit-project-dialog.tsx:84
+#: src/features/remote/remote-host-dialog.tsx:164
+#: src/features/right-panel/file-editor/file-toolbar.tsx:101
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:172
+#: src/features/settings/model-providers/custom-provider-form.tsx:256
+#: src/features/threads/rename-thread-dialog.tsx:30
+msgid "Save"
+msgstr "保存"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:29
+msgid "Save annotation"
+msgstr "保存标注"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:70
+msgid "Save as…"
+msgstr "另存为…"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:86
+msgid "Save key"
+msgstr "保存密钥"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:122
+msgid "Save to"
+msgstr "保存到"
+
+#: src/features/remote/remote-host-settings.tsx:45
+msgid "Saved hosts"
+msgstr "已保存的主机"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:157
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:172
+#: src/features/settings/model-providers/custom-provider-form.tsx:256
+#: src/features/settings/model-providers/provider-key-form.tsx:86
+msgid "Saving…"
+msgstr "正在保存…"
+
+#: src/features/remote/mobile-workspace.tsx:54
+#: src/features/remote/remote-host-settings.tsx:56
+#: src/features/rpc/connection-notice.tsx:40
+msgid "Scan pairing QR code"
+msgstr "扫描配对二维码"
+
+#: src/features/conversation/codemode-row.tsx:26
+msgid "Script calls"
+msgstr "脚本调用"
+
+#: src/features/conversation/scroll-to-bottom-button.tsx:15
+msgid "Scroll to bottom"
+msgstr "滚动到底部"
+
+#: src/features/shortcuts/registry.ts:18
+#: src/features/sidebar/sidebar-header.tsx:70
+#: src/features/threads/search-dialog.tsx:110
+#: src/features/threads/search-dialog.tsx:120
+msgid "Search"
+msgstr "搜索"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:35
+#: src/features/settings/archived/archived-chats-panel.tsx:36
+msgid "Search archived chats"
+msgstr "搜索已归档的聊天"
+
+#: src/features/shortcuts/registry.ts:18
+msgid "Search chats"
+msgstr "搜索聊天"
+
+#: src/features/threads/search-dialog.tsx:111
+msgid "Search chats and actions"
+msgstr "搜索聊天和操作"
+
+#: src/features/right-panel/new-tab/launcher-search.tsx:37
+msgid "Search files or enter a URL"
+msgstr "搜索文件或输入网址"
+
+#: src/features/settings/integrations/integrations-panel.tsx:30
+msgid "Search MCP servers"
+msgstr "搜索 MCP 服务器"
+
+#: src/features/conversation/session-tree/branch-options.tsx:87
+#: src/features/conversation/session-tree/branch-options.tsx:88
+msgid "Search messages"
+msgstr "搜索消息"
+
+#: src/features/composer/model-picker/model-list-view.tsx:44
+#: src/features/composer/model-picker/model-list-view.tsx:45
+msgid "Search models"
+msgstr "搜索模型"
+
+#: src/features/right-panel/browser/address-bar.tsx:56
+msgid "Search or enter a URL"
+msgstr "搜索或输入网址"
+
+#: src/features/threads/search-dialog.tsx:121
+msgid "Search Pi"
+msgstr "搜索 Pi"
+
+#: src/features/settings/model-providers/provider-picker.tsx:29
+#: src/features/settings/model-providers/provider-picker.tsx:30
+msgid "Search providers"
+msgstr "搜索供应商"
+
+#: src/features/settings/settings-navigation.tsx:38
+#: src/features/settings/settings-navigation.tsx:39
+msgid "Search settings"
+msgstr "搜索设置"
+
+#: src/features/shortcuts/shortcuts-panel.tsx:22
+#: src/features/shortcuts/shortcuts-panel.tsx:23
+msgid "Search shortcuts"
+msgstr "搜索快捷键"
+
+#: src/features/settings/integrations/integrations-panel.tsx:30
+msgid "Search skills"
+msgstr "搜索技能"
+
+#: src/features/right-panel/files/files-panel.tsx:137
+#: src/features/right-panel/files/files-panel.tsx:138
+#: src/features/right-panel/files/files-toolbar.tsx:41
+msgid "Search workspace files"
+msgstr "搜索工作区文件"
+
+#: src/features/conversation/activity-summary.ts:12
+#: src/features/conversation/tool-row.tsx:49
+msgid "Searched"
+msgstr "已搜索"
+
+#: src/features/conversation/activity-summary.ts:5
+#: src/features/conversation/tool-row.tsx:139
+msgid "Searching"
+msgstr "正在搜索"
+
+#: src/features/right-panel/browser/operation-labels.ts:13
+msgid "Searching the page"
+msgstr "正在搜索页面"
+
+#: src/features/projects/edit-project-dialog.tsx:60
+#: src/features/projects/project-actions-menu.tsx:49
+msgid "Section"
+msgstr "分区"
+
+#: src/features/settings/model-providers/auth-text.ts:63
+msgid "Select {provider} authentication method:"
+msgstr "选择 {provider} 的认证方式"
+
+#: src/features/settings/model-providers/auth-text.ts:59
+msgid "Select {provider} login method:"
+msgstr "选择 {provider} 的登录方式"
+
+#: src/features/right-panel/new-tab/launcher.tsx:51
+msgid "Select a project to browse files."
+msgstr "选择项目后即可浏览文件。"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:84
+msgid "Select a provider"
+msgstr "选择供应商"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:127
+msgid "Select an object or drag to mark an area."
+msgstr "选择幻灯片对象，或拖动框选区域。"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:90
+#: src/features/settings/model-providers/custom-provider-form.tsx:150
+msgid "Select at least one input type for each model."
+msgstr "请为每个模型选择至少一种输入类型。"
+
+#: src/features/projects/browse-project-folders.tsx:130
+msgid "Select this folder"
+msgstr "选择此文件夹"
+
+#: src/features/conversation/side-chat/selection-actions.tsx:20
+msgid "Selected text actions"
+msgstr "选中文本操作"
+
+#: src/features/right-panel/browser/operation-labels.ts:19
+msgid "Selecting an option"
+msgstr "正在选择选项"
+
+#: src/features/composer/composer.tsx:370
+#: src/features/conversation/user-message-editor.tsx:65
+msgid "Send"
+msgstr "发送"
+
+#: src/features/settings/preference-panels.tsx:19
+msgid "Send with Enter"
+msgstr "按 Enter 发送"
+
+#: src/features/remote/remote-host-dialog.tsx:132
+#: src/features/remote/remote-host-settings.tsx:83
+msgid "Server ID"
+msgstr "服务器 ID"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:138
+msgid "Server name"
+msgstr "服务器名称"
+
+#: src/features/settings/integrations/mcp-settings.tsx:76
+msgid "Servers"
+msgstr "服务器"
+
+#: src/features/settings/settings-sections.tsx:92
+msgid "servers tools connections mcp skills"
+msgstr "服务器 工具 连接 mcp 技能 skills"
+
+#: src/features/settings/model-providers/auth-text.ts:46
+msgid "Service account credentials file"
+msgstr "服务账号凭据文件"
+
+#: src/features/conversation/message-command-menu.tsx:69
+#: src/features/conversation/session-tree/session-tree-dialog.tsx:24
+msgid "Session tree"
+msgstr "会话树"
+
+#: src/features/threads/rename-thread-dialog.tsx:28
+msgid "Set a new title for this chat"
+msgstr "为这条聊天设置新标题"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:320
+msgid "Set API key"
+msgstr "设置 API 密钥"
+
+#: src/features/settings/integrations/mcp-settings.tsx:194
+#: src/features/settings/settings-button.tsx:10
+#: src/features/settings/settings-dialog.tsx:95
+#: src/features/settings/settings-navigation.tsx:33
+#: src/features/settings/settings-navigation.tsx:35
+msgid "Settings"
+msgstr "设置"
+
+#: src/features/settings/settings-dialog.tsx:55
+msgid "Settings content"
+msgstr "设置内容"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:87
+msgid "Share presentation"
+msgstr "分享演示文稿"
+
+#: src/features/right-panel/browser/browser-menu.tsx:38
+msgid "Share with Agent"
+msgstr "共享给 Agent"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:25
+msgid "Shell"
+msgstr "Shell"
+
+#: src/features/settings/settings-sections.tsx:65
+msgid "shortcut hotkey keyboard"
+msgstr "快捷键 键盘"
+
+#: src/features/shortcuts/use-shortcut-recorder.ts:9
+msgid "Shortcuts must include ⌘ or Ctrl"
+msgstr "快捷键必须包含 ⌘ 或 Ctrl"
+
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:78
+msgid "Show {hidden, plural, one {# more file} other {# more files}}"
+msgstr "再显示 {hidden, plural, other {# 个文件}}"
+
+#: src/features/sidebar/section-actions.tsx:43
+msgid "Show all chats"
+msgstr "显示全部聊天"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:66
+msgid "Show API key"
+msgstr "显示 API 密钥"
+
+#: src/features/composer/commands/catalog.ts:18
+msgid "Show chat information"
+msgstr "查看聊天信息"
+
+#: src/features/right-panel/changes/changes-panel.tsx:119
+#: src/features/right-panel/changes/changes-panel.tsx:120
+#: src/features/right-panel/file-editor/file-toolbar.tsx:66
+msgid "Show file tree"
+msgstr "显示文件树"
+
+#: src/features/right-panel/files/files-toolbar.tsx:90
+msgid "Show hidden files"
+msgstr "显示隐藏文件"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:83
+#: src/features/right-panel/files/open-in-app-button.tsx:49
+msgid "Show in file manager"
+msgstr "在文件管理器中显示"
+
+#: src/features/projects/project-actions-menu.tsx:76
+#: src/features/right-panel/files/markdown-file-actions.tsx:83
+msgid "Show in Finder"
+msgstr "在 Finder 中显示"
+
+#: src/features/composer/commands/catalog.ts:35
+msgid "Show keyboard shortcuts"
+msgstr "查看键盘快捷键"
+
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:78
+msgid "Show less"
+msgstr "收起"
+
+#: src/features/sidebar/show-more-row.tsx:16
+msgid "Show more"
+msgstr "展开显示"
+
+#: src/features/sidebar/activity/activity-options.tsx:55
+msgid "Show priorities"
+msgstr "显示优先事项"
+
+#: src/features/sidebar/section-actions.tsx:43
+msgid "Show recent chats only"
+msgstr "仅显示最近的聊天"
+
+#: src/features/shell/titlebar.tsx:57
+msgid "Show sidebar"
+msgstr "显示侧边栏"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:40
+msgid "Show slide thumbnails"
+msgstr "显示幻灯片缩略图"
+
+#: src/features/settings/notification-settings.tsx:38
+msgid "Show system notifications when Pi Desktop is in the background"
+msgstr "Pi Desktop 在后台时显示系统通知"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:69
+msgid "Show tabs"
+msgstr "显示标签页"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:20
+#: src/features/conversation/side-chat/side-chat-pane.tsx:16
+#: src/features/right-panel/tabs/tab-item.tsx:59
+msgid "Side chat"
+msgstr "侧边聊天"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:34
+#: src/features/conversation/side-chat/artifact-preview.tsx:38
+msgid "Side chat preview"
+msgstr "侧边聊天预览"
+
+#: src/features/right-panel/panel-frame.tsx:61
+msgid "Side panel"
+msgstr "侧边聊天"
+
+#: src/features/settings/preference-panels.tsx:90
+#: src/features/settings/preference-panels.tsx:92
+msgid "Sidebar density"
+msgstr "侧栏密度"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:317
+msgid "Sign in"
+msgstr "登录"
+
+#: src/features/settings/model-providers/auth-text.ts:67
+msgid "Sign in to {provider}:"
+msgstr "登录 {provider}"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:24
+msgid "Sign in to Radius again to check web search."
+msgstr "请重新登录 Radius，再检测网页搜索状态。"
+
+#: src/features/settings/model-providers/auth-text.ts:71
+msgid "Sign in with {provider}"
+msgstr "使用 {provider} 登录"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:44
+#: src/features/settings/model-providers/provider-authentication.tsx:289
+msgid "Sign in with an account"
+msgstr "使用账号登录"
+
+#: src/features/settings/model-providers/auth-text.ts:9
+msgid "Sign in with browser (recommended)"
+msgstr "使用浏览器登录（推荐）"
+
+#: src/features/settings/model-providers/auth-text.ts:12
+msgid "Sign in with device code (when signing in from another device)"
+msgstr "使用设备码登录（在另一台设备上授权）"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:224
+msgid "Sign out"
+msgstr "退出登录"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:204
+msgid "Sign out of this provider?"
+msgstr "退出此供应商的账号登录？"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:386
+msgid "Sign-in expired. Start again to continue."
+msgstr "登录已超时，请重新开始。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:382
+msgid "Sign-in failed. Check your credentials or connection and try again."
+msgstr "登录失败，请检查凭据或网络连接后重试。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:256
+msgid "Sign-in is unavailable while Pi is offline."
+msgstr "Pi 处于离线模式时无法登录。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:257
+msgid "Sign-in requires a loopback OAuth callback host."
+msgstr "登录需要使用本机回环地址作为 OAuth 回调主机。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:204
+#: src/features/settings/model-providers/provider-ui.tsx:56
+msgid "Signed in"
+msgstr "已登录"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:138
+msgid "Skill name"
+msgstr "技能名称"
+
+#: src/features/settings/integrations/integrations-panel.tsx:52
+msgid "Skills"
+msgstr "技能"
+
+#. placeholder {0}: index + 1
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:65
+msgid "Slide {0}"
+msgstr "第 {0} 张幻灯片"
+
+#: src/features/settings/preference-panels.tsx:82
+msgid "Small"
+msgstr "小"
+
+#: src/features/settings/integrations/mcp-settings.tsx:59
+msgid "Some Pi MCP configuration could not be read. Check it in the Pi CLI and reconnect. Existing servers are still available."
+msgstr "部分 Pi MCP 配置无法读取。请在 Pi CLI 中检查配置后重新连接，现有服务器仍可继续使用。"
+
+#: src/features/right-panel/files/files-panel.tsx:199
+msgid "Some results are omitted. Try a more specific search."
+msgstr "部分结果未显示，请缩小搜索范围。"
+
+#: src/features/settings/integrations/skill-settings.tsx:228
+msgid "Source"
+msgstr "来源"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:84
+msgid "Source code"
+msgstr "源代码"
+
+#: src/features/projects/create-project-dialog.tsx:153
+#: src/features/projects/edit-project-dialog.tsx:52
+msgid "Source folder"
+msgstr "源文件夹"
+
+#: src/features/right-panel/browser/browser-overview-button.tsx:14
+msgid "Space overview"
+msgstr "空间总览"
+
+#: src/features/composer/commands/catalog.ts:15
+#: src/features/shortcuts/registry.ts:16
+msgid "Start a new chat"
+msgstr "开始新聊天"
+
+#: src/features/sidebar/project-item.tsx:109
+msgid "Start a new chat in {label}"
+msgstr "在 {label} 中开始新聊天"
+
+#: src/features/settings/integrations/skill-settings.tsx:230
+msgid "Status"
+msgstr "状态"
+
+#: src/features/composer/composer-queue.tsx:34
+msgid "Steering"
+msgstr "待插入"
+
+#: src/features/composer/composer.tsx:354
+msgid "Stop generating"
+msgstr "停止生成"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:94
+msgid "Stop task"
+msgstr "终止任务"
+
+#: src/features/conversation/run-lifecycle-status.tsx:28
+msgid "Stopping…"
+msgstr "正在停止…"
+
+#: src/features/settings/model-providers/provider-ui.tsx:56
+msgid "Stored credential"
+msgstr "已保存凭据"
+
+#. placeholder {0}: project.name
+#: src/features/composer/composer-utility-rail.tsx:83
+msgid "Switch project: {0}"
+msgstr "切换项目：{0}"
+
+#: src/features/settings/preference-panels.tsx:28
+#: src/features/settings/preference-panels.tsx:61
+msgid "System"
+msgstr "跟随系统"
+
+#: src/features/settings/notification-settings.tsx:35
+msgid "System notifications are unavailable in this environment"
+msgstr "当前环境不支持系统通知"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:86
+msgid "Take over"
+msgstr "接管"
+
+#: src/features/right-panel/browser/operation-labels.ts:31
+msgid "Taking a screenshot"
+msgstr "正在截图"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:23
+msgid "Task space"
+msgstr "任务空间"
+
+#: src/features/right-panel/files/open-file-applications.tsx:34
+#: src/features/right-panel/new-tab/launcher.tsx:33
+msgid "Terminal"
+msgstr "终端"
+
+#: src/i18n/error-message.ts:19
+msgid "Terminal limit reached. Close a terminal before opening another."
+msgstr "最多同时打开 ${maxTerminalsPerOwner} 个终端"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:35
+msgid "Text"
+msgstr "文本"
+
+#: src/i18n/error-message.ts:85
+msgid "The backend request timed out"
+msgstr "后端请求超时"
+
+#: src/i18n/error-message.ts:86
+msgid "The backend returned an invalid response"
+msgstr "后端响应不符合协议"
+
+#: src/i18n/error-message.ts:70
+msgid "The chat moved to another project. Select the file references again."
+msgstr "会话的项目已改变，请重新选择引用文件"
+
+#: src/i18n/error-message.ts:74
+msgid "The connection credentials are invalid. Reopen Pi Desktop."
+msgstr "连接凭证无效，请重新打开 Pi Desktop"
+
+#: src/i18n/error-message.ts:106
+msgid "The connection is not authorized"
+msgstr "连接未获授权"
+
+#: src/i18n/error-message.ts:83
+msgid "The connection to the local backend timed out"
+msgstr "连接本地后端超时"
+
+#: src/i18n/error-message.ts:80
+msgid "The connection to the local backend was lost"
+msgstr "本机后端连接已断开"
+
+#: src/i18n/error-message.ts:84
+msgid "The connection to the remote host timed out"
+msgstr "连接远程主机超时"
+
+#: src/i18n/error-message.ts:81
+msgid "The connection to the remote host was lost"
+msgstr "远程主机连接已断开"
+
+#: src/i18n/error-message.ts:77
+msgid "The connection was closed"
+msgstr "连接已关闭"
+
+#: src/i18n/error-message.ts:97
+msgid "The desktop window did not respond"
+msgstr "桌面窗口未响应"
+
+#: src/i18n/error-message.ts:54
+msgid "The endpoint rejected the model list request. Check the API key."
+msgstr "接口拒绝了模型列表请求，请检查 API 密钥。"
+
+#: src/i18n/error-message.ts:32
+msgid "The file does not exist or cannot be accessed"
+msgstr "文件不存在或无法访问"
+
+#: src/i18n/error-message.ts:35
+msgid "The file does not exist or cannot be read"
+msgstr "文件不存在或无法读取"
+
+#: src/i18n/error-message.ts:47
+msgid "The folder does not exist or cannot be accessed"
+msgstr "目录不存在或无法访问"
+
+#: src/features/composer/use-draft-images.ts:76
+msgid "The images exceed the size or count limit"
+msgstr "图片超出大小或数量限制"
+
+#: src/features/rpc/connection-notice.tsx:23
+msgid "The local service is not configured. Open this page from Pi Desktop or the local server."
+msgstr "本地服务未配置。请从 Pi Desktop 或本地服务入口打开。"
+
+#: src/features/rpc/connection-notice.tsx:22
+msgid "The local service is not configured. Run pnpm dev from the repository root."
+msgstr "本地服务未配置。请从仓库根目录运行 pnpm dev。"
+
+#: src/features/conversation/use-message-command.ts:17
+msgid "The message has not been saved yet"
+msgstr "消息尚未保存"
+
+#: src/i18n/error-message.ts:15
+msgid "The message no longer exists"
+msgstr "消息已不存在"
+
+#: src/features/composer/composer.tsx:118
+#: src/features/composer/composer.tsx:360
+msgid "The operation failed. Try again."
+msgstr "操作失败，请重试"
+
+#: src/i18n/error-message.ts:65
+msgid "The original message has nothing to resend"
+msgstr "原消息没有可重发的内容"
+
+#: src/i18n/error-message.ts:78
+msgid "The page has no local backend connection configured"
+msgstr "页面未配置本地后端连接"
+
+#: src/i18n/error-message.ts:95
+msgid "The pairing connection was closed"
+msgstr "配对连接已关闭。"
+
+#: src/features/remote/pair-phone-dialog.tsx:142
+msgid "The pairing QR code has expired."
+msgstr "配对二维码已过期。"
+
+#: src/i18n/error-message.ts:91
+msgid "The pairing response was invalid"
+msgstr "无效的配对响应。"
+
+#: src/i18n/error-message.ts:63
+msgid "The previous reply is still generating"
+msgstr "上一轮仍在生成"
+
+#: src/i18n/error-message.ts:90
+msgid "The relay connection timed out"
+msgstr "连接中转超时。"
+
+#: src/i18n/error-message.ts:92
+msgid "The relay rejected the connection from this computer."
+msgstr "中转拒绝了这台电脑的连接。"
+
+#: src/i18n/error-message.ts:76
+msgid "The request is too large. Shorten the text or remove some images."
+msgstr "请求内容过大，请缩短文本或减少图片"
+
+#: src/features/conversation/run-lifecycle-status.tsx:20
+msgid "The response reached the output limit."
+msgstr "回复已达到输出上限。"
+
+#: src/features/remote/remote-host-settings.tsx:135
+msgid "The run location will switch back to this computer."
+msgstr "运行位置会切回此计算机。"
+
+#: src/i18n/error-message.ts:60
+msgid "The selected model is unavailable. Check Pi's model and authentication settings."
+msgstr "所选模型不可用，请检查 Pi 的模型和认证配置"
+
+#: src/i18n/error-message.ts:57
+msgid "The sign-in step has changed"
+msgstr "登录步骤已变化"
+
+#: src/i18n/error-message.ts:23
+msgid "The skill is missing or the project is not trusted"
+msgstr "技能不存在或当前项目未受信任"
+
+#: src/i18n/error-message.ts:21
+msgid "The terminal does not exist or has exited"
+msgstr "终端不存在或已退出"
+
+#: src/i18n/error-message.ts:22
+msgid "The terminal working directory does not exist"
+msgstr "终端工作目录不存在"
+
+#: src/features/settings/preference-panels.tsx:59
+msgid "Theme"
+msgstr "主题"
+
+#: src/features/settings/settings-sections.tsx:52
+msgid "theme light dark system text size density"
+msgstr "主题 浅色 深色 跟随系统 字号 密度"
+
+#: src/i18n/error-message.ts:17
+msgid "There are no messages to export"
+msgstr "没有可导出的消息"
+
+#: src/features/settings/integrations/skill-settings.tsx:56
+msgid "There are no skills in the user or current project Skills directories yet."
+msgstr "用户级或当前项目的 Skills 目录中还没有技能。"
+
+#: src/features/settings/integrations/skill-settings.tsx:56
+msgid "There are no skills in the user Skills directory yet."
+msgstr "用户级 Skills 目录中还没有技能。"
+
+#: src/features/composer/commands/use-composer-commands.ts:161
+msgid "There is no assistant reply to copy"
+msgstr "暂无可复制的助手回复"
+
+#: src/features/remote/paired-devices-dialog.tsx:53
+msgid "These devices can connect to this computer."
+msgstr "这些设备可以连接到这台电脑。"
+
+#: src/features/conversation/activity-batch.tsx:29
+msgid "Thinking"
+msgstr "思考"
+
+#: src/features/conversation/activity-batch.tsx:30
+msgid "Thinking…"
+msgstr "正在思考…"
+
+#: src/i18n/error-message.ts:75
+msgid "This action requires a local desktop window"
+msgstr "此操作需要本机桌面窗口"
+
+#: src/features/conversation/use-conversation-content.tsx:55
+#: src/i18n/error-message.ts:67
+msgid "This chat is archived"
+msgstr "会话已经归档"
+
+#: src/i18n/error-message.ts:73
+msgid "This chat's project has changed"
+msgstr "会话的项目已改变"
+
+#: src/features/settings/data-cleanup.tsx:34
+msgid "This clears unsent drafts, pending images, file references, and local notifications. Sent messages are kept in Pi sessions."
+msgstr "将清除所有未发送的草稿、待发送图片、文件引用和本机通知。已发送的聊天保存在 Pi 会话中。"
+
+#: src/features/projects/project-device-picker.tsx:17
+#: src/features/projects/project-device-picker.tsx:34
+#: src/features/remote/remote-location-items.tsx:30
+#: src/features/remote/remote-location-menu.tsx:29
+#: src/features/remote/remote-location-menu.tsx:39
+msgid "This computer"
+msgstr "此计算机"
+
+#: src/i18n/error-message.ts:82
+msgid "This device is no longer paired. Pair it again to connect."
+msgstr "此设备的配对已失效，请重新配对。"
+
+#: src/features/remote/paired-devices-dialog.tsx:101
+msgid "This device will disconnect and will need to pair again."
+msgstr "此设备将断开连接，需要重新配对后才能连接。"
+
+#: src/i18n/error-message.ts:40
+msgid "This file changed on disk. Copy your edits before reloading the file."
+msgstr "磁盘上的文件已更改。请先复制你的编辑内容，再重新加载文件。"
+
+#: src/i18n/error-message.ts:42
+msgid "This file does not support text editing"
+msgstr "此文件不支持文本编辑"
+
+#: src/i18n/error-message.ts:37
+msgid "This file does not support text preview"
+msgstr "此文件不支持文本预览"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:121
+msgid "This file is empty"
+msgstr "此文件为空"
+
+#: src/i18n/error-message.ts:43
+msgid "This file is too large to edit here"
+msgstr "文件太大，无法在此编辑"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:105
+msgid "This file is too long to preview in full."
+msgstr "文件较长，预览已截断。"
+
+#: src/i18n/error-message.ts:45
+msgid "This folder is already a project"
+msgstr "此目录已登记为项目"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:59
+msgid "This folder is trusted"
+msgstr "此目录受信任"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:59
+msgid "This folder is untrusted"
+msgstr "此目录未受信任"
+
+#: src/i18n/error-message.ts:39
+msgid "This image is too large to preview"
+msgstr "图片太大，无法预览"
+
+#: src/i18n/error-message.ts:72
+msgid "This model does not support images. Choose another model to send them."
+msgstr "当前模型不支持图片，请切换模型后再发送"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:46
+msgid "This presentation changed. Annotations from earlier versions were not moved."
+msgstr "演示文稿已更改，旧版本的标注未迁移。"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:116
+msgid "This presentation has no slides."
+msgstr "此演示文稿没有幻灯片。"
+
+#: src/i18n/error-message.ts:38
+msgid "This presentation is too large to preview"
+msgstr "演示文稿太大，无法预览"
+
+#: src/features/settings/integrations/integrations-panel.tsx:37
+msgid "This project is untrusted. Only user integrations are available."
+msgstr "该项目未受信任，目前仅可使用用户级集成。"
+
+#: src/i18n/error-message.ts:51
+msgid "This provider ID already exists"
+msgstr "此供应商 ID 已存在"
+
+#: src/features/settings/integrations/mcp-settings.tsx:238
+msgid "This server is disabled and will not connect."
+msgstr "服务器已停用，不会连接。"
+
+#: src/features/settings/integrations/mcp-settings.tsx:196
+msgid "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
+msgstr "此服务器需要认证。请先在 Pi CLI 中完成认证，然后重新连接。"
+
+#: src/i18n/error-message.ts:55
+msgid "This sign-in method is unavailable"
+msgstr "此登录方式不可用"
+
+#: src/features/right-panel/browser/browser-tab.tsx:108
+msgid "This site blocks embedding through X-Frame-Options or Content Security Policy."
+msgstr "该网站不允许被嵌入其他页面（X-Frame-Options 或 CSP 限制）。"
+
+#: src/i18n/error-message.ts:68
+msgid "This skill is disabled. Enable it in Settings to use it."
+msgstr "该技能已停用，请在设置中重新启用"
+
+#: src/features/conversation/format-time.ts:15
+#: src/features/sidebar/activity/activity-sidebar.tsx:81
+msgid "Today"
+msgstr "今天"
+
+#: src/features/shortcuts/registry.ts:23
+msgid "Toggle sidebar"
+msgstr "切换侧边栏"
+
+#: src/features/conversation/activity-batch.tsx:72
+msgid "Tool calls"
+msgstr "工具调用"
+
+#: src/features/conversation/tool-input-preview.tsx:11
+msgid "Tool input"
+msgstr "工具参数"
+
+#. placeholder {0}: server.tools.length
+#: src/features/settings/integrations/mcp-settings.tsx:227
+msgid "Tools ({0})"
+msgstr "工具（{0}）"
+
+#: src/features/conversation/usage-details.tsx:36
+msgid "Total tokens"
+msgstr "总 token 数"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:39
+msgid "Transport"
+msgstr "传输方式"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:74
+msgid "Trust folder"
+msgstr "信任此目录"
+
+#: src/i18n/error-message.ts:27
+msgid "Trust this project to add resources to it"
+msgstr "信任此项目后即可添加项目资源"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:177
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:180
+msgid "Turn {previewTurn}"
+msgstr "第 {previewTurn} 轮"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:136
+msgid "Turn {turn}"
+msgstr "第 {turn} 轮"
+
+#: src/features/conversation/turn-navigation/conversation-turn-navigator.tsx:32
+msgid "Turn bookmark could not be saved on this device."
+msgstr "无法在此设备上保存轮次收藏。"
+
+#: ../ui/src/components/code-block/code-block.tsx:84
+#: src/features/right-panel/file-editor/file-toolbar.tsx:122
+msgid "Turn off word wrap"
+msgstr "关闭自动换行"
+
+#: ../ui/src/components/code-block/code-block.tsx:84
+#: src/features/right-panel/file-editor/file-toolbar.tsx:122
+msgid "Turn on word wrap"
+msgstr "启用自动换行"
+
+#: src/features/right-panel/browser/operation-labels.ts:17
+msgid "Typing on the page"
+msgstr "正在输入文字"
+
+#: src/features/remote/remote-host-dialog.tsx:82
+msgid "Unable to pair this host."
+msgstr "无法配对此主机。"
+
+#: src/features/remote/remote-host-dialog.tsx:63
+msgid "Unable to save the remote host."
+msgstr "无法保存远程主机。"
+
+#: src/features/settings/archived/archived-chat-row.tsx:28
+#: src/features/threads/unarchive-thread-button.tsx:27
+msgid "Unarchive"
+msgstr "取消归档"
+
+#. placeholder {0}: thread.title
+#: src/features/settings/archived/archived-chat-row.tsx:24
+#: src/features/threads/unarchive-thread-button.tsx:23
+msgid "Unarchive: {0}"
+msgstr "取消归档：{0}"
+
+#: src/features/conversation/usage-details.tsx:37
+msgid "Uncached input"
+msgstr "未缓存输入"
+
+#: src/features/right-panel/terminal/use-terminal.ts:83
+msgid "Unknown"
+msgstr "未知"
+
+#: src/features/right-panel/browser/spaces/browser-workspace-controls.tsx:40
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:76
+msgid "Unknown chat"
+msgstr "未知会话"
+
+#: src/features/right-panel/terminal/use-terminal.ts:72
+#: src/i18n/error-message.ts:117
+msgid "Unknown error"
+msgstr "未知错误"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:68
+msgid "Unknown project"
+msgstr "未知项目"
+
+#: src/i18n/error-message.ts:103
+msgid "Unknown request method"
+msgstr "未知请求方法"
+
+#: src/features/projects/project-actions-menu.tsx:43
+#: src/features/sidebar/thread-quick-actions.tsx:18
+#: src/features/threads/thread-actions-menu.tsx:135
+msgid "Unpin"
+msgstr "取消置顶"
+
+#: src/features/sidebar/activity/activity-thread-row.tsx:17
+#: src/features/sidebar/thread-item.tsx:45
+msgid "Unread"
+msgstr "未读"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:157
+#: src/features/right-panel/tabs/tab-item.tsx:108
+msgid "Unsaved changes"
+msgstr "有未保存的更改"
+
+#: src/features/settings/integrations/mcp-settings.tsx:24
+#: ../ui/src/components/markdown/unverified-image.tsx:30
+msgid "Unverified image"
+msgstr "未经验证的图像"
+
+#: src/features/projects/browse-project-folders.tsx:77
+msgid "Up"
+msgstr "上一级"
+
+#: src/features/remote/pair-phone-dialog.tsx:88
+msgid "Update the relay to enable phone pairing from settings."
+msgstr "更新中转服务后，即可在设置中配对手机。"
+
+#: src/features/remote/paired-devices-dialog.tsx:63
+msgid "Update the relay to manage paired devices."
+msgstr "请更新中转服务以管理已配对设备。"
+
+#: src/features/settings/integrations/skill-settings.tsx:168
+msgid "Updating…"
+msgstr "正在更新…"
+
+#: src/features/right-panel/browser/operation-labels.ts:25
+msgid "Uploading files"
+msgstr "正在上传文件"
+
+#: src/features/conversation/agent-message-actions.tsx:59
+msgid "Usage"
+msgstr "用量"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:50
+msgid "Use an API key"
+msgstr "使用 API 密钥"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:227
+msgid "Use each model’s protocol"
+msgstr "使用各模型的协议"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:149
+msgid "Use letters, numbers, hyphens, or underscores."
+msgstr "可使用字母、数字、连字符和下划线。"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:125
+msgid "Use lowercase letters, numbers, and hyphens for the provider ID."
+msgstr "供应商 ID 仅可使用小写字母、数字和连字符。"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:150
+msgid "Use lowercase letters, numbers, and single hyphens."
+msgstr "可使用小写字母、数字及单个连字符。"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:305
+msgid "Use Pi on this computer to sign in with this method."
+msgstr "请在本机的 Pi 中使用此方式登录。"
+
+#: src/features/shortcuts/shortcuts-panel.tsx:29
+msgid "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
+msgstr "点击铅笔重新录制；垃圾桶清除该快捷键，清除或修改后可用「恢复默认」还原。"
+
+#: src/i18n/error-message.ts:89
+msgid "Use wss:// for a public relay. Local testing can use ws://."
+msgstr "公网中继使用 wss://，本机测试可以使用 ws://。"
+
+#: src/features/conversation/conversation-usage.tsx:61
+msgid "Used / limit"
+msgstr "已用 / 上限"
+
+#: src/features/conversation/session-tree/branch-options.tsx:109
+#: src/features/settings/integrations/mcp-settings.tsx:153
+#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/settings/integrations/skill-settings.tsx:176
+#: src/features/settings/integrations/skill-settings.tsx:229
+msgid "User"
+msgstr "用户"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:128
+msgid "User (all projects)"
+msgstr "用户级（所有项目）"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:30
+msgid "User space"
+msgstr "用户空间"
+
+#: src/features/right-panel/browser/operation-labels.ts:29
+msgid "Using the mouse"
+msgstr "正在使用鼠标"
+
+#: src/features/composer/models.ts:13
+msgid "Very high"
+msgstr "极高"
+
+#: src/features/settings/data-cleanup.tsx:62
+msgid "View archive"
+msgstr "查看归档"
+
+#: src/features/conversation/tool-row.tsx:56
+msgid "View changes in split view"
+msgstr "在分栏查看变更"
+
+#. placeholder {0}: server.name
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/mcp-settings.tsx:208
+#: src/features/settings/integrations/skill-settings.tsx:147
+msgid "View details for {0}"
+msgstr "查看 {0} 详情"
+
+#: src/features/conversation/tool-row.tsx:56
+msgid "View file in split view"
+msgstr "在分栏查看文件"
+
+#: src/features/conversation/run-lifecycle-status.tsx:36
+msgid "Waiting for a response…"
+msgstr "等待模型响应…"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:373
+msgid "Waiting for authorization…"
+msgstr "正在等待授权…"
+
+#: src/features/remote/pair-phone-dialog.tsx:87
+msgid "Waiting for this computer to connect to the relay."
+msgstr "正在等待本机连接中转。"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:27
+msgid "Waiting for your input"
+msgstr "等待你操作"
+
+#: src/features/right-panel/browser/operation-labels.ts:30
+msgid "Waiting on the page"
+msgstr "正在等待页面"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:31
+#: src/features/settings/model-providers/radius-search.tsx:28
+msgid "Web search"
+msgstr "网页搜索"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:35
+msgid "Website"
+msgstr "网站"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:16
+msgid "Website preview"
+msgstr "网页预览"
+
+#: src/features/remote/relay-setup-form.tsx:58
+#: src/features/remote/remote-host-dialog.tsx:118
+msgid "WebSocket relay URL"
+msgstr "WebSocket 中继地址"
+
+#. placeholder {0}: project.name
+#: src/features/home/home-hero.tsx:22
+msgid "What would you like us to build in <0><1>{0}</1></0>?"
+msgstr "你想让我们在<0><1>{0}</1></0>中构建什么？"
+
+#: src/features/home/home-hero.tsx:34
+msgid "What would you like us to build?"
+msgstr "你想让我们构建什么？"
+
+#: src/features/settings/preference-panels.tsx:38
+msgid "When off, press ⌘/Ctrl + Enter to send or Enter for a new line"
+msgstr "关闭后需要 ⌘/Ctrl + Enter 发送，Enter 换行"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:163
+msgid "When should Pi use this skill?"
+msgstr "Pi 应在什么情况下使用这个技能？"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:27
+#: src/features/settings/archived/use-archived-groups.ts:32
+#: src/features/threads/move-thread-dialog.tsx:52
+#: src/features/threads/search-dialog.tsx:114
+msgid "Without a project"
+msgstr "无项目"
+
+#: src/features/composer/composer-utility-rail.tsx:108
+msgid "Work outside a project"
+msgstr "不在项目中工作"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:150
+msgid "Workspace files"
+msgstr "工作区文件"
+
+#: src/features/conversation/activity-summary.ts:10
+#: src/features/conversation/tool-row.tsx:112
+msgid "Writing"
+msgstr "正在写入"
+
+#: src/features/conversation/activity-summary.ts:10
+#: src/features/conversation/tool-row.tsx:112
+msgid "Wrote"
+msgstr "已写入"
+
+#: src/features/conversation/format-time.ts:16
+#: src/features/sidebar/activity/activity-sidebar.tsx:81
+msgid "Yesterday"
+msgstr "昨天"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:63
+msgid "You control the browser"
+msgstr "你正在控制浏览器"
+
+#: src/features/conversation/turn-header.tsx:54
+msgid "You stopped after {seconds, plural, one {# second} other {# seconds}}"
+msgstr "你在{seconds, plural, other {# 秒}}后停止了"
+
+#: src/features/settings/notification-settings.tsx:37
+msgid "You'll be asked for permission when you turn this on"
+msgstr "开启时会请求通知权限"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:25
+msgid "Your account does not have permission to view this setting."
+msgstr "当前账号无权查看此设置，请联系组织管理员。"
+
+#. placeholder {0}: file ?? ""
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:25
+msgid "Your edits to {0} will be lost."
+msgstr "对「{0}」的编辑将丢失。"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:20
+msgid "Your organization has web search turned off. An owner or admin can enable it in Radius."
+msgstr "当前组织尚未开启网页搜索。组织所有者或管理员可以前往 Radius 开启。"
+
+msgid "Direct tools"
+msgstr "直接调用"
+
+msgid "CodeMode scripts"
+msgstr "CodeMode 脚本"
+
+msgid "Discover on demand"
+msgstr "按需发现"
+
+msgid "Hidden tools"
+msgstr "工具已隐藏"
+
+msgid "Tool exposure"
+msgstr "工具暴露方式"
+
+msgid "CodeMode is off"
+msgstr "CodeMode 已关闭"
+
+msgid "Enable CodeMode in plugin settings to use this server."
+msgstr "在插件设置中开启 CodeMode，即可使用此服务器。"

@@ -1,0 +1,19 @@
+/* 控件（按钮、输入框、下拉框、分段控件、列表框）共用的高度与圆角。 */
+@layer theme {
+  :where(:root),
+  :where([data-theme]) {
+    --control-height-2xs: 1.25rem;
+    --control-height-xs: 1.5rem;
+    --control-height-sm: 1.75rem;
+    --control-height-md: 2rem;
+    --control-height-lg: 2.25rem;
+    --control-height-xl: 2.75rem;
+    --control-radius-sm: var(--radius-sm);
+    --control-radius-md: var(--radius-md);
+    --control-radius-lg: var(--radius-lg);
+    --control-radius-xl: var(--radius-xl);
+    --control-radius-full: var(--radius-full);
+    /* 未指定 radius 时所有控件使用的圆角。 */
+    --control-radius-default: var(--radius-button-toolbar);
+  }
+}

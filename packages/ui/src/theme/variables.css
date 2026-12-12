@@ -1,0 +1,666 @@
+/* 主题变量（非 Tailwind 令牌）。 */
+@layer theme {
+  :where([data-theme="light"]) {
+    --theme-variant: light;
+    color-scheme: light;
+  }
+  :where([data-theme="dark"]) {
+    --theme-variant: dark;
+    color-scheme: dark;
+  }
+  :where(:root),
+  :where([data-theme]) {
+    --gray-0: light-dark(#fff, #0d0d0d);
+    --gray-50: light-dark(#f9f9f9, #131313);
+    --gray-75: light-dark(#f3f3f3, #161616);
+    --gray-100: light-dark(#ededed, #181818);
+    --gray-150: light-dark(#dfdfdf, #1c1c1c);
+    --gray-200: light-dark(#cdcdcd, #212121);
+    --gray-300: light-dark(#afafaf, #303030);
+    --gray-350: light-dark(#9f9f9f, #393939);
+    --gray-400: light-dark(#8f8f8f, #414141);
+    --gray-450: light-dark(#767676, #4f4f4f);
+    --gray-500: #5d5d5d;
+    --gray-600: light-dark(#414141, #8f8f8f);
+    --gray-700: light-dark(#303030, #afafaf);
+    --gray-750: light-dark(#282828, #b9b9b9);
+    --gray-800: light-dark(#212121, #cdcdcd);
+    --gray-850: light-dark(#1c1c1c, #dcdcdc);
+    --gray-900: light-dark(#181818, #ededed);
+    --gray-950: light-dark(#131313, #f3f3f3);
+    --gray-1000: light-dark(#0d0d0d, #fff);
+    --alpha-base: light-dark(#0d0d0d, #fff);
+    --alpha-02: light-dark(#0d0d0d05, #ffffff05);
+    --alpha-04: light-dark(#0d0d0d0a, #ffffff0a);
+    --alpha-05: light-dark(#0d0d0d0d, #ffffff0d);
+    --alpha-06: light-dark(#0d0d0d0f, #ffffff0f);
+    --alpha-08: light-dark(#0d0d0d14, #ffffff14);
+    --alpha-10: light-dark(#0d0d0d1a, #ffffff1a);
+    --alpha-12: light-dark(#0d0d0d1f, #ffffff1f);
+    --alpha-15: light-dark(#0d0d0d26, #ffffff26);
+    --alpha-16: light-dark(#0d0d0d29, #ffffff29);
+    --alpha-20: light-dark(#0d0d0d33, #fff3);
+    --alpha-25: light-dark(#0d0d0d40, #ffffff40);
+    --alpha-30: light-dark(#0d0d0d4d, #ffffff4d);
+    --gray-fixed-0: #fff;
+    --gray-fixed-50: #f9f9f9;
+    --gray-fixed-75: #f3f3f3;
+    --gray-fixed-100: #ededed;
+    --gray-fixed-150: #dfdfdf;
+    --gray-fixed-200: #cdcdcd;
+    --gray-fixed-250: #b9b9b9;
+    --gray-fixed-300: #afafaf;
+    --gray-fixed-350: #9f9f9f;
+    --gray-fixed-400: #8f8f8f;
+    --gray-fixed-450: #767676;
+    --gray-fixed-500: #5d5d5d;
+    --gray-fixed-550: #4f4f4f;
+    --gray-fixed-600: #414141;
+    --gray-fixed-650: #393939;
+    --gray-fixed-700: #303030;
+    --gray-fixed-750: #282828;
+    --gray-fixed-800: #212121;
+    --gray-fixed-850: #1c1c1c;
+    --gray-fixed-900: #181818;
+    --gray-fixed-925: #161616;
+    --gray-fixed-950: #131313;
+    --gray-fixed-1000: #0d0d0d;
+    --white: #fff;
+    --black: #000;
+    --green-300: #40c977;
+    --green-400: #04b84c;
+    --green-500: #00a240;
+    --green-600: #008635;
+    --green-700: #00692a;
+    --green-a25: var(--green-400);
+    --green-a50: var(--green-400);
+    --green-a75: var(--green-400);
+    --red-200: #ff8583;
+    --red-300: #ff6764;
+    --red-400: #fa423e;
+    --red-500: #e02e2a;
+    --red-600: #ba2623;
+    --red-700: #911e1b;
+    --red-a25: var(--red-400);
+    --red-a50: var(--red-400);
+    --red-a75: var(--red-400);
+    --orange-400: #fb6a22;
+    --orange-500: #e25507;
+    --orange-600: #b9480d;
+    --orange-700: #923b0f;
+    --orange-a25: var(--orange-400);
+    --orange-a50: var(--orange-400);
+    --orange-a75: var(--orange-400);
+    --yellow-400: #ffc300;
+    --yellow-600: #ba8e00;
+    --yellow-700: #916f00;
+    --yellow-800: #6e5400;
+    --yellow-a25: var(--yellow-400);
+    --yellow-a50: var(--yellow-400);
+    --yellow-a75: var(--yellow-400);
+    --purple-200: #be95fa;
+    --purple-400: #924ff7;
+    --purple-500: #8046d9;
+    --purple-600: #6b3ab4;
+    --purple-a25: var(--purple-400);
+    --purple-a50: var(--purple-400);
+    --purple-a75: var(--purple-400);
+    --blue-50: #e5f3ff;
+    --blue-200: #66b5ff;
+    --blue-300: #339cff;
+    --blue-400: #0285ff;
+    --blue-500: #0169cc;
+    --blue-600: #004f99;
+    --blue-900: #00284d;
+    --blue-a25: var(--blue-400);
+    --blue-a50: var(--blue-400);
+    --blue-a75: var(--blue-400);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    :where(:root),
+    :where([data-theme]) {
+      --alpha-02: color-mix(in oklab, var(--alpha-base) 2%, transparent);
+      --alpha-04: color-mix(in oklab, var(--alpha-base) 4%, transparent);
+      --alpha-05: color-mix(in oklab, var(--alpha-base) 5%, transparent);
+      --alpha-06: color-mix(in oklab, var(--alpha-base) 6%, transparent);
+      --alpha-08: color-mix(in oklab, var(--alpha-base) 8%, transparent);
+      --alpha-10: color-mix(in oklab, var(--alpha-base) 10%, transparent);
+      --alpha-12: color-mix(in oklab, var(--alpha-base) 12%, transparent);
+      --alpha-15: color-mix(in oklab, var(--alpha-base) 15%, transparent);
+      --alpha-16: color-mix(in oklab, var(--alpha-base) 16%, transparent);
+      --alpha-20: color-mix(in oklab, var(--alpha-base) 20%, transparent);
+      --alpha-25: color-mix(in oklab, var(--alpha-base) 25%, transparent);
+      --alpha-30: color-mix(in oklab, var(--alpha-base) 30%, transparent);
+      --green-a25: color-mix(in srgb, var(--green-400) 8%, transparent);
+      --green-a50: color-mix(in srgb, var(--green-400) 15%, transparent);
+      --green-a75: color-mix(in srgb, var(--green-400) 29%, transparent);
+      --red-a25: color-mix(in srgb, var(--red-400) 8%, transparent);
+      --red-a50: color-mix(in srgb, var(--red-400) 16%, transparent);
+      --red-a75: color-mix(in srgb, var(--red-400) 30%, transparent);
+      --orange-a25: color-mix(in srgb, var(--orange-400) 7%, transparent);
+      --orange-a50: color-mix(in srgb, var(--orange-400) 16%, transparent);
+      --orange-a75: color-mix(in srgb, var(--orange-400) 33%, transparent);
+      --yellow-a25: color-mix(in srgb, var(--yellow-400) 8%, transparent);
+      --yellow-a50: color-mix(in srgb, var(--yellow-400) 15%, transparent);
+      --yellow-a75: color-mix(in srgb, var(--yellow-400) 27%, transparent);
+      --purple-a25: color-mix(in srgb, var(--purple-400) 6%, transparent);
+      --purple-a50: color-mix(in srgb, var(--purple-400) 15%, transparent);
+      --purple-a75: color-mix(in srgb, var(--purple-400) 28%, transparent);
+      --blue-a25: color-mix(in srgb, var(--blue-400) 4%, transparent);
+      --blue-a50: color-mix(in srgb, var(--blue-400) 13%, transparent);
+      --blue-a75: color-mix(in srgb, var(--blue-400) 25%, transparent);
+    }
+  }
+  :where(:root),
+  :where([data-theme]) {
+    --shadow-color: 0 0 0;
+    --elevation-100-geo: 0 1px 2px -1px;
+    --elevation-200-geo: 0 2px 4px -1px;
+    --elevation-300-geo: 0 4px 8px -2px;
+    --elevation-400-geo: 0 8px 16px -4px;
+  }
+  :where(:root),
+  :where([data-theme="light"]) {
+    --shadow-alpha-100: 0.08;
+    --shadow-alpha-200: 0.08;
+    --shadow-alpha-300: 0.1;
+    --shadow-alpha-400: 0.12;
+    --shadow-hairline-width: 1px;
+    --shadow-hairline-color: #00000014;
+  }
+  @media (resolution >= 150dpi), (resolution >= 1.5x) {
+    :where(:root),
+    :where([data-theme="light"]) {
+      --shadow-hairline-width: 0.5px;
+      --shadow-hairline-color: #0000001a;
+    }
+  }
+  :where([data-theme="dark"]) {
+    --shadow-alpha-100: 0.2;
+    --shadow-alpha-200: 0.2;
+    --shadow-alpha-300: 0.36;
+    --shadow-alpha-400: 0.3;
+    --shadow-hairline-width: 1px;
+    --shadow-hairline-color: #ffffff1a;
+  }
+  @media (resolution >= 150dpi), (resolution >= 1.5x) {
+    :where([data-theme="dark"]) {
+      --shadow-hairline-width: 0.5px;
+      --shadow-hairline-color: #ffffff1f;
+    }
+  }
+  :where(:root),
+  :where([data-theme]) {
+    --color-text: light-dark(var(--gray-750), var(--gray-850));
+    --color-text-emphasis: var(--gray-1000);
+    --color-text-secondary: light-dark(var(--gray-500), var(--gray-700));
+    --color-text-tertiary: light-dark(var(--gray-400), var(--gray-600));
+    --color-text-inverse: var(--gray-0);
+    --color-ring: var(--color-ring-accent);
+    --color-background-neutral-solid: light-dark(var(--gray-900), var(--gray-950));
+    --color-background-neutral-solid-hover: light-dark(var(--gray-700), var(--gray-900));
+    --color-text-neutral-solid: var(--color-text-inverse);
+    --color-background-neutral-soft-alpha: light-dark(var(--alpha-08), var(--alpha-12));
+    --color-background-primary-soft: light-dark(var(--gray-100), var(--gray-300));
+    --color-background-primary-soft-hover: light-dark(var(--gray-150), var(--gray-350));
+    --color-background-primary-soft-alt: var(--color-background-accent-soft-alt);
+    --color-border-primary-soft-alt: var(--color-border-accent-soft-alt);
+    --color-text-primary-soft-alt: var(--color-text-accent-soft-alt);
+    --color-background-primary-solid: var(--color-background-accent-solid);
+    --color-background-primary-solid-hover: var(--color-background-accent-solid-hover);
+    --color-text-primary-solid: var(--color-text-accent-solid);
+    --color-background-primary-outline-hover: var(--color-background-secondary-outline-hover);
+    --color-border-primary-outline: var(--color-border-secondary-outline);
+    --color-border-primary-outline-hover: var(--color-border-secondary-outline-hover);
+    --color-text-primary-outline: var(--color-text);
+    --color-text-primary-outline-hover: var(--color-text);
+    --color-ring-primary: var(--color-ring);
+    --color-ring-primary-soft: var(--color-ring-primary);
+    --color-ring-primary-ghost: var(--color-ring-primary);
+    --color-background-accent-ghost-active: var(--color-background-secondary-ghost-active);
+    --color-background-accent-ghost-hover: var(--color-background-secondary-ghost-hover);
+    --color-background-accent-soft-alpha: var(--color-background-neutral-soft-alpha);
+    --color-background-accent-soft-alpha-active: var(--color-background-secondary-soft-alpha-active);
+    --color-background-accent-soft-alpha-hover: var(--color-background-secondary-soft-alpha-hover);
+    --color-background-accent-soft-alt: var(--alpha-05);
+    --color-background-accent-solid: var(--color-background-neutral-solid);
+    --color-background-accent-solid-hover: var(--color-background-neutral-solid-hover);
+    --color-border-accent-outline-hover: var(--color-border-secondary-outline-hover);
+    --color-border-accent-soft-alt: var(--alpha-06);
+    --color-ring-accent: light-dark(var(--blue-500), var(--blue-400));
+    --color-text-accent: light-dark(var(--blue-500), var(--blue-300));
+    --color-text-accent-ghost: var(--color-text);
+    --color-text-accent-ghost-hover: var(--color-text);
+    --color-text-accent-soft: var(--color-text-emphasis);
+    --color-text-accent-soft-alt: var(--color-text-emphasis);
+    --color-text-accent-solid: var(--color-text-neutral-solid);
+    --color-background-secondary-soft: light-dark(var(--gray-100), var(--gray-300));
+    --color-background-secondary-soft-hover: light-dark(var(--gray-150), var(--gray-350));
+    --color-background-secondary-soft-alpha: light-dark(var(--alpha-08), var(--alpha-12));
+    --color-background-secondary-soft-alpha-hover: light-dark(var(--alpha-12), var(--alpha-16));
+    --color-background-secondary-soft-alpha-active: light-dark(var(--alpha-16), var(--alpha-20));
+    --color-text-secondary-soft: var(--color-text);
+    --color-background-secondary-soft-alt: var(--alpha-05);
+    --color-border-secondary-soft-alt: var(--alpha-06);
+    --color-text-secondary-soft-alt: var(--color-text);
+    --color-background-secondary-solid: light-dark(var(--gray-500), var(--gray-400));
+    --color-background-secondary-solid-hover: light-dark(var(--gray-600), var(--gray-450));
+    --color-text-secondary-solid: var(--white);
+    --color-background-secondary-outline-hover: light-dark(var(--alpha-02), var(--alpha-04));
+    --color-border-secondary-outline: light-dark(var(--alpha-16), var(--alpha-25));
+    --color-border-secondary-outline-hover: light-dark(var(--alpha-20), var(--alpha-30));
+    --color-background-secondary-ghost-hover: light-dark(var(--alpha-08), var(--alpha-12));
+    --color-background-secondary-ghost-active: light-dark(var(--alpha-12), var(--alpha-16));
+    --color-text-secondary-ghost: var(--color-text-tertiary);
+    --color-text-secondary-ghost-hover: var(--color-text);
+    --color-ring-secondary: var(--color-ring);
+    --color-ring-secondary-soft: var(--color-ring-secondary);
+    --color-ring-secondary-ghost: var(--color-ring-secondary);
+    --color-text-info: light-dark(var(--blue-500), var(--blue-200));
+    --color-background-info-soft-alpha: var(--blue-a50);
+    --color-background-info-soft-alpha-hover: var(--blue-a75);
+    --color-background-info-soft-alpha-active: var(--blue-a75);
+    --color-text-info-soft: light-dark(var(--blue-600), var(--blue-300));
+    --color-text-info-soft-alpha: var(--color-text-info-soft);
+    --color-background-info-solid: var(--blue-400);
+    --color-background-info-solid-hover: var(--blue-500);
+    --color-text-info-solid: var(--white);
+    --color-background-info-outline-hover: var(--blue-a25);
+    --color-border-info-outline: var(--blue-500);
+    --color-border-info-outline-hover: var(--blue-500);
+    --color-text-info-outline: var(--blue-500);
+    --color-text-info-outline-hover: var(--blue-500);
+    --color-background-info-ghost-hover: var(--blue-a50);
+    --color-background-info-ghost-active: var(--blue-a50);
+    --color-text-info-ghost: light-dark(var(--blue-500), var(--blue-200));
+    --color-text-info-ghost-hover: light-dark(var(--blue-500), var(--blue-200));
+    --color-ring-info: var(--color-ring);
+    --color-ring-info-soft: var(--color-ring-info);
+    --color-ring-info-ghost: var(--color-ring-info);
+    --color-text-warning: light-dark(var(--orange-700), var(--orange-500));
+    --color-background-warning-soft-alpha: var(--orange-a50);
+    --color-background-warning-soft-alpha-hover: var(--orange-a75);
+    --color-background-warning-soft-alpha-active: var(--orange-a75);
+    --color-text-warning-soft: light-dark(var(--orange-700), var(--orange-400));
+    --color-text-warning-soft-alpha: var(--color-text-warning-soft);
+    --color-background-warning-solid: var(--orange-500);
+    --color-background-warning-solid-hover: var(--orange-600);
+    --color-text-warning-solid: var(--white);
+    --color-background-warning-outline-hover: var(--orange-a25);
+    --color-border-warning-outline: var(--orange-500);
+    --color-border-warning-outline-hover: var(--orange-500);
+    --color-text-warning-outline: var(--orange-500);
+    --color-text-warning-outline-hover: var(--orange-500);
+    --color-background-warning-ghost-hover: var(--orange-a50);
+    --color-background-warning-ghost-active: var(--orange-a50);
+    --color-text-warning-ghost: var(--orange-500);
+    --color-text-warning-ghost-hover: var(--orange-500);
+    --color-ring-warning: var(--color-ring);
+    --color-ring-warning-soft: var(--color-ring-warning);
+    --color-ring-warning-ghost: var(--color-ring-warning);
+    --color-background-caution-soft-alpha: var(--yellow-a50);
+    --color-background-caution-soft-alpha-hover: var(--yellow-a75);
+    --color-background-caution-soft-alpha-active: var(--yellow-a75);
+    --color-text-caution-soft: light-dark(var(--yellow-800), var(--yellow-400));
+    --color-text-caution-soft-alpha: var(--color-text-caution-soft);
+    --color-background-caution-solid: var(--yellow-600);
+    --color-background-caution-solid-hover: var(--yellow-700);
+    --color-text-caution-solid: var(--white);
+    --color-background-caution-outline-hover: var(--yellow-a25);
+    --color-border-caution-outline: var(--yellow-700);
+    --color-border-caution-outline-hover: var(--yellow-700);
+    --color-text-caution-outline: var(--yellow-700);
+    --color-text-caution-outline-hover: var(--yellow-700);
+    --color-background-caution-ghost-hover: var(--yellow-a50);
+    --color-background-caution-ghost-active: var(--yellow-a50);
+    --color-text-caution-ghost: var(--yellow-700);
+    --color-text-caution-ghost-hover: var(--yellow-700);
+    --color-ring-caution: var(--color-ring);
+    --color-ring-caution-soft: var(--color-ring-caution);
+    --color-ring-caution-ghost: var(--color-ring-caution);
+    --color-text-danger: light-dark(var(--red-700), var(--red-500));
+    --color-background-danger-soft-alpha: var(--red-a50);
+    --color-background-danger-soft-alpha-hover: var(--red-a75);
+    --color-background-danger-soft-alpha-active: var(--red-a75);
+    --color-text-danger-soft: light-dark(var(--red-600), var(--red-400));
+    --color-text-danger-soft-alpha: var(--color-text-danger-soft);
+    --color-background-danger-solid: var(--red-500);
+    --color-background-danger-solid-hover: var(--red-600);
+    --color-text-danger-solid: var(--white);
+    --color-background-danger-outline-hover: var(--red-a25);
+    --color-border-danger-outline: var(--red-500);
+    --color-border-danger-outline-hover: var(--red-500);
+    --color-text-danger-outline: var(--red-500);
+    --color-text-danger-outline-hover: var(--red-500);
+    --color-background-danger-ghost-hover: var(--red-a50);
+    --color-background-danger-ghost-active: var(--red-a50);
+    --color-text-danger-ghost: var(--red-500);
+    --color-text-danger-ghost-hover: var(--red-500);
+    --color-ring-danger: var(--red-200);
+    --color-ring-danger-soft: var(--color-ring-danger);
+    --color-ring-danger-ghost: var(--color-ring-danger);
+    --color-text-success: light-dark(var(--green-700), var(--green-400));
+    --color-background-success-soft-alpha: var(--green-a50);
+    --color-background-success-soft-alpha-hover: var(--green-a75);
+    --color-background-success-soft-alpha-active: var(--green-a75);
+    --color-text-success-soft: light-dark(var(--green-600), var(--green-400));
+    --color-text-success-soft-alpha: var(--color-text-success-soft);
+    --color-background-success-solid: light-dark(var(--green-500), var(--green-600));
+    --color-background-success-solid-hover: light-dark(var(--green-500), var(--green-600));
+    --color-text-success-solid: var(--white);
+    --color-background-success-outline-hover: var(--green-a25);
+    --color-border-success-outline: light-dark(var(--green-500), var(--green-600));
+    --color-border-success-outline-hover: light-dark(var(--green-500), var(--green-600));
+    --color-text-success-outline: var(--green-500);
+    --color-text-success-outline-hover: var(--green-500);
+    --color-background-success-ghost-hover: var(--green-a50);
+    --color-background-success-ghost-active: var(--green-a50);
+    --color-text-success-ghost: var(--green-500);
+    --color-text-success-ghost-hover: var(--green-500);
+    --color-ring-success-soft: var(--color-ring-info);
+    --color-ring-success-ghost: var(--color-ring-info);
+    --color-background-discovery-soft-alpha: var(--purple-a50);
+    --color-background-discovery-soft-alpha-hover: var(--purple-a75);
+    --color-background-discovery-soft-alpha-active: var(--purple-a75);
+    --color-text-discovery-soft: light-dark(var(--purple-600), var(--purple-200));
+    --color-text-discovery-soft-alpha: var(--color-text-discovery-soft);
+    --color-background-discovery-solid: var(--purple-400);
+    --color-background-discovery-solid-hover: var(--purple-500);
+    --color-text-discovery-solid: var(--white);
+    --color-background-discovery-outline-hover: var(--purple-a25);
+    --color-border-discovery-outline: var(--purple-500);
+    --color-border-discovery-outline-hover: var(--purple-500);
+    --color-text-discovery-outline: light-dark(var(--purple-500), var(--purple-400));
+    --color-text-discovery-outline-hover: light-dark(var(--purple-500), var(--purple-400));
+    --color-background-discovery-ghost-hover: var(--purple-a50);
+    --color-background-discovery-ghost-active: var(--purple-a50);
+    --color-text-discovery-ghost: var(--purple-500);
+    --color-text-discovery-ghost-hover: var(--purple-500);
+    --color-ring-discovery-soft: var(--color-ring);
+    --color-ring-discovery-ghost: var(--color-ring);
+    --color-background-disabled: var(--alpha-05);
+    --color-border-disabled: var(--alpha-06);
+    --color-text-disabled: light-dark(var(--gray-400), var(--gray-500));
+    --color-border-subtle: light-dark(var(--alpha-05), var(--alpha-06));
+    --color-border: light-dark(var(--alpha-10), var(--alpha-12));
+    --color-border-strong: light-dark(var(--alpha-15), var(--alpha-20));
+    --font-heading-xl-size: 2rem;
+    --font-heading-xl-line-height: 2.375rem;
+    --font-heading-xl-weight: var(--font-weight-semibold);
+    --font-heading-xl-tracking: var(--tracking-tight);
+    --font-text-md-size: 1rem;
+    --font-text-sm-size: 0.875rem;
+    --font-text-xs-size: 0.75rem;
+    --control-icon-size-xs: 0.875rem;
+    --control-icon-size-sm: 1rem;
+    --transition-duration-basic: 0.15s;
+    --scrollbar-color: var(--alpha-30);
+    --shadow-card: 0px 4px 16px 0px #0000000d;
+    --drop-shadow-card: 0px 4px 8px #0000000d;
+    --shadow: 0 10px 15px -3px light-dark(#0000001a, #0003), 0 4px 6px -4px light-dark(#0000001a, #0003);
+    --shadow-hairline: 0 0 0 var(--shadow-hairline-width) var(--shadow-hairline-color);
+    --shadow-100: var(--elevation-100-geo) rgb(var(--shadow-color) / var(--shadow-alpha-100));
+    --shadow-100-strong: var(--elevation-100-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-100) * 1.25));
+    --shadow-100-stronger: var(--elevation-100-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-100) * 1.6));
+    --shadow-200: var(--elevation-200-geo) rgb(var(--shadow-color) / var(--shadow-alpha-200));
+    --shadow-200-strong: var(--elevation-200-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-200) * 1.25));
+    --shadow-200-stronger: var(--elevation-200-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-200) * 1.6));
+    --shadow-300: var(--elevation-300-geo) rgb(var(--shadow-color) / var(--shadow-alpha-300));
+    --shadow-300-strong: var(--elevation-300-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-300) * 1.25));
+    --shadow-300-stronger: var(--elevation-300-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-300) * 1.6));
+    --shadow-400: var(--elevation-400-geo) rgb(var(--shadow-color) / var(--shadow-alpha-400));
+    --shadow-400-strong: var(--elevation-400-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-400) * 1.25));
+    --shadow-400-stronger: var(--elevation-400-geo)
+      rgb(var(--shadow-color) / calc(var(--shadow-alpha-400) * 1.6));
+    --color-surface: light-dark(var(--gray-0), var(--gray-200));
+    --color-surface-secondary: light-dark(var(--gray-50), var(--gray-100));
+    --color-surface-tertiary: light-dark(var(--gray-75), var(--gray-50));
+    --color-surface-elevated: light-dark(var(--gray-0), var(--gray-300));
+    --color-surface-elevated-secondary: light-dark(var(--gray-50), var(--gray-400));
+  }
+  :where(:root),
+  :where([data-theme]) {
+    --button-font-weight: var(--font-weight-normal);
+    --link-primary-text-color: var(--color-text-accent);
+  }
+  :where(:root),
+  :where(:root [data-theme]) {
+    --color-background-neutral-soft-alpha: var(--app-color-background-elevated-secondary);
+    --color-background-neutral-solid: var(--app-color-text-foreground);
+    --color-text-neutral-solid: var(
+      --app-color-text-primary-solid,
+      var(--color-background-control-opaque, var(--app-color-background-surface))
+    );
+    --color-background-primary-solid: var(--color-background-neutral-solid);
+    --color-background-primary-solid-hover: var(--color-background-neutral-solid-hover);
+    --color-text-primary-solid: var(--color-text-neutral-solid);
+    --app-color-background-surface: light-dark(var(--gray-fixed-0), var(--gray-fixed-900));
+    --app-color-background-surface-under: light-dark(var(--gray-fixed-50), black);
+    --app-color-background-editor-opaque: light-dark(var(--gray-fixed-100), var(--gray-fixed-800));
+    --app-color-background-elevated-primary: light-dark(var(--gray-fixed-0), var(--gray-fixed-800));
+    --app-color-background-elevated-primary-opaque: light-dark(var(--gray-fixed-0), var(--gray-fixed-750));
+    --app-color-background-elevated-secondary: light-dark(
+      var(--app-color-text-foreground),
+      var(--gray-fixed-0)
+    );
+    --app-color-background-elevated-secondary-opaque: light-dark(
+      var(--gray-fixed-100),
+      var(--gray-fixed-800)
+    );
+    --app-color-background-button-secondary: light-dark(
+      var(--app-color-text-foreground),
+      var(--gray-fixed-0)
+    );
+    --app-color-background-button-secondary-hover: light-dark(
+      var(--app-color-text-foreground),
+      var(--gray-fixed-0)
+    );
+    --app-color-background-accent-active: light-dark(var(--blue-50), var(--blue-900));
+    --app-color-text-foreground: light-dark(#1a1c1f, var(--gray-fixed-150));
+    --app-color-text-foreground-secondary: light-dark(var(--app-color-text-foreground), var(--gray-fixed-0));
+    --app-color-text-foreground-tertiary: light-dark(var(--app-color-text-foreground), var(--gray-fixed-0));
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    :where(:root),
+    :where(:root [data-theme]) {
+      --app-color-background-editor-opaque: light-dark(
+        color-mix(in oklab, var(--gray-fixed-100) 40%, transparent),
+        var(--gray-fixed-800)
+      );
+      --app-color-background-elevated-primary: light-dark(
+        color-mix(in oklab, var(--gray-fixed-0) 70%, transparent),
+        color-mix(in oklab, var(--gray-fixed-800) 96%, transparent)
+      );
+      --app-color-background-elevated-secondary: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 2%, transparent),
+        color-mix(in oklab, var(--gray-fixed-0) 3%, transparent)
+      );
+      --app-color-background-elevated-secondary-opaque: light-dark(
+        color-mix(in oklab, var(--gray-fixed-100) 40%, transparent),
+        var(--gray-fixed-800)
+      );
+      --app-color-background-button-secondary: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 5%, transparent),
+        color-mix(in oklab, var(--gray-fixed-0) 5%, transparent)
+      );
+      --app-color-background-button-secondary-hover: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 5%, transparent),
+        color-mix(in oklab, var(--gray-fixed-0) 8%, transparent)
+      );
+      --app-color-text-foreground-secondary: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 70%, transparent),
+        color-mix(in oklab, var(--gray-fixed-0) 70%, transparent)
+      );
+      --app-color-text-foreground-tertiary: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 50%, transparent),
+        color-mix(in oklab, var(--gray-fixed-0) 50%, transparent)
+      );
+    }
+  }
+  :where(:root),
+  :where(:root [data-theme]) {
+    --app-color-text-button-primary: light-dark(var(--gray-fixed-0), var(--gray-fixed-1000));
+  }
+  :where(:root),
+  :where(:root [data-theme]) {
+    --app-color-icon-primary: light-dark(var(--app-color-text-foreground), var(--white));
+    --app-color-border: light-dark(var(--app-color-text-foreground), var(--white));
+    --app-color-border-heavy: light-dark(var(--app-color-text-foreground), var(--white));
+    --app-color-border-light: light-dark(var(--app-color-text-foreground), var(--white));
+    --app-color-decoration-added: light-dark(var(--green-500), var(--green-300));
+    --app-color-decoration-deleted: light-dark(var(--red-600), var(--red-400));
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    :where(:root),
+    :where(:root [data-theme]) {
+      --app-color-icon-primary: light-dark(
+        var(--app-color-text-foreground),
+        color-mix(in oklab, var(--white) 90%, transparent)
+      );
+      --app-color-border: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 8%, transparent),
+        color-mix(in oklab, var(--white) 8%, transparent)
+      );
+      --app-color-border-heavy: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 12%, transparent),
+        color-mix(in oklab, var(--white) 16%, transparent)
+      );
+      --app-color-border-light: light-dark(
+        color-mix(in oklab, var(--app-color-text-foreground) 5%, transparent),
+        color-mix(in oklab, var(--white) 4%, transparent)
+      );
+    }
+  }
+  :where(:root, [data-theme]) {
+    --color-text: var(--app-color-text-foreground);
+    --alpha-base: var(--color-text);
+    --color-text-emphasis: var(--app-color-text-foreground, var(--color-text));
+    --color-text-secondary: var(--app-color-text-secondary, var(--app-color-text-foreground));
+    --color-text-tertiary: var(--app-color-text-foreground-tertiary);
+    --color-text-disabled: var(--app-color-text-foreground-tertiary);
+    --color-text-inverse: var(--app-color-text-button-primary);
+    --color-text-composer-primary: var(--color-text-primary-solid);
+    --color-text-composer-reference: var(--link-primary-text-color);
+    --color-text-user-message: var(--color-text);
+    --color-text-secondary-solid: var(--app-color-text-foreground-secondary);
+    --color-background-tooltip: light-dark(
+      var(--color-background-neutral-solid),
+      var(--color-surface-elevated-secondary)
+    );
+    --color-text-tooltip: light-dark(var(--color-text-neutral-solid), var(--color-text));
+    --color-dialog-overlay: #0002;
+    --color-surface: var(--app-color-background-surface);
+    --color-surface-secondary: var(--app-color-background-surface-under);
+    --color-surface-tertiary: var(--app-color-background-editor-opaque);
+    --color-background-search-result-hover: color-mix(
+      in srgb,
+      var(--color-background-secondary-ghost-hover) 25%,
+      transparent
+    );
+    --app-shell-sidebar-docked-background: var(--color-surface);
+    --color-border-overlay: var(--color-border);
+    --shadow-popover-overlay: var(--shadow-lg);
+    --color-background-composer-surface: var(
+      --app-color-background-elevated-primary-opaque,
+      var(--color-surface-elevated)
+    );
+    --color-surface-elevated: var(--app-color-background-elevated-primary);
+    --color-surface-elevated-secondary: var(
+      --color-background-control-opaque,
+      var(--app-color-background-surface)
+    );
+    --color-background-viewer-control: light-dark(
+      var(--color-surface-elevated),
+      var(--color-surface-elevated-secondary)
+    );
+    --color-background-primary-soft: var(--app-color-background-control);
+    --color-background-composer-primary: var(--color-background-primary-solid);
+    --color-background-user-message: var(--color-text);
+    --color-background-secondary-soft: var(--app-color-background-button-secondary);
+    --color-background-segmented-selected: var(--color-text);
+    --color-background-segmented-selected-hover: var(--color-text);
+    --color-background-secondary-soft-alpha: var(--color-background-secondary-ghost-hover);
+    --color-background-composer-action-bar: light-dark(
+      var(--color-surface-secondary),
+      var(--app-color-background-elevated-secondary-opaque, var(--color-surface-elevated-secondary))
+    );
+    --color-background-text-selection: var(--app-color-background-accent-active);
+    --color-border: var(--app-color-border, var(--app-color-text-foreground));
+    --shadow-mode-toggle-selected: var(--shadow-md);
+    --color-border-subtle: var(--app-color-border-light, var(--app-color-text-foreground));
+    --color-border-strong: var(--app-color-border-heavy, var(--app-color-text-foreground));
+    --color-pi-icon: var(--app-color-icon-primary);
+    --color-pi-git-added: var(--app-color-decoration-added);
+    --color-pi-git-deleted: var(--app-color-decoration-deleted);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    :where(:root, [data-theme]) {
+      --color-text-secondary: var(
+        --app-color-text-secondary,
+        color-mix(in srgb, var(--app-color-text-foreground) 65%, transparent)
+      );
+      --color-background-search-result-hover: color-mix(
+        in srgb,
+        var(--color-background-secondary-ghost-hover) 25%,
+        transparent
+      );
+      --app-shell-sidebar-docked-background: color-mix(in oklab, var(--color-surface) 65%, transparent);
+      --color-background-user-message: color-mix(in oklab, var(--color-text) 5%, transparent);
+      --color-background-segmented-selected: color-mix(in oklab, var(--color-text) 5%, transparent);
+      --color-background-segmented-selected-hover: color-mix(in oklab, var(--color-text) 10%, transparent);
+      --color-border: var(
+        --app-color-border,
+        color-mix(in oklab, var(--app-color-text-foreground) 8%, transparent)
+      );
+      --color-border-subtle: var(
+        --app-color-border-light,
+        color-mix(in oklab, var(--app-color-text-foreground) 5%, transparent)
+      );
+      --color-border-strong: var(
+        --app-color-border-heavy,
+        color-mix(in oklab, var(--app-color-text-foreground) 12%, transparent)
+      );
+    }
+  }
+  :where(:root, [data-theme]) {
+    --color-pi-editor-cursor: var(--app-color-text-foreground);
+    --color-background-primary-soft-hover: var(--app-color-background-button-secondary-hover);
+    --color-background-secondary-soft-hover: var(--color-background-primary-soft-hover);
+    --color-background-secondary-solid: var(--app-color-background-button-secondary);
+    --color-background-secondary-solid-hover: var(--color-background-primary-soft-hover);
+    --color-background-secondary-ghost-hover: var(--app-color-background-button-secondary-hover);
+    --color-background-secondary-ghost-active: light-dark(var(--alpha-12), var(--alpha-16));
+    --color-border-secondary-outline: var(--color-border-strong);
+  }
+  :where(:root) {
+    --shadow-tooltip: 0 8px 18px #0f172a33;
+  }
+  :where([data-app-shell-compact-page-gutter="true"]) {
+    --dashboard-pane-divider-width: calc(var(--spacing) * 2);
+  }
+  :where([data-app-shell-unified-tab-strip][data-app-shell-compact-page-gutter="true"]) {
+    --dashboard-workspace-divider-width: calc(var(--spacing) * 4);
+  }
+  :where(:root, [data-theme], [data-app-shell-compact-page-gutter="true"]) {
+    --dashboard-content-inline-inset: max(
+      calc(var(--viewer-header-inline-inset) + var(--spacing) * 5 + 16px),
+      calc(20px + var(--dashboard-workspace-divider-width, var(--dashboard-pane-divider-width, 0px)))
+    );
+  }
+  :where(:root, [data-theme]) {
+    --viewer-header-inline-inset: calc(var(--spacing) * 2);
+  }
+}
+
+/* 对话与页面排版令牌。 */
+:root {
+  --message-code-font-size: 12px;
+  --thread-content-margin: calc(var(--spacing) * 4);
+}

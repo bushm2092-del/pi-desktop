@@ -1,0 +1,141 @@
+/* 项目自定义工具类：Tailwind 会按普通工具类的顺序排序，变体（electron: 等）可以正常覆盖它们。 */
+@utility text-fade-truncate {
+  width: 100%;
+  min-width: 0px;
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - var(--text-fade-truncate-distance, 1rem)),
+    transparent
+  );
+  text-overflow: clip;
+  white-space: nowrap;
+  display: block;
+  overflow: hidden;
+  &:dir(rtl) {
+    mask-image: linear-gradient(
+      to left,
+      #000 calc(100% - var(--text-fade-truncate-distance, 1rem)),
+      transparent
+    );
+  }
+}
+@utility hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility icon-leading-slot {
+  --icon-size: var(--icon-leading-size, 16px);
+  & svg[viewbox="0 0 16 16"] {
+    width: var(--icon-leading-artwork-size, var(--icon-leading-size, 16px));
+    height: var(--icon-leading-artwork-size, var(--icon-leading-size, 16px));
+  }
+}
+@utility icon-disclosure {
+  width: var(--icon-disclosure-size, 14px);
+  height: var(--icon-disclosure-size, 14px);
+}
+@utility icon-leading {
+  width: var(--icon-leading-size, 16px);
+  height: var(--icon-leading-size, 16px);
+}
+@utility icon-primary-action {
+  width: var(--icon-primary-action-size, 16px);
+  height: var(--icon-primary-action-size, 16px);
+}
+@utility button-toolbar {
+  height: var(--spacing-token-button-composer);
+  padding-inline: var(--spacing-button-toolbar-inline);
+}
+@utility h-token-button-composer {
+  height: var(--spacing-token-button-composer);
+  gap: var(--h-token-button-composer-gap);
+}
+@utility h-token-button-composer-sm {
+  height: var(--spacing-token-button-composer-sm);
+  gap: var(--h-token-button-composer-gap);
+}
+@utility sidebar-item {
+  border-radius: var(--radius-lg);
+  corner-shape: var(--pi-corner-shape);
+}
+@utility border-default {
+  border-color: var(--color-border);
+}
+@utility bg-background-composer-action-bar {
+  background-color: var(--color-background-composer-action-bar);
+}
+@utility bg-border {
+  background-color: var(--color-border);
+}
+@utility bg-composer-primary {
+  background-color: var(--color-background-composer-primary);
+}
+@utility bg-surface {
+  background-color: var(--color-surface);
+}
+@utility bg-surface-secondary {
+  background-color: var(--color-surface-secondary);
+}
+@utility text-size-chat {
+  font-size: var(--pi-chat-font-size);
+}
+@utility text-composer-primary {
+  color: var(--color-text-composer-primary);
+}
+@utility text-default {
+  color: var(--color-text);
+}
+@utility text-emphasis {
+  color: var(--color-text-emphasis);
+}
+@utility text-surface {
+  color: var(--color-surface);
+}
+@utility text-tertiary {
+  color: var(--color-text-tertiary);
+}
+@utility text-warning {
+  color: var(--color-text-warning);
+}
+@utility decoration-text-tertiary {
+  text-decoration-color: var(--color-text-tertiary);
+}
+@utility sidebar-navigation {
+  --sidebar-navigation-header-gap: 0px;
+  --sidebar-section-gap: calc(var(--spacing) * 4);
+  --sidebar-scroll-content-top-padding: var(--spacing);
+  --sidebar-scroll-header-spacing: 0px;
+  --height-token-nav-row: 30px;
+  --height-token-row: var(--pi-sidebar-row-height, var(--height-token-nav-row));
+  --padding-row-cell-x: 8px;
+  --padding-row-x: 8px;
+  --radius-token-row: 10px;
+  :root[data-pi-window-type="electron"] [data-app-shell-frame][data-app-shell-feature-navigation="false"] & {
+    --sidebar-navigation-header-gap: calc(var(--spacing) * 2);
+  }
+}
+@utility sidebar-row-focus {
+  --sidebar-row-action-opacity: 0;
+  --sidebar-row-menu-width: 0px;
+  --sidebar-row-action-width: auto;
+  --sidebar-row-menu-overflow: hidden;
+  &:has(:focus-visible) {
+    --sidebar-row-action-opacity: 1;
+    --sidebar-row-menu-width: auto;
+    --sidebar-row-action-width: calc(var(--spacing) * 5);
+    --sidebar-row-menu-overflow: visible;
+  }
+}
+@utility draggable {
+  app-region: drag;
+  user-select: none;
+  [data-app-shell-application-menu-bar="true"] &,
+  & button {
+    app-region: no-drag;
+  }
+}
+@utility no-drag {
+  app-region: no-drag;
+}

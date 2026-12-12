@@ -1,0 +1,33 @@
+{
+  "name": "@pi-desktop/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@pi-desktop/plugins": "workspace:*",
+    "@pi-desktop/protocol": "workspace:*",
+    "jsonc-parser": "3.3.1",
+    "node-pty": "catalog:",
+    "proper-lockfile": "4.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/proper-lockfile": "4.1.4",
+    "typescript": "catalog:"
+  }
+}

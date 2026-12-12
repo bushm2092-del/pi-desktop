@@ -1,0 +1,237 @@
+[
+  {
+    "type": "section-header",
+    "label": "通用"
+  },
+  {
+    "type": "file",
+    "name": "button",
+    "label": "Button 按钮"
+  },
+  {
+    "type": "file",
+    "name": "icon-button",
+    "label": "IconButton 图标按钮"
+  },
+  {
+    "type": "file",
+    "name": "spinner",
+    "label": "Spinner 加载指示器"
+  },
+  {
+    "type": "file",
+    "name": "avatar",
+    "label": "Avatar 头像"
+  },
+  {
+    "type": "file",
+    "name": "pi-logo",
+    "label": "PiLogo 品牌标识"
+  },
+  {
+    "type": "file",
+    "name": "kbd",
+    "label": "Kbd 键帽"
+  },
+  {
+    "type": "file",
+    "name": "settings-pane-header",
+    "label": "SettingsPaneHeader 设置页头"
+  },
+  {
+    "type": "file",
+    "name": "powerpoint-preview",
+    "label": "PowerPointPreview 幻灯片预览"
+  },
+  {
+    "type": "section-header",
+    "label": "数据录入"
+  },
+  {
+    "type": "file",
+    "name": "input",
+    "label": "Input 输入框"
+  },
+  {
+    "type": "file",
+    "name": "search-input",
+    "label": "SearchInput 搜索框"
+  },
+  {
+    "type": "file",
+    "name": "select",
+    "label": "Select 选择器"
+  },
+  {
+    "type": "file",
+    "name": "list-field",
+    "label": "ListField 列表字段"
+  },
+  {
+    "type": "file",
+    "name": "segmented",
+    "label": "Segmented 分段控件"
+  },
+  {
+    "type": "section-header",
+    "label": "导航与浮层"
+  },
+  {
+    "type": "file",
+    "name": "tabs",
+    "label": "Tabs 标签页"
+  },
+  {
+    "type": "file",
+    "name": "menu",
+    "label": "Menu 菜单"
+  },
+  {
+    "type": "file",
+    "name": "command-menu",
+    "label": "CommandMenu 命令面板"
+  },
+  {
+    "type": "file",
+    "name": "popover",
+    "label": "Popover 浮层"
+  },
+  {
+    "type": "file",
+    "name": "menu-list",
+    "label": "MenuList 建议列表"
+  },
+  {
+    "type": "file",
+    "name": "dialog",
+    "label": "Dialog 对话框"
+  },
+  {
+    "type": "file",
+    "name": "tooltip",
+    "label": "Tooltip 文字提示"
+  },
+  {
+    "type": "file",
+    "name": "alert",
+    "label": "Alert 提示条"
+  },
+  {
+    "type": "file",
+    "name": "inline-notice",
+    "label": "InlineNotice 行内提示"
+  },
+  {
+    "type": "file",
+    "name": "toast",
+    "label": "Toast 轻提示"
+  },
+  {
+    "type": "file",
+    "name": "right-panel",
+    "label": "RightPanel 右侧面板"
+  },
+  {
+    "type": "section-header",
+    "label": "数据展示"
+  },
+  {
+    "type": "file",
+    "name": "markdown",
+    "label": "Markdown 富文本"
+  },
+  {
+    "type": "file",
+    "name": "diff-view",
+    "label": "DiffView 代码差异"
+  },
+  {
+    "type": "file",
+    "name": "file-changes-card",
+    "label": "FileChangesCard 文件变更"
+  },
+  {
+    "type": "file",
+    "name": "shell-block",
+    "label": "ShellBlock 命令输出"
+  },
+  {
+    "type": "file",
+    "name": "diff-stat",
+    "label": "DiffStat 增删行数"
+  },
+  {
+    "type": "file",
+    "name": "code-block",
+    "label": "CodeBlock 代码块"
+  },
+  {
+    "type": "file",
+    "name": "collapsible-row",
+    "label": "CollapsibleRow 折叠行"
+  },
+  {
+    "type": "file",
+    "name": "marquee-text",
+    "label": "MarqueeText 滚动文本"
+  },
+  {
+    "type": "section-header",
+    "label": "会话"
+  },
+  {
+    "type": "file",
+    "name": "composer-button",
+    "label": "ComposerButton 输入区按钮"
+  },
+  {
+    "type": "file",
+    "name": "step-slider",
+    "label": "StepSlider 分档滑块"
+  },
+  {
+    "type": "file",
+    "name": "assistant-message",
+    "label": "Assistant Message 助手消息"
+  },
+  {
+    "type": "file",
+    "name": "user-message",
+    "label": "User Message 用户消息"
+  },
+  {
+    "type": "file",
+    "name": "website-preview-card",
+    "label": "WebsitePreviewCard 网页预览卡片"
+  },
+  {
+    "type": "file",
+    "name": "message-actions",
+    "label": "MessageActions 消息操作"
+  },
+  {
+    "type": "file",
+    "name": "time-separator",
+    "label": "TimeSeparator 时间分隔"
+  },
+  {
+    "type": "file",
+    "name": "activity-row",
+    "label": "ActivityRow 活动记录"
+  },
+  {
+    "type": "file",
+    "name": "turn-navigator",
+    "label": "TurnNavigator 轮次导航"
+  },
+  {
+    "type": "file",
+    "name": "turn-disclosure",
+    "label": "TurnDisclosure 轮次摘要"
+  },
+  {
+    "type": "file",
+    "name": "reasoning-row",
+    "label": "ReasoningRow 推理过程"
+  }
+]

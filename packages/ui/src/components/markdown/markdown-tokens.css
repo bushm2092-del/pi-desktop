@@ -1,0 +1,9 @@
+/* Markdown 的字号与宽块面板令牌。 */
+:root {
+  --message-font-size: 14px;
+}
+@layer components {
+  :root {
+    --wide-block-panel-max-width-override: calc(infinity * 1px);
+  }
+}

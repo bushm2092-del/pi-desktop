@@ -1,0 +1,38 @@
+/* Composer 的尺寸、间距与动画令牌。 */
+@layer theme {
+  :where([data-pi-window-type]) {
+    --side-composer-tooltip: bottom;
+  }
+  :where(:root),
+  :where([data-theme]) {
+    --composer-radius: var(--radius-4xl);
+  }
+  :where(:root, [data-theme]) {
+    --composer-radius: calc(var(--spacing) * 5.5);
+  }
+}
+@keyframes composer-navigation-snake {
+  100% {
+    --composer-navigation-snake-angle: 1turn;
+  }
+}
+:root {
+  --max-height-suggestion-menu: 320px;
+  --min-height-composer: calc(2 * var(--line-height-composer));
+  --min-rows-composer-home: 1;
+  --padding-composer-input: 0 calc(var(--spacing) * 3);
+  --spacing-composer-input-footer: calc(var(--spacing) * 2);
+  --padding-composer-empty-attachments: calc(var(--spacing) * 2) calc(var(--spacing) * 2)
+    calc(var(--spacing) * 1.5);
+  --spacing-composer-footer-bottom: calc(var(--spacing) * 2);
+  --opacity-composer-placeholder: 0.5;
+  --spacing-composer-single-line-controls: calc(var(--spacing) * 1.25);
+  --padding-composer-single-line-footer-block: var(--spacing);
+  --elevation-composer: 0 0 0 1px #0000000a, 0 2px 8px 0 #0000000a, 0 4px 80px 8px #00000006;
+  --line-height-composer: calc(var(--spacing) * 5);
+}
+@media not all and (width >= 40rem) {
+  :root {
+    --elevation-composer: 0 0 0 1px #0000000a, 0 2px 8px 0 #0000000a, 0 4px 40px 8px #00000006;
+  }
+}

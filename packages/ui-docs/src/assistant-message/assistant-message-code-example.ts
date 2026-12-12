@@ -1,0 +1,46 @@
+export const assistantCodeExamples = [
+  {
+    id: "assistant-message-code-typescript",
+    label: "代码回复 · TypeScript",
+    markdown: [
+      "发布配置如下，`checks` 决定要运行哪些检查。",
+      "",
+      "```ts",
+      "// config/release.ts",
+      'export type ReleaseCheck = "types" | "format" | "keyboard";',
+      "",
+      "export const releaseConfig = {",
+      '  channel: "beta",',
+      '  checks: ["types", "format", "keyboard"] satisfies ReleaseCheck[],',
+      '  reportPath: "artifacts/reports/desktop-release-verification/accessibility-and-keyboard-navigation-check-results.json",',
+      "};",
+      "```",
+    ].join("\n"),
+  },
+  {
+    id: "assistant-message-code-bash",
+    label: "代码回复 · Bash",
+    markdown: [
+      "在仓库根目录运行类型和格式检查：",
+      "",
+      "```bash",
+      "pnpm --filter @pi-desktop/web typecheck",
+      "pnpm exec prettier --check config/release.ts",
+      "```",
+    ].join("\n"),
+  },
+  {
+    id: "assistant-message-code-json",
+    label: "代码回复 · JSON",
+    markdown: [
+      "示例报告（`keyboard` 仍需人工验收）：",
+      "",
+      "```json",
+      "{",
+      '  "channel": "beta",',
+      '  "checks": { "types": "passed", "format": "passed", "keyboard": "pending" }',
+      "}",
+      "```",
+    ].join("\n"),
+  },
+];

@@ -1,0 +1,79 @@
+@layer components {
+  .marquee-text {
+    --marquee-fade-start: 0.57em;
+    --marquee-fade-end: 1.14em;
+    --marquee-direction: -1;
+    --marquee-mask-direction: to right;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+    text-align: start;
+  }
+
+  .marquee-text:dir(rtl) {
+    --marquee-direction: 1;
+    --marquee-mask-direction: to left;
+  }
+
+  .marquee-text-clip {
+    display: block;
+    overflow: hidden;
+    margin-inline-start: calc(-1 * var(--marquee-fade-start));
+  }
+
+  .marquee-text-track {
+    display: inline-flex;
+    width: max-content;
+    padding-inline-start: var(--marquee-fade-start);
+  }
+
+  .marquee-text-content {
+    display: inline-block;
+    width: max-content;
+  }
+
+  .marquee-text[data-marquee-overflowing] > .marquee-text-clip {
+    mask-image: linear-gradient(
+      var(--marquee-mask-direction),
+      transparent,
+      black var(--marquee-fade-start),
+      black calc(100% - var(--marquee-fade-end)),
+      transparent
+    );
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+
+  .marquee-text:dir(rtl) > .marquee-text-clip {
+    mask-position: right;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover .marquee-text[data-marquee-scroll-on-hover][data-marquee-overflowing] > .marquee-text-clip {
+      --marquee-delay: 350ms;
+      animation: marquee-reveal-end var(--marquee-duration) linear var(--marquee-delay) forwards;
+    }
+
+    .group:hover .marquee-text[data-marquee-scroll-on-hover][data-marquee-overflowing] .marquee-text-track {
+      animation: marquee-scroll var(--marquee-duration) cubic-bezier(0.2, 0, 0.3, 1) var(--marquee-delay)
+        forwards;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(calc(var(--marquee-direction) * var(--marquee-distance)));
+    }
+  }
+
+  @keyframes marquee-reveal-end {
+    75% {
+      mask-size: 100% 100%;
+    }
+
+    to {
+      mask-size: calc(100% + var(--marquee-fade-end)) 100%;
+    }
+  }
+}

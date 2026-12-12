@@ -1,0 +1,32 @@
+/* 滚动容器的滚动条颜色（作用于 overflow-* 工具类）。 */
+@layer utilities {
+  .overflow-auto,
+  .overflow-scroll,
+  .overflow-x-auto,
+  .overflow-y-auto,
+  .overflow-x-scroll,
+  .overflow-y-scroll,
+  :where(.messaging-root) .messages-scroll {
+    scrollbar-color: var(--color-border) transparent;
+  }
+  :is(
+    .overflow-auto,
+    .overflow-scroll,
+    .overflow-x-auto,
+    .overflow-y-auto,
+    .overflow-x-scroll,
+    .overflow-y-scroll,
+    :where(.messaging-root) .messages-scroll
+  ):hover,
+  :is(
+    .overflow-auto,
+    .overflow-scroll,
+    .overflow-x-auto,
+    .overflow-y-auto,
+    .overflow-x-scroll,
+    .overflow-y-scroll,
+    :where(.messaging-root) .messages-scroll
+  ):active {
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+}

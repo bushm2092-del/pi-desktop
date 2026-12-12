@@ -1,0 +1,17 @@
+[
+  {
+    "type": "file",
+    "name": "index",
+    "label": "组件总览"
+  },
+  {
+    "type": "dir",
+    "name": "components",
+    "label": "组件"
+  },
+  {
+    "type": "file",
+    "name": "icons",
+    "label": "图标库"
+  }
+]

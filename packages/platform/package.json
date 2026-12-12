@@ -1,0 +1,37 @@
+{
+  "name": "@pi-desktop/platform",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./desktop": {
+      "types": "./src/desktop.cts"
+    },
+    "./loading": {
+      "types": "./src/loading/index.ts",
+      "browser": "./src/loading/index.ts",
+      "react-native": "./src/loading/index.ts",
+      "default": "./dist/loading/index.js"
+    },
+    "./pairing": {
+      "types": "./src/pairing.ts",
+      "browser": "./src/pairing.ts",
+      "react-native": "./src/pairing.ts",
+      "default": "./dist/pairing.js"
+    },
+    "./renderer": {
+      "types": "./src/renderer.ts",
+      "browser": "./src/renderer.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

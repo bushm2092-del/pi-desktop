@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React 文件图标对比</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; font: 14px system-ui, sans-serif; }
+  h1 { font-size: 1.4rem; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: .65rem .5rem; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+  .file { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 13px; }
+  img { display: block; }
+</style>
+<h1>React 文件图标对比</h1>
+<table>
+  <thead><tr><th>方案</th><th>侧栏 · 16px</th><th>行内 · 12px</th><th>放大 · 40px</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">01 字母 R</th><td><span class="file"><img src="01-letter-r.svg" width="16" height="16" alt="">App.tsx</span></td><td><span class="file"><img src="01-letter-r.svg" width="12" height="12" alt="">App.tsx</span></td><td><a href="01-letter-r.svg"><img src="01-letter-r.svg" width="40" height="40" alt="打开字母 R 的 SVG"></a></td></tr>
+    <tr><th scope="row">02 字母 JSX</th><td><span class="file"><img src="02-jsx.svg" width="16" height="16" alt="">App.tsx</span></td><td><span class="file"><img src="02-jsx.svg" width="12" height="12" alt="">App.tsx</span></td><td><a href="02-jsx.svg"><img src="02-jsx.svg" width="40" height="40" alt="打开字母 JSX 的 SVG"></a></td></tr>
+    <tr><th scope="row">03 简化原子</th><td><span class="file"><img src="03-atom.svg" width="16" height="16" alt="">App.tsx</span></td><td><span class="file"><img src="03-atom.svg" width="12" height="12" alt="">App.tsx</span></td><td><a href="03-atom.svg"><img src="03-atom.svg" width="40" height="40" alt="打开简化原子的 SVG"></a></td></tr>
+    <tr><th scope="row">04 括号和圆点</th><td><span class="file"><img src="04-brackets.svg" width="16" height="16" alt="">App.tsx</span></td><td><span class="file"><img src="04-brackets.svg" width="12" height="12" alt="">App.tsx</span></td><td><a href="04-brackets.svg"><img src="04-brackets.svg" width="40" height="40" alt="打开括号和圆点的 SVG"></a></td></tr>
+  </tbody>
+</table>
+</html>

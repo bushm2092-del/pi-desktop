@@ -1,0 +1,69 @@
+@layer components {
+  .header > :is([data-sidebar-header-search], :has([data-sidebar-header-search])) {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .headerFadeMask {
+    --edge-fade-distance: calc(var(--spacing) * 10);
+    --sidebar-scroll-footer-edge: 100%;
+    --sidebar-scroll-footer-fade-distance: calc(var(--spacing) * 10);
+    --sidebar-scroll-footer-fade-start: calc(
+      var(--sidebar-scroll-footer-edge) - var(--sidebar-scroll-footer-fade-distance)
+    );
+    --sidebar-scroll-header-mask-distance: var(
+      --sidebar-scroll-header-fade-distance,
+      var(--sidebar-scroll-header-spacing, calc(var(--spacing) * 2))
+    );
+    --sidebar-scroll-header-mask-start: var(--sidebar-scroll-header-fade-start, 0px);
+    --sidebar-scroll-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent var(--sidebar-scroll-header-mask-start),
+      black calc(var(--sidebar-scroll-header-mask-start) + var(--sidebar-scroll-header-mask-distance)),
+      black var(--sidebar-scroll-footer-fade-start),
+      #000000e0 calc(var(--sidebar-scroll-footer-edge) - var(--spacing) * 6),
+      #00000085 calc(var(--sidebar-scroll-footer-edge) - var(--spacing) * 3),
+      #0000002e calc(var(--sidebar-scroll-footer-edge) - var(--spacing)),
+      transparent var(--sidebar-scroll-footer-edge),
+      transparent 100%
+    );
+    animation: auto ease 0s 1 normal none running none;
+    mask-image: none;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+    @supports (animation-timeline: --scroll-fade) {
+      --sidebar-scroll-footer-fade-distance: var(--bottom-fade);
+    }
+  }
+  .withoutFooterFade {
+    --sidebar-scroll-mask-image: linear-gradient(
+      to bottom,
+      transparent var(--sidebar-scroll-header-mask-start),
+      black calc(var(--sidebar-scroll-header-mask-start) + var(--sidebar-scroll-header-mask-distance))
+    );
+  }
+  .navigation {
+    --color-text-emphasis: var(--wallpaper-sidebar-text, var(--app-color-text-foreground));
+    --color-text: var(--color-text-emphasis);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    .navigation {
+      --color-text: color-mix(in oklab, var(--color-text-emphasis) 80%, transparent);
+    }
+  }
+  .navigation {
+    --color-text-primary-ghost: var(--color-text);
+    --color-text-primary-ghost-hover: var(--color-text);
+    --color-text-secondary-ghost-hover: var(--color-text);
+    anchor-name: --pi-sidebar-customization-width;
+    flex-direction: column;
+    flex: 1 1 0%;
+    min-height: 0px;
+    display: flex;
+  }
+  .conversationSidebar {
+    --height-token-nav-row: calc(var(--spacing) * 9);
+  }
+  .region {
+    display: contents;
+  }
+}

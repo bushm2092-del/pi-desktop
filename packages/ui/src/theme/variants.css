@@ -1,0 +1,7 @@
+/* 桌面运行环境与系统相关的自定义变体。 */
+@custom-variant dark (&:where([data-theme="dark"]));
+@custom-variant light (&:where([data-theme="light"]));
+@custom-variant electron (&:where([data-pi-window-type="electron"] &));
+@custom-variant windows (&:where(:root[data-pi-os="win32"] &));
+@custom-variant motion-safe (&:where(:root[data-reduced-motion="false"] &));
+@custom-variant motion-reduce (&:where(:root[data-reduced-motion="true"] &));

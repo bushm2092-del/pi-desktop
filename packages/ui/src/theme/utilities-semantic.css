@@ -1,0 +1,53 @@
+/* 当前 Web 界面实际使用、但无法由 Tailwind 自动发现的语义工具类。 */
+@utility text-secondary {
+  color: var(--color-text-secondary);
+}
+@utility border-subtle {
+  border-color: var(--color-border-subtle);
+}
+@utility ring-ring {
+  --tw-ring-color: var(--color-ring);
+}
+
+@utility divider-hairline-block-end {
+  &::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 1px;
+    transform: scaleY(calc(1 / var(--pi-device-pixel-ratio, 1) / var(--pi-window-zoom, 1)));
+    transform-origin: center bottom;
+    background: var(--color-border);
+    pointer-events: none;
+    content: "";
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+@utility divider-hairline-inline-start {
+  &::after {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 1px;
+    transform: scaleX(calc(1 / var(--pi-device-pixel-ratio, 1) / var(--pi-window-zoom, 1)));
+    transform-origin: left center;
+    background: var(--color-border);
+    pointer-events: none;
+    content: "";
+
+    @media (forced-colors: active) {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+
+  &:dir(rtl)::after {
+    transform-origin: right center;
+  }
+}

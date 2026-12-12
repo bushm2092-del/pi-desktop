@@ -1,0 +1,8 @@
+@layer components {
+  .compactSource {
+    display: var(--display-icon-compact, contents);
+  }
+  .leadingSource {
+    display: var(--display-icon-leading, none);
+  }
+}

@@ -1,0 +1,153 @@
+@keyframes edge-fade-horizontal {
+  0% {
+    --left-fade: 0;
+    --right-fade: var(--edge-fade-distance, 1rem);
+  }
+  0.1%,
+  99.9% {
+    --left-fade: var(--edge-fade-distance, 1rem);
+    --right-fade: var(--edge-fade-distance, 1rem);
+  }
+  100% {
+    --left-fade: var(--edge-fade-distance, 1rem);
+    --right-fade: 0;
+  }
+}
+@keyframes motion-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes edge-fade {
+  0%,
+  1% {
+    --top-fade: var(--edge-fade-fixed-top, 0px);
+    --bottom-fade: var(--edge-fade-distance, 1rem);
+  }
+  99%,
+  100% {
+    --top-fade: var(--edge-fade-fixed-top, var(--edge-fade-distance, 1rem));
+    --bottom-fade: 0;
+  }
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes token-pulsing-dot {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+@keyframes desktop-refresh-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@property --left-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --right-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --dashboard-content-inline-inset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 44px;
+}
+@property --loading-shimmer-mask-offset {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --composer-surface-border-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --app-shell-main-surface-clip-start-radius {
+  syntax: "<length>|none";
+  inherits: false;
+  initial-value: none;
+}
+@property --app-shell-main-surface-clip-end-radius {
+  syntax: "<length>|none";
+  inherits: false;
+  initial-value: none;
+}
+@property --page-selected-line-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --pi-library-masonry-columns {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 1;
+}
+@property --model-picker-power-slider-max-fill-mask-position {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --top-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --bottom-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --space-folder-hover {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --overflow-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --overflow-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --composer-navigation-snake-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes drag-indicator-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,69 @@
+/* 应用壳与对话区的布局令牌。 */
+@layer utilities {
+  @container app-shell-main-content not (width >= 53.5rem) {
+    .\@max-thread-expanded\/app-shell-main-content\:\[--thread-content-responsive-max-width\:var\(--thread-content-compact-max-width\,inherit\)\] {
+      --thread-content-responsive-max-width: var(--thread-content-compact-max-width, inherit);
+    }
+  }
+}
+@layer theme {
+  :where(:root, [data-theme]) {
+    --app-shell-sidebar-divider: var(--color-border-subtle);
+  }
+}
+:root {
+  --composer-inline-overhang: calc(var(--spacing) * 6);
+}
+[data-pi-window-type="electron"] {
+  --app-shell-page-window-fill: light-dark(var(--color-surface-secondary), var(--color-surface-tertiary));
+}
+@supports (color: color-mix(in lab, red, red)) {
+  [data-pi-window-type="electron"] {
+    --app-shell-page-window-fill: light-dark(
+      color-mix(in oklab, var(--color-surface-secondary) 85%, transparent),
+      color-mix(in oklab, var(--color-surface-tertiary) 80%, transparent)
+    );
+  }
+}
+@container style(--wallpaper-tint-enabled: true) {
+  [data-pi-window-type="electron"] body {
+    --app-shell-page-window-fill: var(--wallpaper-chrome-fill);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    [data-pi-window-type="electron"] body {
+      --app-shell-page-window-fill: color-mix(in oklab, var(--wallpaper-chrome-fill) 80%, transparent);
+    }
+  }
+}
+:root[data-pi-window-backdrop] {
+  --app-shell-material-tint: color-mix(in srgb, var(--app-shell-material-base) 80%, transparent);
+  --app-shell-material-wash: linear-gradient(
+    light-dark(rgb(255 255 255 / 50%), rgb(24 24 24 / 50%)),
+    light-dark(rgb(255 255 255 / 50%), rgb(24 24 24 / 50%))
+  );
+  --app-shell-material-base: light-dark(#f6f6f6, #181818);
+}
+:root[data-pi-window-backdrop="alpha"] {
+  --app-shell-material-tint: color-mix(in srgb, var(--app-shell-material-base) 85%, transparent);
+}
+:root[data-pi-window-backdrop="acrylic"] {
+  --app-shell-material-tint: color-mix(in srgb, var(--app-shell-material-base) 72%, transparent);
+  --app-shell-window-controls-width: calc(
+    (100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)) / var(--pi-window-zoom)
+  );
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-pi-window-backdrop] {
+    --app-shell-material-wash: none;
+    --app-shell-material-tint: var(--color-surface-secondary);
+  }
+  :root[data-pi-window-backdrop="vibrancy"] {
+    --app-shell-material-tint: color-mix(in srgb, var(--app-shell-material-base) 90%, transparent);
+  }
+}
+@media (forced-colors: active) {
+  :root[data-pi-window-backdrop] {
+    --app-shell-material-wash: none;
+    --app-shell-material-tint: Canvas;
+  }
+}

@@ -1,0 +1,243 @@
+.right-panel {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: none;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.right-panel-tab-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: var(--app-shell-titlebar-height, var(--height-toolbar));
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 7px 8px;
+  user-select: none;
+}
+
+.right-panel-tab-tools,
+.right-panel-tab-strip,
+.right-panel-tab-items,
+.right-panel-tab-slot,
+.right-panel-tab,
+.right-panel-tab-button,
+.right-panel-tab-content {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.right-panel-tab-tools {
+  height: 100%;
+  flex: 1;
+  gap: 6px;
+}
+
+.right-panel-tab-strip {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  flex: 0 1 calc(var(--right-panel-tab-count) * 213.5px);
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.right-panel-tab-items {
+  position: relative;
+  width: 100%;
+  flex: none;
+}
+
+.right-panel-tab-item {
+  position: relative;
+  display: flex;
+  min-width: 120px;
+  flex: 1 1 0;
+  align-items: center;
+}
+
+.right-panel-tab-slot {
+  width: 100%;
+  padding-inline-end: 2px;
+}
+
+.right-panel-tab {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.right-panel-tab-background {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.right-panel-tab:hover .right-panel-tab-background,
+.right-panel-tab[data-active="true"] .right-panel-tab-background {
+  background: var(--color-background-secondary-ghost-hover);
+}
+
+.right-panel-tab-button {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  flex: 1;
+  padding: 4px 7px 4px 10px;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: calc(13px / 0.7);
+  cursor: pointer;
+}
+
+.right-panel-tab-button[aria-selected="true"] {
+  color: var(--color-text);
+}
+
+.right-panel-tab-content {
+  flex: 1;
+  gap: 8px;
+}
+
+.right-panel-tab:is([data-active="true"], :hover, :focus-within) .right-panel-tab-content {
+  padding-inline-end: 20px;
+}
+
+.right-panel-tab-icon,
+.right-panel-tab-icon > span {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-panel-tab-title {
+  min-width: 0;
+  flex: 1;
+  margin-inline-start: -4px;
+  overflow: hidden;
+}
+
+.right-panel-tab-title > span {
+  display: block;
+  overflow: hidden;
+  padding-block: 4px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.right-panel-tab-close {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 7px;
+  top: 50%;
+  display: flex;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: var(--color-text-tertiary);
+  cursor: pointer;
+}
+
+.right-panel-tab:not([data-active="true"], :hover, :focus-within) .right-panel-tab-close,
+.right-panel-tab-close:disabled {
+  visibility: hidden;
+}
+
+.right-panel-tab-close:enabled:hover {
+  background: var(--color-background-secondary-ghost-hover);
+}
+
+.right-panel-tab-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.right-panel-tab-divider {
+  position: absolute;
+  inset-inline-end: 0;
+  width: 1px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.right-panel-tab-item:not(:last-child):has(.right-panel-tab[data-active="false"]) .right-panel-tab-divider {
+  background: var(--color-border);
+}
+
+.right-panel-tab-add,
+.right-panel-tab-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.right-panel-tabs,
+.right-panel-tab-panels,
+.right-panel-tab-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+
+.right-panel-tabs {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  contain: layout paint;
+}
+
+.right-panel-tab-panels {
+  display: flex;
+}
+
+.right-panel-tab-panel {
+  outline: none;
+}
+
+/* Keep a viewport for background browser captures, outside the hit-testing and accessibility trees. */
+.right-panel-tab-panel[data-browser-page][hidden] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@layer base {
+  .right-panel-tab-panel[data-browser-page][hidden] { display: block !important; }
+
+  .right-panel[hidden][data-browser-background] { display: flex !important; }
+}
+
+.right-panel[hidden][data-browser-background] {
+  position: absolute;
+  inset-block: var(--app-shell-titlebar-height) 0;
+  inset-inline: var(--app-shell-left-panel-width) 0;
+  z-index: -1;
+  width: auto;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.right-panel-tab-panel:not([hidden]) { background: var(--color-surface); }

@@ -1,0 +1,24 @@
+/* 层顺序：先声明，再按层加载各部分。 */
+@layer properties, theme, base, components, utilities;
+
+/* 扫描 ui 包全部源码，避免新增目录后类名没有生成。 */
+@source "../**/*.{ts,tsx}";
+@import "./utilities-custom.css";
+@import "./utilities-semantic.css";
+@import "./utilities-extra.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./utilities-variants.css";
+@import "./utilities-scrollbar.css";
+@import "./tokens.css";
+@import "./variants.css";
+@import "./variables.css";
+@import "./control-tokens.css";
+@import "./themes.css";
+@import "./base.css";
+@import "./animations.css";
+@import "./components.css";
+@import "../components/marquee-text/marquee-text.css";
+@import "./layout-tokens.css";
+@import "./desktop-window.css";
+@import "./syntax-highlight.css";
+@import "./startup.css";

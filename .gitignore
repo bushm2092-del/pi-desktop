@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+.DS_Store
+/packages/desktop/backend/
+/packages/ui-docs/.rspress/
+
+# Local pnpm store created by workspace scripts
+.pnpm-store/

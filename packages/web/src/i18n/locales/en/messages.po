@@ -1,0 +1,4144 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-21 17:26+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+
+#. placeholder {0}: project?.name
+#: src/features/projects/remove-project-dialog.tsx:28
+msgid "“{0}” and its chats will be removed from the sidebar. The local folder will be kept."
+msgstr "“{0}” and its chats will be removed from the sidebar. The local folder will be kept."
+
+#. placeholder {0}: thread?.title
+#: src/features/settings/archived/delete-chat-dialog.tsx:25
+msgid "“{0}” and its Pi session file will be permanently deleted. This cannot be undone."
+msgstr "“{0}” and its Pi session file will be permanently deleted. This cannot be undone."
+
+#. placeholder {0}: removing?.name
+#: src/features/remote/remote-host-settings.tsx:133
+msgid "“{0}” will be removed from the run location menu."
+msgstr "“{0}” will be removed from the run location menu."
+
+#: ../ui/src/components/markdown/file-mention.tsx:59
+msgid "(line {line})"
+msgstr "(line {line})"
+
+#: src/features/right-panel/terminal/use-terminal.ts:73
+msgid "[Could not start terminal: {reason}]"
+msgstr "[Could not start terminal: {reason}]"
+
+#: src/features/right-panel/terminal/use-terminal.ts:84
+msgid "[Process exited with code {code}]"
+msgstr "[Process exited with code {code}]"
+
+#: src/features/right-panel/terminal/use-terminal.ts:88
+msgid "[The connection to the backend closed. The terminal has ended.]"
+msgstr "[The connection to the backend closed. The terminal has ended.]"
+
+#. placeholder {0}: transportLabels[server.transport]
+#. placeholder {1}: server.tools.length
+#: src/features/settings/integrations/mcp-settings.tsx:256
+msgid "{0} · {1, plural, one {# tool} other {# tools}}"
+msgstr "{0} · {1, plural, one {# tool} other {# tools}}"
+
+#. placeholder {0}: tab.title
+#: src/features/right-panel/terminal/terminal-tab.tsx:29
+msgid "{0} terminal"
+msgstr "{0} terminal"
+
+#: src/features/conversation/codemode-row.tsx:21
+msgid "{callCount, plural, one {# call} other {# calls}}"
+msgstr "{callCount, plural, one {# call} other {# calls}}"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:40
+msgid "{count, plural, one {# browser space} other {# browser spaces}}"
+msgstr "{count, plural, one {# browser space} other {# browser spaces}}"
+
+#: src/features/settings/archived/archived-group.tsx:18
+msgid "{count, plural, one {# chat} other {# chats}}"
+msgstr "{count, plural, one {# chat} other {# chats}}"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:56
+msgid "{count} slide"
+msgstr "{count} slide"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:56
+msgid "{count} slides"
+msgstr "{count} slides"
+
+#: src/features/conversation/format-time.ts:28
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+#: src/features/right-panel/files/open-in-app-button.tsx:89
+msgid "{label} (default)"
+msgstr ""
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:57
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, one {# page} other {# pages}}"
+
+#: src/features/settings/model-providers/auth-text.ts:79
+msgid "{provider} API key"
+msgstr "{provider} API key"
+
+#: src/features/conversation/activity-summary.ts:42
+msgid "{reasoningCount, plural, one {# reasoning step} other {# reasoning steps}}"
+msgstr "{reasoningCount, plural, one {# reasoning step} other {# reasoning steps}}"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:71
+msgid "{tabCount, plural, one {# open tab} other {# open tabs}}"
+msgstr "{tabCount, plural, one {# open tab} other {# open tabs}}"
+
+#: src/features/conversation/compaction-notice.tsx:33
+msgid "{tokens} tokens before compaction"
+msgstr "{tokens} tokens before compaction"
+
+#: src/features/conversation/activity-summary.ts:39
+msgid "{toolCount, plural, one {# tool call} other {# tool calls}}"
+msgstr "{toolCount, plural, one {# tool call} other {# tool calls}}"
+
+#: src/features/composer/composer.tsx:183
+msgid "A message can reference up to 20 files"
+msgstr "A message can reference up to 20 files"
+
+#: src/features/conversation/side-chat/use-side-chat.ts:44
+msgid "A message can reference up to eight conversation excerpts"
+msgstr "A message can reference up to eight conversation excerpts"
+
+#: src/i18n/error-message.ts:56
+msgid "A sign-in is already in progress for this provider"
+msgstr "A sign-in is already in progress for this provider"
+
+#: src/i18n/error-message.ts:24
+msgid "A skill with this name already exists"
+msgstr "A skill with this name already exists"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:202
+msgid "Account"
+msgstr "Account"
+
+#: src/features/threads/search-dialog.tsx:21
+msgid "Actions"
+msgstr "Actions"
+
+#: src/features/remote/remote-host-settings.tsx:80
+msgid "Active"
+msgstr "Active"
+
+#: src/features/conversation/activity-batch.tsx:72
+#: src/features/conversation/turn-header.tsx:32
+#: src/features/conversation/turn-header.tsx:59
+msgid "Activity"
+msgstr "Activity"
+
+#: src/features/sidebar/activity/activity-options.tsx:38
+msgid "Activity view options"
+msgstr "Activity view options"
+
+#: src/features/composer/add-menu.tsx:34
+#: src/features/settings/integrations/add-integration-dialog.tsx:195
+msgid "Add"
+msgstr "Add"
+
+#: src/features/projects/project-device-picker.tsx:28
+msgid "Add a folder on <0>{device}</0>"
+msgstr "Add a folder on <0>{device}</0>"
+
+#: src/features/shortcuts/registry.ts:17
+msgid "Add a local folder as a project"
+msgstr "Add a local folder as a project"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:174
+msgid "Add a provider to use its models in your chats."
+msgstr "Add a provider to use its models in your chats."
+
+#: src/features/remote/mobile-workspace.tsx:61
+#: src/features/remote/remote-host-settings.tsx:66
+msgid "Add host"
+msgstr "Add host"
+
+#: src/features/composer/add-menu.tsx:39
+msgid "Add images"
+msgstr "Add images"
+
+#: src/features/composer/add-menu.tsx:17
+msgid "Add images or a project"
+msgstr "Add images or a project"
+
+#: src/features/composer/add-menu.tsx:17
+msgid "Add images, files, or a project"
+msgstr "Add images, files, or a project"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:70
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:71
+msgid "Add level"
+msgstr "Add level"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:46
+msgid "Add MCP server"
+msgstr "Add MCP server"
+
+#: src/features/settings/model-providers/provider-model-list.tsx:71
+msgid "Add model"
+msgstr "Add model"
+
+#: src/features/sidebar/section-actions.tsx:66
+msgid "Add new project"
+msgstr "Add new project"
+
+#: src/features/composer/add-menu.tsx:51
+msgid "Add project"
+msgstr "Add project"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:82
+#: src/features/settings/model-providers/model-provider-settings.tsx:170
+msgid "Add provider"
+msgstr "Add provider"
+
+#: src/features/remote/remote-host-dialog.tsx:92
+msgid "Add remote host"
+msgstr "Add remote host"
+
+#: src/features/remote/remote-location-menu.tsx:53
+msgid "Add remote host…"
+msgstr "Add remote host…"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:46
+msgid "Add skill"
+msgstr "Add skill"
+
+#: src/features/right-panel/tabs/tab-strip.tsx:141
+msgid "Add tab"
+msgstr "Add tab"
+
+#: src/features/conversation/side-chat/conversation-actions.tsx:43
+#: src/features/conversation/side-chat/selection-actions.tsx:29
+msgid "Add to conversation"
+msgstr "Add to conversation"
+
+#: src/features/composer/use-draft-images.ts:48
+msgid "Add up to 4 images with a combined size of 512 KB or less"
+msgstr "Add up to 4 images with a combined size of 512 KB or less"
+
+#. placeholder {0}: added.length
+#: src/features/settings/model-providers/custom-provider-form.tsx:107
+msgid "Added {0} models to the draft."
+msgstr "Added {0} models to the draft."
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:195
+msgid "Adding…"
+msgstr "Adding…"
+
+#: src/features/right-panel/browser/address-bar.tsx:39
+msgid "Address bar"
+msgstr "Address bar"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:83
+msgid "Agent is in control"
+msgstr "Agent is in control"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:64
+msgid "Agent is paused"
+msgstr "Agent is paused"
+
+#: src/features/right-panel/tabs/tab-item.tsx:105
+msgid "Agent is using this tab"
+msgstr "Agent is using this tab"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:29
+msgid "Agent is working"
+msgstr "Agent is working"
+
+#: src/features/settings/settings-sections.tsx:80
+msgid "Agent resources"
+msgstr "Agent resources"
+
+#: src/features/settings/notification-settings.tsx:66
+#: src/features/threads/search-dialog.tsx:20
+msgid "All"
+msgstr "All"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:17
+msgid "All chats"
+msgstr "All chats"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:26
+#: src/features/threads/search-dialog.tsx:114
+msgid "All projects"
+msgstr "All projects"
+
+#: src/features/right-panel/changes/changes-panel.tsx:70
+msgid "All turns"
+msgstr ""
+
+#: src/features/settings/notification-settings.tsx:36
+msgid "Allow notifications in your browser or system settings"
+msgstr "Allow notifications in your browser or system settings"
+
+#: src/features/settings/integrations/skill-settings.tsx:234
+msgid "Allowed"
+msgstr "Allowed"
+
+#. placeholder {0}: i18n._(error)
+#: src/features/shortcuts/use-shortcut-recorder.ts:50
+msgid "Already used by “{0}”"
+msgstr "Already used by “{0}”"
+
+#: src/i18n/error-message.ts:29
+msgid "An MCP server with this name already exists"
+msgstr "An MCP server with this name already exists"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:41
+msgid "Annotate slide"
+msgstr "Annotate slide"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:13
+msgid "Annotation note"
+msgstr "Annotation note"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:46
+msgid "Annotations could not be saved on this device."
+msgstr "Annotations could not be saved on this device."
+
+#: src/i18n/error-message.ts:93
+msgid "Another relay connection attempt is already in progress"
+msgstr "Another relay connection attempt is already in progress"
+
+#: src/features/threads/search-dialog.tsx:116
+msgid "Any time"
+msgstr "Any time"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:123
+#: src/features/settings/model-providers/custom-provider-form.tsx:210
+msgid "API base URL"
+msgstr "API base URL"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:183
+#: src/features/settings/model-providers/provider-authentication.tsx:263
+#: src/features/settings/model-providers/provider-key-form.tsx:48
+#: src/features/settings/model-providers/provider-ui.tsx:24
+msgid "API key"
+msgstr "API key"
+
+#: src/features/settings/model-providers/provider-ui.tsx:24
+msgid "API key configured. Enter a new key to replace it."
+msgstr "API key configured. Enter a new key to replace it."
+
+#: src/features/settings/settings-sections.tsx:85
+msgid "API key OAuth subscription model catalog custom endpoint"
+msgstr "API key OAuth subscription model catalog custom endpoint"
+
+#: src/features/settings/model-providers/provider-ui.tsx:56
+msgid "API key saved"
+msgstr "API key saved"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:220
+#: src/features/settings/model-providers/custom-provider-form.tsx:222
+msgid "API protocol"
+msgstr "API protocol"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:51
+msgid "API value for {level}"
+msgstr "API value for {level}"
+
+#: src/features/settings/settings-sections.tsx:41
+msgid "App"
+msgstr "App"
+
+#: src/features/settings/settings-sections.tsx:51
+msgid "Appearance"
+msgstr "Appearance"
+
+#: src/features/settings/model-providers/auth-text.ts:45
+msgid "Application Default Credentials"
+msgstr "Application Default Credentials"
+
+#: src/features/sidebar/thread-quick-actions.tsx:19
+#: src/features/threads/thread-actions-menu.tsx:145
+msgid "Archive"
+msgstr "Archive"
+
+#: src/features/settings/settings-sections.tsx:111
+msgid "archive archived delete unarchive restore"
+msgstr "archive archived delete unarchive restore"
+
+#: src/features/projects/project-actions-menu.tsx:88
+#: src/features/shortcuts/registry.ts:19
+msgid "Archive chat"
+msgstr "Archive chat"
+
+#: src/features/shortcuts/registry.ts:19
+msgid "Archive the current chat"
+msgstr "Archive the current chat"
+
+#: src/features/threads/search-dialog.tsx:23
+#: src/features/threads/search-dialog.tsx:41
+msgid "Archived"
+msgstr "Archived"
+
+#: src/features/settings/settings-sections.tsx:110
+#: src/features/sidebar/activity/activity-options.tsx:81
+msgid "Archived chats"
+msgstr "Archived chats"
+
+#: src/features/settings/data-cleanup.tsx:58
+msgid "Archived conversations"
+msgstr "Archived conversations"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:58
+msgid "Arguments"
+msgstr "Arguments"
+
+#: src/features/composer/composer.tsx:73
+msgid "Ask anything"
+msgstr "Ask anything"
+
+#: src/features/conversation/side-chat/conversation-actions.tsx:47
+#: src/features/conversation/side-chat/selection-actions.tsx:31
+#: src/features/conversation/use-conversation-content.tsx:64
+msgid "Ask in side chat"
+msgstr "Ask in side chat"
+
+#: src/features/conversation/agent-message.tsx:104
+#: src/features/conversation/session-tree/branch-options.tsx:109
+msgid "Assistant"
+msgstr "Assistant"
+
+#. placeholder {0}: index + 1
+#: src/features/conversation/user-message.tsx:36
+msgid "Attached image {0}"
+msgstr "Attached image {0}"
+
+#: src/features/composer/composer-queue.tsx:27
+msgid "Attached images"
+msgstr "Attached images"
+
+#: src/features/settings/integrations/mcp-settings.tsx:25
+msgid "Authentication required"
+msgstr "Authentication required"
+
+#: src/features/composer/model-picker/effort-controls.tsx:21
+msgid "Automatic"
+msgstr "Automatic"
+
+#: src/features/settings/integrations/skill-settings.tsx:232
+msgid "Automatic model invocation"
+msgstr "Automatic model invocation"
+
+#: src/features/settings/model-providers/auth-text.ts:34
+msgid "AWS credentials or bearer token"
+msgstr "AWS credentials or bearer token"
+
+#: src/features/settings/model-providers/auth-text.ts:36
+msgid "AWS profile"
+msgstr "AWS profile"
+
+#: src/features/projects/browse-project-folders.tsx:122
+#: src/features/right-panel/browser/browser-toolbar.tsx:44
+#: src/features/settings/model-providers/add-provider-form.tsx:91
+#: src/features/shell/titlebar.tsx:69
+msgid "Back"
+msgstr "Back"
+
+#: src/features/right-panel/browser/spaces/browser-workspace-controls.tsx:18
+msgid "Back to browser overview"
+msgstr "Back to browser overview"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:125
+msgid "Back to message"
+msgstr "Back to message"
+
+#: src/features/settings/notification-settings.tsx:11
+msgid "Background notifications"
+msgstr "Background notifications"
+
+#: src/features/settings/model-providers/auth-text.ts:35
+msgid "Bearer token"
+msgstr "Bearer token"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:182
+msgid "Bookmark turn"
+msgstr "Bookmark turn"
+
+#: src/features/composer/commands/catalog.ts:20
+#: src/features/conversation/session-tree/session-tree-dialog.tsx:24
+msgid "Branch from a previous message"
+msgstr "Branch from a previous message"
+
+#: src/features/conversation/message-command-menu.tsx:64
+msgid "Branch to a new chat"
+msgstr "Branch to a new chat"
+
+#: src/features/projects/browse-project-folders.tsx:72
+msgid "Browse folders on the selected device"
+msgstr "Browse folders on the selected device"
+
+#: src/features/settings/plugin-settings.tsx:44
+msgid "Browse packages"
+msgstr "Browse packages"
+
+#: src/features/right-panel/browser/browser-overview-button.tsx:13
+#: src/features/right-panel/browser/browser-tab.tsx:118
+#: src/features/right-panel/browser/browser-tab.tsx:172
+#: src/features/right-panel/new-tab/launcher.tsx:36
+#: src/features/right-panel/tabs/tab-item.tsx:59
+#: src/features/sidebar/sidebar-actions.tsx:35
+msgid "Browser"
+msgstr "Browser"
+
+#: src/features/settings/plugin-settings.tsx:17
+msgid "Browser automation"
+msgstr "Browser automation"
+
+#: src/features/settings/model-providers/auth-text.ts:6
+msgid "Browser login (default)"
+msgstr "Browser login (default)"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:46
+msgid "Browser spaces"
+msgstr "Browser spaces"
+
+#: src/features/settings/plugin-settings.tsx:49
+msgid "Built-in capabilities"
+msgstr "Built-in capabilities"
+
+#: src/features/conversation/usage-details.tsx:42
+msgid "Cache hit rate"
+msgstr "Cache hit rate"
+
+#: src/features/conversation/usage-details.tsx:40
+msgid "Cache read"
+msgstr "Cache read"
+
+#: src/features/conversation/usage-details.tsx:41
+msgid "Cache write"
+msgstr "Cache write"
+
+#: src/features/conversation/tool-row.tsx:152
+msgid "Called"
+msgstr "Called"
+
+#: src/features/conversation/activity-summary.ts:27
+msgid "Called {name}"
+msgstr "Called {name}"
+
+#: src/features/conversation/tool-row.tsx:152
+msgid "Calling"
+msgstr "Calling"
+
+#: src/features/conversation/activity-summary.ts:27
+msgid "Calling {name}"
+msgstr "Calling {name}"
+
+#: src/features/right-panel/browser/browser-states.tsx:19
+msgid "Can't display this page here"
+msgstr "Can't display this page here"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:28
+#: src/features/conversation/user-message-editor.tsx:64
+#: src/features/projects/create-project-dialog.tsx:170
+#: src/features/projects/edit-project-dialog.tsx:81
+#: src/features/projects/remove-project-dialog.tsx:32
+#: src/features/remote/paired-devices-dialog.tsx:110
+#: src/features/remote/remote-host-dialog.tsx:156
+#: src/features/remote/remote-host-settings.tsx:140
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:28
+#: src/features/settings/archived/delete-chat-dialog.tsx:34
+#: src/features/settings/data-cleanup.tsx:38
+#: src/features/settings/integrations/add-integration-dialog.tsx:188
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:169
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:221
+#: src/features/settings/model-providers/custom-provider-form.tsx:254
+#: src/features/settings/model-providers/provider-authentication.tsx:215
+#: src/features/settings/model-providers/provider-authentication.tsx:348
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:58
+#: src/features/threads/thread-form-dialog.tsx:63
+msgid "Cancel"
+msgstr "Cancel"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:348
+msgid "Cancelling…"
+msgstr "Cancelling…"
+
+#: src/features/composer/commands/catalog.ts:14
+msgid "Change reasoning effort"
+msgstr "Change reasoning effort"
+
+#: src/features/right-panel/changes/changes-panel.tsx:80
+msgid "Change scope: {scopeLabel}"
+msgstr ""
+
+#: src/features/composer/commands/project-trust-dialog.tsx:62
+msgid "Change trust on the computer running Pi."
+msgstr "Change trust on the computer running Pi."
+
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:52
+#: src/features/right-panel/changes/changes-panel.tsx:173
+msgid "Changed files"
+msgstr "Changed files"
+
+#: src/features/right-panel/changes/changes-panel.tsx:75
+#: src/features/right-panel/file-editor/file-toolbar.tsx:86
+#: src/features/right-panel/new-tab/launcher.tsx:47
+#: src/features/right-panel/tabs/tab-item.tsx:59
+msgid "Changes"
+msgstr "Changes"
+
+#: src/features/settings/plugin-settings.tsx:73
+msgid "Changes take effect the next time the agent starts a run."
+msgstr "Changes take effect the next time the agent starts a run."
+
+#: src/features/conversation/side-chat/use-side-chat.ts:33
+msgid "Chat"
+msgstr "Chat"
+
+#. placeholder {0}: thread.title
+#: src/features/threads/thread-actions-menu.tsx:38
+msgid "Chat actions: {0}"
+msgstr "Chat actions: {0}"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:64
+msgid "Chat activity"
+msgstr "Chat activity"
+
+#: src/features/composer/commands/command-dialogs.tsx:47
+msgid "Chat information"
+msgstr "Chat information"
+
+#: src/features/shell/app-shell.tsx:129
+#: src/features/shell/titlebar.tsx:67
+#: src/features/sidebar/sidebar-panel.tsx:115
+msgid "Chat navigation"
+msgstr "Chat navigation"
+
+#: src/i18n/error-message.ts:13
+msgid "Chat not found"
+msgstr "Chat not found"
+
+#: src/features/sidebar/sidebar-panel.tsx:198
+msgid "Chat sidebar options"
+msgstr "Chat sidebar options"
+
+#: src/features/conversation/conversation-details.tsx:48
+#: src/features/conversation/conversation-details.tsx:48
+#: src/features/conversation/conversation-details.tsx:52
+#: src/features/conversation/conversation-details.tsx:53
+msgid "Chat statistics"
+msgstr "Chat statistics"
+
+#: src/features/settings/preference-panels.tsx:77
+#: src/features/settings/preference-panels.tsx:79
+msgid "Chat text size"
+msgstr "Chat text size"
+
+#: src/features/threads/rename-thread-dialog.tsx:41
+msgid "Chat title"
+msgstr "Chat title"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:42
+msgid "Chat type"
+msgstr "Chat type"
+
+#: src/features/threads/search-dialog.tsx:22
+#: src/features/threads/search-dialog.tsx:40
+msgid "Chats"
+msgstr "Chats"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:41
+msgid "Check again"
+msgstr "Check again"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:76
+msgid "Check the server name and connection fields."
+msgstr "Check the server name and connection fields."
+
+#: src/features/settings/model-providers/radius-search-check.tsx:33
+msgid "Checking Radius…"
+msgstr "Checking Radius…"
+
+#: src/features/remote/pair-phone-dialog.tsx:134
+msgid "Checking relay connection…"
+msgstr "Checking relay connection…"
+
+#: src/features/projects/browse-project-folders.tsx:70
+#: src/features/projects/create-project-dialog.tsx:82
+msgid "Choose a folder"
+msgstr "Choose a folder"
+
+#: src/features/composer/commands/catalog.ts:13
+#: src/features/composer/model-picker/index.tsx:42
+#: src/features/composer/model-picker/index.tsx:93
+#: src/features/composer/model-picker/model-list-view.tsx:40
+#: src/features/composer/model-picker/model-list-view.tsx:41
+msgid "Choose a model"
+msgstr "Choose a model"
+
+#: src/features/composer/commands/use-composer-commands.ts:103
+msgid "Choose a model by its full provider/model ID"
+msgstr "Choose a model by its full provider/model ID"
+
+#: src/features/composer/composer-utility-rail.tsx:83
+#: src/features/composer/composer-utility-rail.tsx:98
+msgid "Choose a project"
+msgstr "Choose a project"
+
+#: src/features/composer/commands/use-composer-commands.ts:52
+#: src/i18n/error-message.ts:69
+msgid "Choose a project first"
+msgstr "Choose a project first"
+
+#: src/features/composer/add-menu.tsx:48
+msgid "Choose a project for the new chat"
+msgstr "Choose a project for the new chat"
+
+#: src/features/composer/completion/use-input-completion.ts:88
+msgid "Choose a project to reference files"
+msgstr "Choose a project to reference files"
+
+#: src/features/composer/commands/use-composer-commands.ts:125
+#: src/i18n/error-message.ts:61
+msgid "Choose a reasoning level supported by the selected model"
+msgstr "Choose a reasoning level supported by the selected model"
+
+#: src/i18n/error-message.ts:33
+msgid "Choose a regular file or folder in the project"
+msgstr "Choose a regular file or folder in the project"
+
+#: src/features/composer/use-draft-images.ts:43
+msgid "Choose a valid PNG, JPEG, WebP, or GIF image"
+msgstr "Choose a valid PNG, JPEG, WebP, or GIF image"
+
+#: src/features/projects/create-project-dialog.tsx:82
+msgid "Choose again"
+msgstr "Choose again"
+
+#: src/features/composer/commands/use-composer-commands.ts:175
+msgid "Choose HTML, JSONL, or Markdown for export"
+msgstr "Choose HTML, JSONL, or Markdown for export"
+
+#: src/features/settings/preference-panels.tsx:68
+msgid "Choose light, dark, or follow the system"
+msgstr "Choose light, dark, or follow the system"
+
+#: src/features/settings/preference-panels.tsx:23
+msgid "Choose the language used in Pi Desktop"
+msgstr "Choose the language used in Pi Desktop"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:43
+msgid "Choose where to open"
+msgstr "Choose where to open"
+
+#: src/features/settings/data-cleanup.tsx:50
+msgid "Clear"
+msgstr "Clear"
+
+#: src/features/settings/settings-sections.tsx:117
+msgid "clear drafts images notifications cache"
+msgstr "clear drafts images notifications cache"
+
+#: src/features/settings/data-cleanup.tsx:24
+msgid "Clear drafts, attachment references, and local notifications for this window."
+msgstr "Clear drafts, attachment references, and local notifications for this window."
+
+#: src/features/settings/data-cleanup.tsx:23
+#: src/features/settings/data-cleanup.tsx:32
+msgid "Clear local data"
+msgstr "Clear local data"
+
+#: src/features/settings/model-providers/provider-picker.tsx:36
+msgid "Clear search"
+msgstr "Clear search"
+
+#. placeholder {0}: action.title
+#: src/features/shortcuts/shortcut-row.tsx:56
+msgid "Clear shortcut: {0}"
+msgstr "Clear shortcut: {0}"
+
+#: src/features/settings/data-cleanup.tsx:28
+msgid "Clear…"
+msgstr "Clear…"
+
+#: src/features/right-panel/browser/operation-labels.ts:14
+msgid "Clicking an element"
+msgstr "Clicking an element"
+
+#: ../ui/src/components/alert/alert.tsx:67
+#: ../ui/src/components/dialog/dialog.tsx:48
+#: src/features/remote/pair-phone-dialog.tsx:151
+#: src/features/remote/paired-devices-dialog.tsx:131
+#: src/features/remote/relay-setup-form.tsx:89
+#: src/features/settings/integrations/skill-settings.tsx:241
+msgid "Close"
+msgstr "Close"
+
+#: src/features/right-panel/browser/spaces/browser-workspace-controls.tsx:47
+msgid "Close browser workspace"
+msgstr "Close browser workspace"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:57
+msgid "Close slide thumbnails"
+msgstr "Close slide thumbnails"
+
+#: src/features/right-panel/browser/browser-menu.tsx:39
+msgid "Close tab"
+msgstr "Close tab"
+
+#: src/features/right-panel/tabs/tab-item.tsx:115
+msgid "Close tab: {title}"
+msgstr "Close tab: {title}"
+
+#: src/features/right-panel/browser/operation-labels.ts:9
+msgid "Closing browser tab"
+msgstr "Closing browser tab"
+
+#: src/features/settings/plugin-settings.tsx:18
+msgid "CodeMode"
+msgstr "CodeMode"
+
+#: src/features/right-panel/changes/changes-panel.tsx:72
+msgid "Collapse all changes"
+msgstr ""
+
+#: src/features/sidebar/section-actions.tsx:31
+msgid "Collapse all projects"
+msgstr "Collapse all projects"
+
+#: src/features/sidebar/thread-rows.tsx:62
+msgid "Collapse side chats"
+msgstr "Collapse side chats"
+
+#: src/features/settings/preference-panels.tsx:97
+msgid "Comfortable"
+msgstr "Comfortable"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:54
+msgid "Command"
+msgstr "Command"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:37
+msgid "Command copied"
+msgstr "Command copied"
+
+#: src/features/conversation/tool-row.tsx:85
+msgid "Command failed ({text})"
+msgstr "Command failed ({text})"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:50
+msgid "Command output"
+msgstr "Command output"
+
+#: src/features/right-panel/files/open-file-applications.tsx:36
+msgid "Command Prompt"
+msgstr ""
+
+#: src/features/composer/completion/use-input-completion.ts:100
+msgid "Commands"
+msgstr "Commands"
+
+#: src/features/settings/preference-panels.tsx:95
+msgid "Compact"
+msgstr "Compact"
+
+#: src/features/composer/commands/catalog.ts:24
+msgid "Compact the current context"
+msgstr "Compact the current context"
+
+#: src/features/composer/composer.tsx:256
+#: src/features/conversation/run-lifecycle-status.tsx:31
+msgid "Compacting context…"
+msgstr "Compacting context…"
+
+#: src/features/conversation/compaction-notice.tsx:31
+msgid "Compaction was interrupted"
+msgstr "Compaction was interrupted"
+
+#: src/features/conversation/usage-details.tsx:44
+msgid "Compactions"
+msgstr "Compactions"
+
+#: src/features/settings/model-providers/auth-text.ts:20
+msgid "Complete login in your browser, or paste the authorization code / redirect URL here:"
+msgstr "Complete login in your browser, or paste the authorization code / redirect URL here:"
+
+#: src/features/settings/model-providers/auth-text.ts:28
+msgid "Complete login in your browser, or paste the final redirect URL here:"
+msgstr "Complete login in your browser, or paste the final redirect URL here:"
+
+#: src/features/settings/model-providers/auth-text.ts:24
+msgid "Complete sign-in in your browser, or paste the authorization code / redirect URL here:"
+msgstr "Complete sign-in in your browser, or paste the authorization code / redirect URL here:"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:25
+#: src/features/settings/notification-settings.tsx:64
+msgid "Completed"
+msgstr "Completed"
+
+#: src/features/composer/composer-utility-rail.tsx:71
+msgid "Composer toolbar"
+msgstr "Composer toolbar"
+
+#: src/features/settings/model-providers/auth-text.ts:42
+msgid "Configure AWS credentials, then press Enter to continue"
+msgstr "Configure AWS credentials, then press Enter to continue"
+
+#: src/features/composer/model-picker/model-list-view.tsx:76
+msgid "Configure model credentials in Pi first"
+msgstr "Configure model credentials in Pi first"
+
+#: src/features/remote/pair-phone-dialog.tsx:164
+msgid "Configure relay"
+msgstr "Configure relay"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:302
+msgid "Configure through the host environment."
+msgstr "Configure through the host environment."
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:159
+msgid "Configured providers"
+msgstr "Configured providers"
+
+#: src/features/remote/remote-host-dialog.tsx:99
+msgid "Confirm the relay address and pair this host."
+msgstr "Confirm the relay address and pair this host."
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:112
+msgid "Connect a local command or an HTTP MCP server."
+msgstr "Connect a local command or an HTTP MCP server."
+
+#: src/features/settings/model-providers/radius-search.tsx:72
+msgid "Connect Radius MCP using your signed-in account. Pi can use search and other Radius tools your account can access. Your organization controls search availability and pricing."
+msgstr "Connect Radius MCP using your signed-in account. Pi can use search and other Radius tools your account can access. Your organization controls search availability and pricing."
+
+#: src/features/remote/pair-phone-dialog.tsx:85
+msgid "Connect this computer to a relay to pair a phone."
+msgstr "Connect this computer to a relay to pair a phone."
+
+#: src/features/remote/relay-setup-form.tsx:92
+msgid "Connect to relay"
+msgstr "Connect to relay"
+
+#: src/features/remote/paired-devices-dialog.tsx:81
+#: src/features/settings/integrations/mcp-settings.tsx:21
+msgid "Connected"
+msgstr "Connected"
+
+#: src/features/remote/relay-setup-form.tsx:92
+msgid "Connecting to relay…"
+msgstr "Connecting to relay…"
+
+#: src/features/remote/remote-host-dialog.tsx:97
+msgid "Connecting to the host from your pairing invitation."
+msgstr "Connecting to the host from your pairing invitation."
+
+#: src/features/settings/integrations/mcp-settings.tsx:144
+#: src/features/settings/integrations/mcp-settings.tsx:222
+msgid "Connecting…"
+msgstr "Connecting…"
+
+#: src/features/settings/integrations/mcp-settings.tsx:22
+msgid "Connection failed"
+msgstr "Connection failed"
+
+#: src/features/conversation/tool-input-preview.tsx:11
+msgid "Content to write"
+msgstr "Content to write"
+
+#: src/features/conversation/compaction-notice.tsx:28
+msgid "Context compacted"
+msgstr "Context compacted"
+
+#: src/features/conversation/run-lifecycle-status.tsx:23
+msgid "Context compaction failed."
+msgstr "Context compaction failed."
+
+#: src/features/conversation/conversation-usage.tsx:47
+#: src/features/conversation/usage-details.tsx:31
+msgid "Context usage"
+msgstr "Context usage"
+
+#: src/features/conversation/compaction-notice.tsx:30
+msgid "Context was automatically compacted"
+msgstr "Context was automatically compacted"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:125
+msgid "Context window"
+msgstr "Context window"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:96
+msgid "Continue"
+msgstr "Continue"
+
+#: src/features/conversation/use-conversation-content.tsx:64
+msgid "Continue the conversation"
+msgstr "Continue the conversation"
+
+#: src/features/conversation/side-chat/quote-references.tsx:16
+msgid "Conversation references"
+msgstr "Conversation references"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:119
+msgid "Conversation turns"
+msgstr "Conversation turns"
+
+#: ../ui/src/components/diff-view/diff-view.tsx:46
+#: src/features/conversation/agent-message-actions.tsx:47
+#: src/features/conversation/user-message.tsx:75
+#: src/features/right-panel/file-editor/file-workspace.tsx:157
+#: src/features/settings/model-providers/provider-authentication.tsx:149
+msgid "Copied"
+msgstr "Copied"
+
+#: src/features/composer/composer.tsx:256
+msgid "Copied to clipboard"
+msgstr "Copied to clipboard"
+
+#: ../ui/src/components/diff-view/diff-view.tsx:46
+#: src/features/conversation/agent-message-actions.tsx:47
+#: src/features/conversation/side-chat/conversation-actions.tsx:42
+#: src/features/conversation/user-message.tsx:75
+msgid "Copy"
+msgstr "Copy"
+
+#: ../ui/src/components/code-block/code-block.tsx:95
+#: src/features/settings/model-providers/provider-authentication.tsx:149
+msgid "Copy code"
+msgstr "Copy code"
+
+#: src/features/settings/model-providers/auth-text.ts:7
+msgid "Copy code login (headless)"
+msgstr "Copy code login (headless)"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:37
+msgid "Copy command"
+msgstr "Copy command"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:120
+#: src/features/right-panel/files/markdown-file-actions.tsx:79
+msgid "Copy file contents"
+msgstr "Copy file contents"
+
+#: src/features/right-panel/browser/browser-menu.tsx:35
+msgid "Copy link"
+msgstr "Copy link"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:60
+msgid "Copy output"
+msgstr "Copy output"
+
+#: src/features/right-panel/files/files-toolbar.tsx:97
+#: src/features/right-panel/files/markdown-file-actions.tsx:72
+msgid "Copy path"
+msgstr "Copy path"
+
+#: ../ui/src/components/markdown/table.tsx:38
+msgid "Copy table"
+msgstr "Copy table"
+
+#: src/features/composer/commands/catalog.ts:28
+msgid "Copy the last assistant reply"
+msgstr "Copy the last assistant reply"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:58
+#: src/features/right-panel/browser/browser-tab.tsx:147
+msgid "Could not change browser control"
+msgstr "Could not change browser control"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:26
+msgid "Could not check Radius. Check your connection and try again."
+msgstr "Could not check Radius. Check your connection and try again."
+
+#: src/i18n/error-message.ts:66
+msgid "Could not compact this chat"
+msgstr "Could not compact this chat"
+
+#: src/i18n/error-message.ts:96
+msgid "Could not complete the local file operation"
+msgstr "Could not complete the local file operation"
+
+#: src/i18n/error-message.ts:94
+msgid "Could not connect to the WebSocket relay"
+msgstr "Could not connect to the WebSocket relay"
+
+#: src/features/settings/integrations/mcp-settings.tsx:198
+msgid "Could not connect. Check Pi's MCP configuration and the server status, then reconnect."
+msgstr "Could not connect. Check Pi's MCP configuration and the server status, then reconnect."
+
+#: src/features/settings/model-providers/provider-authentication.tsx:135
+msgid "Could not copy the device code."
+msgstr "Could not copy the device code."
+
+#: src/i18n/error-message.ts:14
+msgid "Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config."
+msgstr "Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config."
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:112
+msgid "Could not fetch models."
+msgstr "Could not fetch models."
+
+#: src/i18n/error-message.ts:53
+msgid "Could not fetch models. Check the API address and protocol, or add models manually."
+msgstr "Could not fetch models. Check the API address and protocol, or add models manually."
+
+#: src/i18n/error-message.ts:16
+msgid "Could not find the user message for this turn"
+msgstr "Could not find the user message for this turn"
+
+#: src/features/conversation/agent-message.tsx:161
+msgid "Could not generate a reply. Try again."
+msgstr "Could not generate a reply. Try again."
+
+#: src/i18n/error-message.ts:79
+msgid "Could not initialize the backend"
+msgstr "Could not initialize the backend"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:60
+msgid "Could not load browser space sources"
+msgstr "Could not load browser space sources"
+
+#: src/features/composer/model-picker/model-list-view.tsx:69
+msgid "Could not load Pi models"
+msgstr "Could not load Pi models"
+
+#: src/features/settings/desktop-power-settings.tsx:57
+msgid "Could not load the power setting."
+msgstr "Could not load the power setting."
+
+#: src/features/right-panel/browser/browser-tab.tsx:186
+msgid "Could not load this page. Try reloading or opening it in your browser."
+msgstr "Could not load this page. Try reloading or opening it in your browser."
+
+#: src/features/right-panel/right-panel.tsx:80
+msgid "Could not open browser tab"
+msgstr "Could not open browser tab"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:125
+msgid "Could not open the sign-in page."
+msgstr "Could not open the sign-in page."
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:115
+msgid "Could not open this presentation."
+msgstr "Could not open this presentation."
+
+#: src/i18n/error-message.ts:101
+msgid "Could not parse the request"
+msgstr "Could not parse the request"
+
+#: src/i18n/error-message.ts:18
+msgid "Could not reach this address"
+msgstr "Could not reach this address"
+
+#: src/features/composer/use-draft-images.ts:82
+msgid "Could not read the selected images"
+msgstr "Could not read the selected images"
+
+#: src/i18n/error-message.ts:34
+msgid "Could not read this directory"
+msgstr "Could not read this directory"
+
+#. placeholder {0}: errorMessage(query.error)
+#: src/features/settings/integrations/mcp-settings.tsx:55
+msgid "Could not reconnect: {0}"
+msgstr "Could not reconnect: {0}"
+
+#. placeholder {0}: errorMessage(query.error)
+#: src/features/settings/integrations/skill-settings.tsx:51
+msgid "Could not reload skills: {0}"
+msgstr "Could not reload skills: {0}"
+
+#: src/i18n/error-message.ts:58
+msgid "Could not remove the credential from Pi"
+msgstr "Could not remove the credential from Pi"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:192
+msgid "Could not remove the stored credential."
+msgstr "Could not remove the stored credential."
+
+#: src/features/settings/notification-settings.tsx:76
+msgid "Could not request notification permission"
+msgstr "Could not request notification permission"
+
+#: src/i18n/error-message.ts:62
+msgid "Could not save Pi's default model or reasoning effort"
+msgstr "Could not save Pi's default model or reasoning effort"
+
+#: src/i18n/error-message.ts:30
+msgid "Could not save Pi's MCP configuration"
+msgstr "Could not save Pi's MCP configuration"
+
+#: src/i18n/error-message.ts:50
+msgid "Could not save Pi's models.json"
+msgstr "Could not save Pi's models.json"
+
+#: src/i18n/error-message.ts:59
+msgid "Could not save the API key in Pi"
+msgstr "Could not save the API key in Pi"
+
+#: src/features/settings/desktop-power-settings.tsx:57
+msgid "Could not save the power setting."
+msgstr "Could not save the power setting."
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:171
+msgid "Could not save the provider."
+msgstr "Could not save the provider."
+
+#: src/i18n/error-message.ts:25
+msgid "Could not save the skill"
+msgstr "Could not save the skill"
+
+#: src/i18n/error-message.ts:41
+msgid "Could not save this file"
+msgstr "Could not save this file"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:42
+msgid "Could not share the presentation."
+msgstr "Could not share the presentation."
+
+#: src/i18n/error-message.ts:20
+msgid "Could not start the terminal"
+msgstr "Could not start the terminal"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:49
+msgid "Could not submit the sign-in step."
+msgstr "Could not submit the sign-in step."
+
+#: src/features/projects/create-project-dialog.tsx:138
+msgid "Create a project for a folder on the selected device"
+msgstr "Create a project for a folder on the selected device"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:113
+msgid "Create a skill from a description and Markdown instructions."
+msgstr "Create a skill from a description and Markdown instructions."
+
+#: src/features/projects/project-select-menu.tsx:50
+msgid "Create new project…"
+msgstr "Create new project…"
+
+#: src/features/projects/create-project-dialog.tsx:137
+#: src/features/projects/create-project-dialog.tsx:178
+msgid "Create project"
+msgstr "Create project"
+
+#: src/features/settings/model-providers/provider-ui.tsx:59
+msgid "Credential command in models.json"
+msgstr "Credential command in models.json"
+
+#: src/features/conversation/session-tree/branch-options.tsx:113
+msgid "Current branch"
+msgstr "Current branch"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:131
+msgid "Current project"
+msgstr "Current project"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:53
+#: src/features/settings/model-providers/add-provider-form.tsx:86
+msgid "Custom model API"
+msgstr "Custom model API"
+
+#: src/features/settings/preference-panels.tsx:63
+msgid "Dark"
+msgstr "Dark"
+
+#: src/features/settings/settings-sections.tsx:106
+msgid "Data and privacy"
+msgstr "Data and privacy"
+
+#: src/features/settings/settings-sections.tsx:116
+msgid "Data cleanup"
+msgstr "Data cleanup"
+
+#: src/features/settings/preference-panels.tsx:83
+#: src/features/settings/preference-panels.tsx:96
+msgid "Default"
+msgstr "Default"
+
+#: src/features/settings/archived/archived-chat-row.tsx:31
+#: src/features/settings/archived/delete-chat-dialog.tsx:42
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:66
+msgid "Delete"
+msgstr "Delete"
+
+#. placeholder {0}: provider.name
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:53
+msgid "Delete “{0}” and its model catalog from Pi’s models.json?"
+msgstr "Delete “{0}” and its model catalog from Pi’s models.json?"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:26
+msgid "Delete annotation"
+msgstr "Delete annotation"
+
+#. placeholder {0}: thread.title
+#: src/features/settings/archived/archived-chat-row.tsx:30
+msgid "Delete archived chat: {0}"
+msgstr "Delete archived chat: {0}"
+
+#: src/features/settings/archived/delete-chat-dialog.tsx:23
+msgid "Delete chat"
+msgstr "Delete chat"
+
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:47
+#: src/features/settings/model-providers/remove-provider-dialog.tsx:51
+msgid "Delete provider"
+msgstr "Delete provider"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:158
+msgid "Description"
+msgstr "Description"
+
+#: src/features/threads/move-thread-dialog.tsx:46
+msgid "Destination project"
+msgstr "Destination project"
+
+#: src/features/settings/model-providers/auth-text.ts:8
+msgid "Device code login (headless)"
+msgstr "Device code login (headless)"
+
+#: src/features/settings/integrations/skill-settings.tsx:76
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#: src/features/settings/integrations/mcp-settings.tsx:163
+msgid "Disable"
+msgstr "Disable"
+
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/skill-settings.tsx:191
+msgid "Disable skill {0}"
+msgstr "Disable skill {0}"
+
+#: src/features/settings/integrations/mcp-settings.tsx:23
+#: src/features/settings/integrations/skill-settings.tsx:165
+#: src/features/settings/integrations/skill-settings.tsx:231
+msgid "Disabled"
+msgstr "Disabled"
+
+#: src/features/settings/integrations/mcp-settings.tsx:144
+#: src/features/settings/integrations/mcp-settings.tsx:222
+msgid "Disabling…"
+msgstr "Disabling…"
+
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:29
+msgid "Discard changes"
+msgstr "Discard changes"
+
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:23
+msgid "Discard unsaved changes?"
+msgstr "Discard unsaved changes?"
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:47
+msgid "Dismiss"
+msgstr "Dismiss"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:202
+#: src/features/settings/model-providers/provider-model-row.tsx:94
+msgid "Display name"
+msgstr "Display name"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:68
+msgid "Do not trust"
+msgstr "Do not trust"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:80
+msgid "Download"
+msgstr "Download"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:83
+msgid "Download original presentation"
+msgstr "Download original presentation"
+
+#: src/features/right-panel/browser/operation-labels.ts:24
+msgid "Downloading a file"
+msgstr "Downloading a file"
+
+#: src/features/right-panel/browser/operation-labels.ts:16
+msgid "Dragging an element"
+msgstr "Dragging an element"
+
+#: src/features/right-panel/browser/operation-labels.ts:26
+msgid "Dropping onto an element"
+msgstr "Dropping onto an element"
+
+#: src/features/composer/commands/catalog.ts:21
+msgid "Duplicate the current chat"
+msgstr "Duplicate the current chat"
+
+#: src/features/remote/remote-host-dialog.tsx:112
+msgid "e.g. Development server"
+msgstr "e.g. Development server"
+
+#: src/features/projects/project-actions-menu.tsx:46
+#: src/features/remote/remote-host-settings.tsx:92
+#: src/features/right-panel/file-editor/file-toolbar.tsx:88
+msgid "Edit"
+msgstr "Edit"
+
+#. placeholder {0}: host.name
+#: src/features/remote/remote-host-settings.tsx:91
+msgid "Edit {0}"
+msgstr "Edit {0}"
+
+#: src/features/conversation/user-message.tsx:81
+#: src/features/conversation/user-message.tsx:86
+msgid "Edit and resend"
+msgstr "Edit and resend"
+
+#: src/features/projects/edit-project-dialog.tsx:42
+msgid "Edit project"
+msgstr "Edit project"
+
+#: src/features/remote/remote-host-dialog.tsx:92
+msgid "Edit remote host"
+msgstr "Edit remote host"
+
+#. placeholder {0}: action.title
+#: src/features/shortcuts/shortcut-row.tsx:39
+msgid "Edit shortcut: {0}"
+msgstr "Edit shortcut: {0}"
+
+#: src/features/remote/remote-host-dialog.tsx:95
+msgid "Edit the display name of this paired host."
+msgstr "Edit the display name of this paired host."
+
+#: src/i18n/error-message.ts:52
+msgid "Edit this provider in Pi"
+msgstr "Edit this provider in Pi"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:78
+msgid "Edit this provider in Pi’s models.json."
+msgstr "Edit this provider in Pi’s models.json."
+
+#: src/features/conversation/activity-summary.ts:11
+#: src/features/conversation/tool-row.tsx:112
+msgid "Edited"
+msgstr "Edited"
+
+#. placeholder {0}: files.length
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:48
+msgid "Edited {0, plural, one {# file} other {# files}}"
+msgstr "Edited {0, plural, one {# file} other {# files}}"
+
+#: src/features/conversation/activity-summary.ts:11
+#: src/features/conversation/tool-row.tsx:112
+msgid "Editing"
+msgstr "Editing"
+
+#. placeholder {0}: formatDuration(elapsed, i18n.locale)
+#: src/features/conversation/turn-header.tsx:59
+msgid "Elapsed: {0}"
+msgstr "Elapsed: {0}"
+
+#: src/features/settings/integrations/mcp-settings.tsx:163
+#: src/features/settings/model-providers/radius-search.tsx:32
+msgid "Enable"
+msgstr "Enable"
+
+#: src/features/settings/model-providers/radius-search.tsx:70
+msgid "Enable Radius web search?"
+msgstr "Enable Radius web search?"
+
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/skill-settings.tsx:191
+msgid "Enable skill {0}"
+msgstr "Enable skill {0}"
+
+#: src/features/settings/model-providers/radius-search.tsx:78
+msgid "Enable web search"
+msgstr "Enable web search"
+
+#: src/features/settings/integrations/skill-settings.tsx:231
+msgid "Enabled"
+msgstr "Enabled"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:23
+msgid "Enabled · Advanced with zero data retention (paid)"
+msgstr "Enabled · Advanced with zero data retention (paid)"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:22
+msgid "Enabled · Fast with zero data retention (paid)"
+msgstr "Enabled · Fast with zero data retention (paid)"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:21
+msgid "Enabled · Free"
+msgstr "Enabled · Free"
+
+#: src/features/settings/model-providers/auth-text.ts:75
+msgid "Enter {provider} API key"
+msgstr "Enter {provider} API key"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:131
+msgid "Enter a name and an HTTP or HTTPS API base URL without credentials, a query, or a fragment."
+msgstr "Enter a name and an HTTP or HTTPS API base URL without credentials, a query, or a fragment."
+
+#: src/features/right-panel/browser/address-bar.tsx:58
+#: src/features/right-panel/new-tab/launcher-search.tsx:37
+msgid "Enter a URL"
+msgstr "Enter a URL"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:84
+msgid "Enter a valid name, description, and instructions for the skill."
+msgstr "Enter a valid name, description, and instructions for the skill."
+
+#: src/i18n/error-message.ts:87
+msgid "Enter a valid pairing code"
+msgstr "Enter a valid pairing code"
+
+#: src/features/right-panel/new-tab/launcher-search.tsx:130
+msgid "Enter a valid URL or select a project to search files."
+msgstr "Enter a valid URL or select a project to search files."
+
+#: src/i18n/error-message.ts:88
+msgid "Enter a WebSocket relay URL without credentials or query parameters"
+msgstr "Enter a WebSocket relay URL without credentials or query parameters"
+
+#: src/features/settings/model-providers/auth-text.ts:38
+msgid "Enter Amazon Bedrock bearer token"
+msgstr "Enter Amazon Bedrock bearer token"
+
+#: src/i18n/error-message.ts:46
+msgid "Enter an absolute path to a local folder"
+msgstr "Enter an absolute path to a local folder"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:71
+#: src/features/settings/model-providers/custom-provider-form.tsx:68
+#: src/features/settings/model-providers/provider-key-form.tsx:32
+msgid "Enter an API key without control characters."
+msgstr ""
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:76
+msgid "Enter an HTTP or HTTPS API base URL without credentials, a query, or a fragment."
+msgstr "Enter an HTTP or HTTPS API base URL without credentials, a query, or a fragment."
+
+#: src/features/settings/model-providers/provider-key-form.tsx:63
+#: src/features/settings/model-providers/provider-ui.tsx:23
+msgid "Enter API key"
+msgstr "Enter API key"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:136
+msgid "Enter at least one model and use a unique ID for each row."
+msgstr "Enter at least one model and use a unique ID for each row."
+
+#: src/features/settings/model-providers/auth-text.ts:39
+msgid "Enter AWS profile name"
+msgstr "Enter AWS profile name"
+
+#: src/features/settings/model-providers/auth-text.ts:50
+msgid "Enter Cloudflare account ID"
+msgstr "Enter Cloudflare account ID"
+
+#: src/features/settings/model-providers/auth-text.ts:51
+msgid "Enter Cloudflare AI Gateway ID"
+msgstr "Enter Cloudflare AI Gateway ID"
+
+#: src/features/settings/model-providers/auth-text.ts:48
+msgid "Enter Google Cloud location"
+msgstr "Enter Google Cloud location"
+
+#: src/features/settings/model-providers/auth-text.ts:47
+msgid "Enter Google Cloud project ID"
+msgstr "Enter Google Cloud project ID"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:71
+msgid "Enter one NAME=value pair per line with distinct names."
+msgstr "Enter one NAME=value pair per line with distinct names."
+
+#: src/features/settings/model-providers/auth-text.ts:49
+msgid "Enter service account credentials file path"
+msgstr "Enter service account credentials file path"
+
+#: src/features/remote/pair-phone-dialog.tsx:120
+msgid "Enter the HTTPS address that serves your Pi Desktop Web app."
+msgstr "Enter the HTTPS address that serves your Pi Desktop Web app."
+
+#: src/features/remote/remote-host-dialog.tsx:100
+msgid "Enter the relay URL and the one-time pairing code."
+msgstr "Enter the relay URL and the one-time pairing code."
+
+#: src/features/settings/model-providers/provider-authentication.tsx:143
+msgid "Enter this device code on the provider’s sign-in page."
+msgstr "Enter this device code on the provider’s sign-in page."
+
+#: src/features/composer/composer.tsx:355
+msgid "Enter to steer · Alt+Enter to queue a follow-up"
+msgstr "Enter to steer · Alt+Enter to queue a follow-up"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:86
+#: src/features/settings/model-providers/custom-provider-form.tsx:146
+msgid "Enter token limits as positive counts, such as 128K or 1M."
+msgstr "Enter token limits as positive counts, such as 128K or 1M."
+
+#: src/features/settings/model-providers/provider-ui.tsx:57
+msgid "Environment credentials"
+msgstr "Environment credentials"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+msgid "Environment variables (optional)"
+msgstr "Environment variables (optional)"
+
+#: src/features/settings/model-providers/auth-text.ts:37
+msgid "Existing AWS credential chain"
+msgstr "Existing AWS credential chain"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:126
+msgid "Exit presentation"
+msgstr "Exit presentation"
+
+#: src/features/right-panel/changes/changes-panel.tsx:72
+msgid "Expand all changes"
+msgstr ""
+
+#: src/features/sidebar/section-actions.tsx:30
+msgid "Expand all projects"
+msgstr "Expand all projects"
+
+#: src/features/shortcuts/registry.ts:24
+msgid "Expand or collapse the sidebar"
+msgstr "Expand or collapse the sidebar"
+
+#: src/features/sidebar/thread-rows.tsx:62
+msgid "Expand side chats"
+msgstr "Expand side chats"
+
+#. placeholder {0}: new Date(invite.data.expiresAt).toLocaleTimeString(i18n.locale, { hour: "numeric", minute: "2-digit" })
+#: src/features/remote/pair-phone-dialog.tsx:130
+msgid "Expires at {0}. Use this code once."
+msgstr "Expires at {0}. Use this code once."
+
+#: src/features/composer/commands/command-dialogs.tsx:82
+#: src/features/conversation/conversation-details.tsx:41
+msgid "Export"
+msgstr "Export"
+
+#: src/features/composer/commands/catalog.ts:29
+#: src/features/composer/commands/command-dialogs.tsx:48
+#: src/features/conversation/conversation-details.tsx:31
+#: src/features/conversation/conversation-details.tsx:32
+msgid "Export chat"
+msgstr "Export chat"
+
+#: src/features/settings/settings-sections.tsx:99
+msgid "extension browser automation codemode scripts tools"
+msgstr "extension browser automation codemode scripts tools"
+
+#: src/features/conversation/activity-summary.ts:31
+#: src/features/conversation/tool-row.tsx:48
+#: src/features/settings/notification-settings.tsx:65
+msgid "Failed"
+msgstr "Failed"
+
+#: src/features/settings/model-providers/provider-model-list.tsx:38
+msgid "Fetch available models"
+msgstr "Fetch available models"
+
+#: src/features/settings/model-providers/provider-model-list.tsx:38
+msgid "Fetching models…"
+msgstr "Fetching models…"
+
+#: src/features/conversation/tool-row.tsx:101
+#: src/features/conversation/tool-row.tsx:119
+#: src/features/conversation/tool-row.tsx:139
+msgid "File"
+msgstr "File"
+
+#: src/features/right-panel/files/open-file-applications.tsx:30
+msgid "File Explorer"
+msgstr ""
+
+#: src/features/settings/integrations/skill-settings.tsx:236
+msgid "File location"
+msgstr "File location"
+
+#: src/features/right-panel/files/open-file-applications.tsx:32
+msgid "File Manager"
+msgstr ""
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:106
+#: src/features/right-panel/files/files-toolbar.tsx:42
+msgid "File options"
+msgstr "File options"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:77
+msgid "File view"
+msgstr "File view"
+
+#: src/features/right-panel/new-tab/launcher-search.tsx:112
+#: src/features/right-panel/new-tab/launcher.tsx:44
+#: src/features/right-panel/tabs/tab-item.tsx:59
+msgid "Files"
+msgstr "Files"
+
+#: src/features/right-panel/browser/operation-labels.ts:18
+msgid "Filling a form"
+msgstr "Filling a form"
+
+#: src/features/right-panel/changes/changes-panel.tsx:176
+#: src/features/right-panel/changes/changes-panel.tsx:177
+msgid "Filter changed files"
+msgstr ""
+
+#: src/features/files/project-file-picker.tsx:66
+#: src/features/files/project-file-picker.tsx:67
+msgid "Filter files in this folder"
+msgstr "Filter files in this folder"
+
+#: src/features/composer/commands/catalog.ts:16
+msgid "Find and resume a chat"
+msgstr "Find and resume a chat"
+
+#: src/features/right-panel/files/open-file-applications.tsx:28
+msgid "Finder"
+msgstr ""
+
+#: src/features/conversation/run-lifecycle-status.tsx:34
+msgid "Finishing response…"
+msgstr "Finishing response…"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:29
+msgid "Fit to window"
+msgstr "Fit to window"
+
+#: src/features/sidebar/sidebar-header.tsx:19
+msgid "Focus current chat"
+msgstr "Focus current chat"
+
+#: src/features/composer/composer-queue.tsx:34
+msgid "Follow-up"
+msgstr "Follow-up"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:189
+msgid "For local servers that accept any key, enter a placeholder to make the model available in Pi."
+msgstr "For local servers that accept any key, enter a placeholder to make the model available in Pi."
+
+#: src/features/right-panel/browser/browser-toolbar.tsx:52
+#: src/features/shell/titlebar.tsx:72
+msgid "Forward"
+msgstr "Forward"
+
+#: src/features/conversation/activity-summary.ts:13
+#: src/features/conversation/tool-row.tsx:49
+msgid "Found"
+msgstr "Found"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:72
+msgid "From beginning"
+msgstr "From beginning"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:73
+msgid "From current slide"
+msgstr "From current slide"
+
+#: src/features/settings/settings-sections.tsx:45
+msgid "General"
+msgstr "General"
+
+#: src/features/remote/pair-phone-dialog.tsx:160
+msgid "Generate QR code"
+msgstr "Generate QR code"
+
+#: src/features/sidebar/activity/activity-thread-row.tsx:17
+#: src/features/sidebar/thread-item.tsx:45
+msgid "Generating"
+msgstr "Generating"
+
+#: src/features/remote/pair-phone-dialog.tsx:160
+msgid "Generating…"
+msgstr "Generating…"
+
+#: src/i18n/error-message.ts:64
+msgid "Generation ended. Send the message again."
+msgstr "Generation ended. Send the message again."
+
+#: src/features/conversation/run-notifications.ts:35
+msgid "Generation failed"
+msgstr "Generation failed"
+
+#: src/features/settings/model-providers/auth-text.ts:32
+msgid "GitHub Enterprise URL/domain (blank for github.com)"
+msgstr "GitHub Enterprise URL/domain (blank for github.com)"
+
+#: src/features/files/project-file-picker.tsx:74
+msgid "Go up one level"
+msgstr "Go up one level"
+
+#: src/features/right-panel/browser/operation-labels.ts:11
+msgid "Going back"
+msgstr "Going back"
+
+#: src/features/settings/model-providers/auth-text.ts:44
+msgid "Google Cloud credentials"
+msgstr "Google Cloud credentials"
+
+#: src/features/right-panel/browser/operation-labels.ts:21
+msgid "Handling a dialog"
+msgstr "Handling a dialog"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:66
+msgid "Hide API key"
+msgstr "Hide API key"
+
+#: src/features/right-panel/files/files-toolbar.tsx:90
+msgid "Hide hidden files"
+msgstr "Hide hidden files"
+
+#: src/features/shell/app-shell.tsx:121
+#: src/features/shell/titlebar.tsx:57
+#: src/features/sidebar/sidebar-header.tsx:35
+msgid "Hide sidebar"
+msgstr "Hide sidebar"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:69
+msgid "Hide tabs"
+msgstr "Hide tabs"
+
+#: src/features/composer/models.ts:12
+msgid "High"
+msgstr "High"
+
+#: src/features/remote/remote-host-dialog.tsx:106
+msgid "Host name"
+msgstr "Host name"
+
+#: src/features/settings/settings-sections.tsx:73
+msgid "host server public relay WebSocket WSS run location"
+msgstr "host server public relay WebSocket WSS run location"
+
+#: src/features/right-panel/browser/operation-labels.ts:15
+msgid "Hovering over an element"
+msgstr "Hovering over an element"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+msgid "HTTP headers (optional)"
+msgstr "HTTP headers (optional)"
+
+#: src/features/conversation/session-tree/branch-options.tsx:111
+#: src/features/settings/model-providers/provider-model-row.tsx:35
+msgid "Image"
+msgstr "Image"
+
+#: src/features/composer/composer-attachments.tsx:24
+msgid "Image attachments"
+msgstr "Image attachments"
+
+#: src/features/sidebar/activity/activity-options.tsx:63
+msgid "Include pinned chats"
+msgstr "Include pinned chats"
+
+#: src/features/conversation/tool-input-preview.tsx:15
+msgid "Input preview was truncated"
+msgstr "Input preview was truncated"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:143
+msgid "Input types"
+msgstr "Input types"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:167
+msgid "Instructions (Markdown)"
+msgstr "Instructions (Markdown)"
+
+#: src/features/settings/integrations/integrations-panel.tsx:46
+msgid "Integration type"
+msgstr "Integration type"
+
+#: src/features/settings/settings-sections.tsx:91
+msgid "Integrations"
+msgstr "Integrations"
+
+#: src/i18n/error-message.ts:105
+msgid "Internal server error"
+msgstr "Internal server error"
+
+#: src/features/conversation/activity-summary.ts:33
+#: src/features/conversation/tool-row.tsx:48
+msgid "Interrupted"
+msgstr "Interrupted"
+
+#: src/i18n/error-message.ts:102
+msgid "Invalid request"
+msgstr "Invalid request"
+
+#: src/i18n/error-message.ts:104
+msgid "Invalid request parameters"
+msgstr "Invalid request parameters"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:143
+msgid "Jump to turn {turn}: {label}"
+msgstr "Jump to turn {turn}: {label}"
+
+#: src/features/settings/desktop-power-settings.tsx:46
+msgid "Keep awake"
+msgstr "Keep awake"
+
+#: src/features/settings/desktop-power-settings.tsx:47
+msgid "Keep screen on"
+msgstr "Keep screen on"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:57
+msgid "Keep slide thumbnails open"
+msgstr "Keep slide thumbnails open"
+
+#: src/features/settings/desktop-power-settings.tsx:31
+msgid "Keep the computer awake for local tasks and paired phones while Pi Desktop runs."
+msgstr "Keep the computer awake for local tasks and paired phones while Pi Desktop runs."
+
+#: src/features/settings/model-providers/provider-ui.tsx:58
+msgid "Key in models.json"
+msgstr "Key in models.json"
+
+#: src/features/settings/settings-sections.tsx:63
+msgid "Keyboard shortcuts"
+msgstr "Keyboard shortcuts"
+
+#: src/features/settings/preference-panels.tsx:18
+msgid "Language"
+msgstr "Language"
+
+#: src/features/settings/settings-sections.tsx:46
+msgid "language English Chinese send with Enter newline keyboard"
+msgstr "language English Chinese send with Enter newline keyboard"
+
+#: src/features/settings/preference-panels.tsx:84
+msgid "Large"
+msgstr "Large"
+
+#: src/features/threads/search-dialog.tsx:116
+msgid "Last 30 days"
+msgstr "Last 30 days"
+
+#: src/features/threads/search-dialog.tsx:116
+msgid "Last 7 days"
+msgstr "Last 7 days"
+
+#: src/features/right-panel/changes/changes-panel.tsx:70
+msgid "Last turn"
+msgstr ""
+
+#: src/features/threads/search-dialog.tsx:115
+msgid "Last updated"
+msgstr "Last updated"
+
+#: src/features/settings/plugin-settings.tsx:63
+msgid "Let the agent combine tool calls in a script. When browser automation is also enabled, scripts can use its browser API."
+msgstr "Let the agent combine tool calls in a script. When browser automation is also enabled, scripts can use its browser API."
+
+#: src/features/settings/plugin-settings.tsx:52
+msgid "Let the agent use the embedded browser in the local desktop app. This also works without CodeMode."
+msgstr "Let the agent use the embedded browser in the local desktop app. This also works without CodeMode."
+
+#: src/features/settings/preference-panels.tsx:62
+msgid "Light"
+msgstr "Light"
+
+#: src/features/right-panel/file-editor/source-editor.tsx:141
+msgid "Line {line} is not available in the current file view."
+msgstr "Line {line} is not available in the current file view."
+
+#: src/features/conversation/activity-summary.ts:14
+#: src/features/conversation/tool-row.tsx:49
+msgid "Listed"
+msgstr "Listed"
+
+#: ../ui/src/components/markdown/unverified-image.tsx:36
+msgid "Load image"
+msgstr "Load image"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:51
+#: src/features/settings/integrations/integration-ui.tsx:12
+msgid "Loading"
+msgstr "Loading"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:73
+#: src/features/threads/search-dialog.tsx:132
+msgid "Loading chats…"
+msgstr "Loading chats…"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:37
+msgid "Loading file…"
+msgstr "Loading file…"
+
+#: src/features/projects/browse-project-folders.tsx:88
+msgid "Loading folders…"
+msgstr "Loading folders…"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:206
+#: src/features/settings/model-providers/model-provider-settings.tsx:25
+msgid "Loading models…"
+msgstr "Loading models…"
+
+#: src/features/remote/paired-devices-dialog.tsx:55
+msgid "Loading paired devices…"
+msgstr "Loading paired devices…"
+
+#: src/features/composer/model-picker/model-list-view.tsx:64
+msgid "Loading Pi models…"
+msgstr "Loading Pi models…"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:116
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:63
+msgid "Loading presentation…"
+msgstr "Loading presentation…"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:136
+msgid "Loading providers…"
+msgstr "Loading providers…"
+
+#: src/features/composer/completion/use-input-completion.ts:92
+#: src/features/conversation/conversation-usage.tsx:30
+#: src/features/conversation/session-tree/branch-options.tsx:119
+#: src/features/conversation/side-chat/artifact-preview.tsx:42
+#: src/features/files/project-file-picker.tsx:97
+#: src/features/right-panel/changes/changes-panel.tsx:141
+#: src/features/right-panel/files/file-tree.tsx:105
+#: src/features/right-panel/files/files-panel.tsx:157
+#: src/features/right-panel/files/files-panel.tsx:175
+#: src/features/settings/model-providers/radius-search.tsx:34
+msgid "Loading…"
+msgstr "Loading…"
+
+#: src/features/composer/models.ts:10
+msgid "Low"
+msgstr "Low"
+
+#: src/features/composer/commands/catalog.ts:33
+msgid "Manage MCP servers"
+msgstr "Manage MCP servers"
+
+#: src/features/composer/commands/catalog.ts:34
+msgid "Manage Pi project trust"
+msgstr "Manage Pi project trust"
+
+#: src/features/composer/commands/catalog.ts:32
+msgid "Manage provider credentials"
+msgstr "Manage provider credentials"
+
+#: src/features/composer/commands/catalog.ts:31
+msgid "Manage provider sign-in"
+msgstr "Manage provider sign-in"
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:24
+msgid "Manage providers on the computer running this workspace."
+msgstr "Manage providers on the computer running this workspace."
+
+#: src/features/remote/remote-location-menu.tsx:61
+msgid "Manage remote connections"
+msgstr "Manage remote connections"
+
+#: src/features/settings/integrations/skill-settings.tsx:234
+msgid "Manual /skill invocation only"
+msgstr "Manual /skill invocation only"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:43
+msgid "Map Pi’s levels to the values your API expects. Blank values use Pi’s default."
+msgstr "Map Pi’s levels to the values your API expects. Blank values use Pi’s default."
+
+#: src/features/sidebar/activity/activity-options.tsx:73
+msgid "Mark all as read"
+msgstr "Mark all as read"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:133
+msgid "Max output tokens"
+msgstr "Max output tokens"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:56
+msgid "Maximize panel"
+msgstr "Maximize panel"
+
+#: src/features/composer/models.ts:14
+msgid "Maximum"
+msgstr "Maximum"
+
+#: src/i18n/error-message.ts:28
+msgid "MCP server configuration not found"
+msgstr "MCP server configuration not found"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:69
+msgid "MCP server URL"
+msgstr "MCP server URL"
+
+#: src/features/composer/models.ts:11
+msgid "Medium"
+msgstr "Medium"
+
+#: src/features/conversation/user-message-editor.tsx:49
+msgid "Message"
+msgstr "Message"
+
+#: src/features/conversation/message-command-menu.tsx:49
+msgid "Message actions"
+msgstr "Message actions"
+
+#: src/features/composer/models.ts:9
+msgid "Minimal"
+msgstr "Minimal"
+
+#: src/features/remote/pair-phone-dialog.tsx:104
+#: src/features/remote/relay-setup-form.tsx:70
+msgid "Mobile Web address"
+msgstr "Mobile Web address"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:134
+#: src/features/settings/model-providers/provider-model-list.tsx:36
+msgid "Model catalog"
+msgstr "Model catalog"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:85
+msgid "Model ID"
+msgstr "Model ID"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:84
+msgid "Model ID for row {position}"
+msgstr "Model ID for row {position}"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:93
+msgid "Model name for row {position}"
+msgstr "Model name for row {position}"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:103
+msgid "Model settings for row {position}"
+msgstr "Model settings for row {position}"
+
+#: src/features/settings/settings-sections.tsx:84
+msgid "Models and providers"
+msgstr "Models and providers"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:94
+#: src/features/conversation/message-command-menu.tsx:41
+#: src/features/right-panel/browser/browser-menu.tsx:23
+msgid "More actions"
+msgstr "More actions"
+
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/skill-settings.tsx:182
+msgid "More actions for {0}"
+msgstr "More actions for {0}"
+
+#: src/features/threads/move-thread-dialog.tsx:35
+msgid "Move"
+msgstr "Move"
+
+#: src/features/threads/move-thread-dialog.tsx:33
+msgid "Move chat"
+msgstr "Move chat"
+
+#: src/features/threads/move-thread-dialog.tsx:34
+msgid "Move this chat to a different project in the sidebar. Its working directory stays the same."
+msgstr "Move this chat to a different project in the sidebar. Its working directory stays the same."
+
+#: src/features/threads/thread-actions-menu.tsx:72
+msgid "Move to project"
+msgstr "Move to project"
+
+#: src/features/composer/commands/catalog.ts:19
+msgid "Navigate the session tree"
+msgstr "Navigate the session tree"
+
+#: src/features/right-panel/browser/operation-labels.ts:10
+msgid "Navigating"
+msgstr "Navigating"
+
+#: src/features/right-panel/browser/browser-toolbar.tsx:42
+msgid "Navigation"
+msgstr "Navigation"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:57
+msgid "New browser tab"
+msgstr "New browser tab"
+
+#: src/features/shortcuts/registry.ts:16
+#: src/features/sidebar/mobile-sidebar-footer.tsx:18
+#: src/features/sidebar/section-actions.tsx:70
+#: src/features/sidebar/sidebar-actions.tsx:23
+#: src/features/threads/search-dialog.tsx:37
+msgid "New chat"
+msgstr "New chat"
+
+#: src/features/conversation/side-chat/conversation-actions.tsx:47
+msgid "New side chat"
+msgstr "New side chat"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:21
+#: src/features/right-panel/tabs/tab-item.tsx:68
+msgid "New tab"
+msgstr "New tab"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:68
+#: src/features/threads/search-dialog.tsx:134
+msgid "No archived chats"
+msgstr "No archived chats"
+
+#: src/features/files/project-file-picker.tsx:100
+#: src/features/right-panel/files/file-tree.tsx:105
+msgid "No available files in this directory"
+msgstr "No available files in this directory"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:53
+msgid "No browser spaces yet"
+msgstr "No browser spaces yet"
+
+#: src/features/sidebar/project-section.tsx:48
+msgid "No chats"
+msgstr "No chats"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:75
+#: src/features/sidebar/sidebar-panel.tsx:199
+msgid "No chats yet"
+msgstr "No chats yet"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:45
+#: src/features/conversation/tool-row.tsx:79
+msgid "No command details"
+msgstr "No command details"
+
+#: src/features/right-panel/changes/changes-panel.tsx:143
+msgid "No file changes in this range."
+msgstr ""
+
+#: src/features/settings/model-providers/provider-authentication.tsx:327
+msgid "No interactive authentication methods available."
+msgstr "No interactive authentication methods available."
+
+#: src/features/right-panel/changes/change-row.tsx:76
+msgid "No line-by-line diff was recorded for this file."
+msgstr ""
+
+#: src/features/composer/completion/use-input-completion.ts:85
+msgid "No matching commands"
+msgstr "No matching commands"
+
+#: src/features/composer/completion/use-input-completion.ts:94
+#: src/features/right-panel/changes/changes-panel.tsx:143
+msgid "No matching files"
+msgstr "No matching files"
+
+#: src/features/files/project-file-picker.tsx:99
+msgid "No matching files in this folder"
+msgstr "No matching files in this folder"
+
+#: src/features/settings/integrations/mcp-settings.tsx:72
+msgid "No matching MCP servers"
+msgstr "No matching MCP servers"
+
+#: src/features/conversation/session-tree/branch-options.tsx:119
+msgid "No matching messages"
+msgstr "No matching messages"
+
+#: src/features/composer/model-picker/model-list-view.tsx:76
+msgid "No matching models"
+msgstr "No matching models"
+
+#: src/features/settings/model-providers/provider-picker.tsx:60
+msgid "No matching providers"
+msgstr "No matching providers"
+
+#: src/features/threads/search-dialog.tsx:135
+msgid "No matching results"
+msgstr "No matching results"
+
+#: src/features/settings/settings-dialog.tsx:68
+msgid "No matching settings"
+msgstr "No matching settings"
+
+#: src/features/shortcuts/shortcuts-panel.tsx:36
+msgid "No matching shortcuts"
+msgstr "No matching shortcuts"
+
+#: src/features/settings/integrations/skill-settings.tsx:60
+msgid "No matching skills"
+msgstr "No matching skills"
+
+#: src/features/right-panel/files/files-panel.tsx:193
+msgid "No matching workspace files"
+msgstr "No matching workspace files"
+
+#: src/features/settings/integrations/mcp-settings.tsx:64
+msgid "No MCP servers are configured. Add a server to get started."
+msgstr "No MCP servers are configured. Add a server to get started."
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:43
+msgid "No models are available in this workspace."
+msgstr "No models are available in this workspace."
+
+#: src/i18n/error-message.ts:71
+msgid "No models are available. Configure a model and credentials in Pi."
+msgstr "No models are available. Configure a model and credentials in Pi."
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:109
+msgid "No new models were added."
+msgstr "No new models were added."
+
+#: src/features/remote/paired-devices-dialog.tsx:65
+msgid "No paired devices yet."
+msgstr "No paired devices yet."
+
+#: src/features/projects/project-select-menu.tsx:47
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:68
+msgid "No project"
+msgstr "No project"
+
+#: src/features/projects/browse-project-folders.tsx:107
+msgid "No project folders are available on this device. Set projectBrowseRoots in the server config to choose where to browse."
+msgstr "No project folders are available on this device. Set projectBrowseRoots in the server config to choose where to browse."
+
+#: src/features/sidebar/sidebar-panel.tsx:172
+msgid "No projects yet"
+msgstr "No projects yet"
+
+#: src/features/remote/remote-host-settings.tsx:112
+msgid "No remote hosts yet"
+msgstr "No remote hosts yet"
+
+#: src/features/projects/edit-project-dialog.tsx:65
+#: src/features/projects/project-actions-menu.tsx:55
+msgid "No section"
+msgstr "No section"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:78
+msgid "No session"
+msgstr "No session"
+
+#: src/features/projects/browse-project-folders.tsx:118
+msgid "No subfolders"
+msgstr "No subfolders"
+
+#: src/features/settings/integrations/mcp-settings.tsx:238
+msgid "No tools were found."
+msgstr "No tools were found."
+
+#: src/features/settings/model-providers/provider-ui.tsx:61
+msgid "Not configured"
+msgstr "Not configured"
+
+#: src/features/settings/model-providers/radius-search.tsx:76
+msgid "Not now"
+msgstr "Not now"
+
+#: src/features/shortcuts/shortcut-row.tsx:35
+msgid "Not set"
+msgstr "Not set"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:296
+msgid "Not signed in"
+msgstr "Not signed in"
+
+#: src/features/settings/notification-settings.tsx:59
+#: src/features/settings/notification-settings.tsx:61
+msgid "Notification events"
+msgstr "Notification events"
+
+#: src/features/settings/settings-sections.tsx:57
+msgid "Notifications"
+msgstr "Notifications"
+
+#: src/features/composer/models.ts:8
+msgid "Off"
+msgstr "Off"
+
+#: src/features/remote/paired-devices-dialog.tsx:81
+msgid "Offline"
+msgstr "Offline"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:62
+msgid "One argument per line"
+msgstr "One argument per line"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:78
+msgid "One NAME=value per line"
+msgstr "One NAME=value per line"
+
+#: src/features/remote/pair-phone-dialog.tsx:128
+msgid "One-time phone pairing QR code"
+msgstr "One-time phone pairing QR code"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:76
+msgid "Only complete text files can be copied."
+msgstr "Only complete text files can be copied."
+
+#: src/i18n/error-message.ts:31
+msgid "Only files inside the project can be opened"
+msgstr "Only files inside the project can be opened"
+
+#: src/i18n/error-message.ts:36
+msgid "Only regular files can be previewed"
+msgstr "Only regular files can be previewed"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:17
+#: src/features/right-panel/new-tab/launcher.tsx:29
+msgid "Open"
+msgstr "Open"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:22
+msgid "Open {name}"
+msgstr "Open {name}"
+
+#: src/features/right-panel/changes/changes-panel.tsx:26
+msgid "Open a chat to see its file changes."
+msgstr ""
+
+#: src/features/composer/commands/use-composer-commands.ts:51
+msgid "Open a chat to use this command"
+msgstr "Open a chat to use this command"
+
+#: ../ui/src/components/markdown/file-mention.tsx:48
+msgid "Open file"
+msgstr "Open file"
+
+#: src/features/projects/project-actions-menu.tsx:72
+#: src/features/threads/thread-actions-menu.tsx:80
+msgid "Open file sidebar"
+msgstr "Open file sidebar"
+
+#: src/features/right-panel/changes/change-row.tsx:56
+#: src/features/right-panel/changes/change-row.tsx:57
+msgid "Open file: {name}"
+msgstr ""
+
+#: src/features/shortcuts/registry.ts:17
+#: src/features/threads/search-dialog.tsx:38
+msgid "Open folder"
+msgstr "Open folder"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:53
+#: src/features/right-panel/files/open-in-app-button.tsx:49
+msgid "Open in {name}"
+msgstr ""
+
+#: src/features/right-panel/browser/address-bar.tsx:78
+#: src/features/right-panel/browser/browser-menu.tsx:32
+#: src/features/right-panel/browser/browser-states.tsx:23
+msgid "Open in external browser"
+msgstr "Open in external browser"
+
+#: src/features/remote/pair-phone-dialog.tsx:96
+msgid "Open Pi Mobile on your phone and scan the pairing QR code to connect to this computer."
+msgstr "Open Pi Mobile on your phone and scan the pairing QR code to connect to this computer."
+
+#: src/features/right-panel/new-tab/launcher-tab.tsx:129
+msgid "Open project file"
+msgstr "Open project file"
+
+#: src/features/composer/commands/catalog.ts:30
+#: src/features/shortcuts/registry.ts:20
+msgid "Open settings"
+msgstr "Open settings"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:63
+msgid "Open side chat"
+msgstr "Open side chat"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:116
+msgid "Open sign-in page"
+msgstr "Open sign-in page"
+
+#: src/features/shortcuts/registry.ts:20
+msgid "Open the settings dialog"
+msgstr "Open the settings dialog"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:58
+#: src/features/right-panel/files/open-in-app-button.tsx:50
+msgid "Open with"
+msgstr ""
+
+#: src/features/right-panel/browser/operation-labels.ts:8
+msgid "Opening browser tab"
+msgstr "Opening browser tab"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:37
+msgid "Organization settings"
+msgstr "Organization settings"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:60
+msgid "Output copied"
+msgstr "Output copied"
+
+#: src/features/conversation/usage-details.tsx:38
+msgid "Output tokens"
+msgstr "Output tokens"
+
+#: src/features/conversation/tool-row.tsx:165
+msgid "Output was truncated"
+msgstr "Output was truncated"
+
+#: src/features/remote/pair-phone-dialog.tsx:95
+#: src/features/remote/pair-phone-dialog.tsx:182
+msgid "Pair a phone"
+msgstr "Pair a phone"
+
+#: src/features/remote/mobile-workspace.tsx:37
+msgid "Pair a Pi host to use your workspace on this device."
+msgstr "Pair a Pi host to use your workspace on this device."
+
+#: src/features/remote/remote-host-dialog.tsx:164
+msgid "Pair host"
+msgstr "Pair host"
+
+#: src/features/remote/paired-devices-dialog.tsx:69
+msgid "Paired device"
+msgstr "Paired device"
+
+#: src/features/remote/paired-devices-dialog.tsx:53
+#: src/features/remote/paired-devices-dialog.tsx:146
+msgid "Paired devices"
+msgstr "Paired devices"
+
+#: src/features/remote/remote-host-dialog.tsx:132
+msgid "Pairing code"
+msgstr "Pairing code"
+
+#: src/features/remote/remote-host-dialog.tsx:164
+msgid "Pairing…"
+msgstr "Pairing…"
+
+#: src/features/right-panel/tabs/tab-strip.tsx:108
+msgid "Panel tabs"
+msgstr "Panel tabs"
+
+#: src/features/settings/model-providers/auth-text.ts:16
+msgid "Paste the code Anthropic shows after you sign in:"
+msgstr "Paste the code Anthropic shows after you sign in:"
+
+#: src/features/remote/pair-phone-dialog.tsx:86
+msgid "Phone pairing requires a WSS relay address."
+msgstr "Phone pairing requires a WSS relay address."
+
+#: src/features/settings/settings-dialog.tsx:96
+msgid "Pi Desktop preferences"
+msgstr "Pi Desktop preferences"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:54
+msgid "Pi loads project configuration and project resources from trusted folders."
+msgstr "Pi loads project configuration and project resources from trusted folders."
+
+#: src/features/settings/plugin-settings.tsx:25
+msgid "Pi Package Catalog"
+msgstr "Pi Package Catalog"
+
+#: src/features/right-panel/browser/browser-tab.tsx:107
+#: src/features/right-panel/browser/browser-tab.tsx:185
+msgid "Pi pages can't be opened in the embedded browser for security reasons."
+msgstr "Pi pages can't be opened in the embedded browser for security reasons."
+
+#: src/features/composer/commands/project-trust-dialog.tsx:52
+msgid "Pi project trust"
+msgstr "Pi project trust"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:188
+msgid "Pi uses the credential stored in auth.json before this API key."
+msgstr "Pi uses the credential stored in auth.json before this API key."
+
+#: src/i18n/error-message.ts:49
+msgid "Pi's models.json changed. Reopen the provider settings and try again."
+msgstr "Pi's models.json changed. Reopen the provider settings and try again."
+
+#: src/i18n/error-message.ts:48
+msgid "Pi's models.json could not be loaded or edited. Check the file in Pi."
+msgstr "Pi's models.json could not be loaded or edited. Check the file in Pi."
+
+#: src/features/settings/model-providers/model-provider-settings.tsx:155
+msgid "Pi’s models.json needs attention before custom providers can be edited."
+msgstr "Pi’s models.json needs attention before custom providers can be edited."
+
+#: src/features/projects/project-actions-menu.tsx:43
+#: src/features/sidebar/sidebar-panel.tsx:154
+#: src/features/sidebar/thread-quick-actions.tsx:18
+#: src/features/threads/thread-actions-menu.tsx:135
+msgid "Pin"
+msgstr "Pin"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:18
+msgid "Pinned chats"
+msgstr "Pinned chats"
+
+#: src/features/settings/settings-sections.tsx:98
+msgid "Plugins"
+msgstr "Plugins"
+
+#: src/features/settings/desktop-power-settings.tsx:23
+msgid "Power mode"
+msgstr "Power mode"
+
+#: src/features/conversation/activity-summary.ts:21
+#: src/features/conversation/tool-row.tsx:67
+msgid "Preparing {name}"
+msgstr "Preparing {name}"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:373
+msgid "Preparing sign-in…"
+msgstr "Preparing sign-in…"
+
+#: src/features/conversation/activity-batch.tsx:62
+#: src/features/conversation/run-lifecycle-status.tsx:35
+msgid "Preparing tool calls…"
+msgstr "Preparing tool calls…"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:30
+msgid "Present"
+msgstr "Present"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:45
+msgid "Presentation controls"
+msgstr "Presentation controls"
+
+#: src/features/shortcuts/shortcut-row.tsx:26
+msgid "Press a new shortcut, or Esc to cancel"
+msgstr "Press a new shortcut, or Esc to cancel"
+
+#: src/features/right-panel/browser/operation-labels.ts:20
+msgid "Pressing a key"
+msgstr "Pressing a key"
+
+#: src/features/settings/desktop-power-settings.tsx:22
+msgid "Prevent automatic sleep"
+msgstr "Prevent automatic sleep"
+
+#: src/features/settings/settings-sections.tsx:36
+msgid "prevent automatic sleep keep awake keep screen on power"
+msgstr "prevent automatic sleep keep awake keep screen on power"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:83
+msgid "Preview"
+msgstr "Preview"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:34
+msgid "Preview side chat: {title}"
+msgstr "Preview side chat: {title}"
+
+#: src/features/sidebar/activity/activity-sidebar.tsx:77
+msgid "Priorities"
+msgstr "Priorities"
+
+#: src/features/projects/project-select-menu.tsx:33
+#: src/features/settings/archived/archived-chats-panel.tsx:50
+#: src/features/settings/integrations/mcp-settings.tsx:153
+#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/settings/integrations/skill-settings.tsx:176
+#: src/features/settings/integrations/skill-settings.tsx:229
+#: src/features/sidebar/sidebar-panel.tsx:170
+#: src/features/threads/search-dialog.tsx:113
+msgid "Project"
+msgstr "Project"
+
+#: src/features/sidebar/project-item.tsx:90
+msgid "Project actions for {label}"
+msgstr "Project actions for {label}"
+
+#: src/i18n/error-message.ts:26
+msgid "Project context is missing"
+msgstr "Project context is missing"
+
+#: src/features/projects/project-device-picker.tsx:23
+msgid "Project device"
+msgstr "Project device"
+
+#: src/features/projects/create-project-dialog.tsx:149
+#: src/features/projects/create-project-dialog.tsx:150
+#: src/features/projects/edit-project-dialog.tsx:49
+msgid "Project name"
+msgstr "Project name"
+
+#: src/i18n/error-message.ts:44
+msgid "Project not found"
+msgstr "Project not found"
+
+#: src/features/files/project-file-picker.tsx:62
+#: src/features/files/project-file-picker.tsx:75
+#: src/features/right-panel/files/files-toolbar.tsx:48
+msgid "Project root"
+msgstr "Project root"
+
+#: src/features/sidebar/sidebar-panel.tsx:171
+msgid "Project sidebar options"
+msgstr "Project sidebar options"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:131
+msgid "Project: {projectName}"
+msgstr "Project: {projectName}"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:53
+msgid "Provider default"
+msgstr "Provider default"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:193
+msgid "Provider ID"
+msgstr "Provider ID"
+
+#: src/features/composer/composer-queue.tsx:14
+msgid "Queued messages"
+msgstr "Queued messages"
+
+#: src/features/threads/search-dialog.tsx:39
+msgid "Quick actions"
+msgstr "Quick actions"
+
+#: src/features/conversation/activity-summary.ts:7
+msgid "Ran a command"
+msgstr "Ran a command"
+
+#: src/features/conversation/activity-summary.ts:8
+msgid "Ran a script"
+msgstr "Ran a script"
+
+#: src/features/conversation/activity-summary.ts:9
+#: src/features/conversation/tool-row.tsx:101
+msgid "Read"
+msgstr "Read"
+
+#: src/features/conversation/agent-message-actions.tsx:52
+msgid "Read aloud"
+msgstr "Read aloud"
+
+#: src/features/conversation/activity-summary.ts:9
+#: src/features/conversation/tool-row.tsx:101
+msgid "Reading"
+msgstr "Reading"
+
+#: src/features/right-panel/browser/operation-labels.ts:22
+msgid "Reading console messages"
+msgstr "Reading console messages"
+
+#: src/features/right-panel/browser/operation-labels.ts:28
+msgid "Reading network requests"
+msgstr "Reading network requests"
+
+#: src/features/right-panel/browser/operation-labels.ts:12
+msgid "Reading the page"
+msgstr "Reading the page"
+
+#: src/features/conversation/usage-details.tsx:39
+msgid "Reasoning (included in output)"
+msgstr "Reasoning (included in output)"
+
+#: src/features/composer/model-picker/effort-controls.tsx:20
+msgid "Reasoning effort"
+msgstr "Reasoning effort"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:36
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:38
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:39
+msgid "Reasoning levels"
+msgstr "Reasoning levels"
+
+#: src/features/sidebar/sidebar-panel.tsx:196
+msgid "Recent"
+msgstr "Recent"
+
+#: src/features/settings/integrations/mcp-settings.tsx:67
+#: src/features/settings/integrations/mcp-settings.tsx:247
+msgid "Reconnect"
+msgstr "Reconnect"
+
+#: src/features/rpc/connection-notice.tsx:18
+msgid "Reconnecting · Attempt {reconnectAttempt}"
+msgstr "Reconnecting · Attempt {reconnectAttempt}"
+
+#: src/features/settings/integrations/mcp-settings.tsx:52
+msgid "Reconnecting MCP servers and checking their tools…"
+msgstr "Reconnecting MCP servers and checking their tools…"
+
+#: src/features/settings/integrations/mcp-settings.tsx:247
+msgid "Reconnecting…"
+msgstr "Reconnecting…"
+
+#: src/features/conversation/usage-details.tsx:43
+msgid "Recorded model calls"
+msgstr "Recorded model calls"
+
+#: src/features/composer/add-menu.tsx:43
+#: src/features/composer/completion/use-input-completion.ts:100
+#: src/features/files/project-file-picker.tsx:59
+msgid "Reference project files"
+msgstr "Reference project files"
+
+#: src/features/files/project-file-picker.tsx:77
+msgid "Reference this folder"
+msgstr "Reference this folder"
+
+#: src/features/right-panel/changes/changes-panel.tsx:95
+#: src/features/right-panel/changes/changes-panel.tsx:96
+#: src/features/right-panel/file-editor/file-toolbar.tsx:115
+#: src/features/right-panel/files/files-toolbar.tsx:40
+msgid "Refresh"
+msgstr "Refresh"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:97
+msgid "Refresh presentation"
+msgstr "Refresh presentation"
+
+#: src/features/right-panel/browser/browser-menu.tsx:29
+msgid "Reload"
+msgstr "Reload"
+
+#: src/features/right-panel/browser/browser-toolbar.tsx:64
+msgid "Reload page"
+msgstr "Reload page"
+
+#: src/features/composer/commands/catalog.ts:36
+msgid "Reload Pi resources"
+msgstr "Reload Pi resources"
+
+#: src/features/conversation/conversation-usage.tsx:67
+msgid "Remaining"
+msgstr "Remaining"
+
+#: src/features/settings/settings-sections.tsx:58
+msgid "reminders background permissions"
+msgstr "reminders background permissions"
+
+#: src/features/settings/settings-sections.tsx:72
+msgid "Remote connections"
+msgstr "Remote connections"
+
+#: src/features/remote/remote-location-items.tsx:36
+msgid "Remote hosts"
+msgstr "Remote hosts"
+
+#: ../ui/src/components/list-field/list-field.tsx:40
+#: src/features/projects/remove-project-dialog.tsx:42
+#: src/features/remote/paired-devices-dialog.tsx:95
+#: src/features/remote/remote-host-settings.tsx:102
+#: src/features/remote/remote-host-settings.tsx:151
+msgid "Remove"
+msgstr "Remove"
+
+#. placeholder {0}: host.name
+#: src/features/remote/remote-host-settings.tsx:101
+msgid "Remove {0}"
+msgstr "Remove {0}"
+
+#: src/features/conversation/side-chat/quote-references.tsx:25
+msgid "Remove conversation reference"
+msgstr "Remove conversation reference"
+
+#: src/features/remote/paired-devices-dialog.tsx:118
+msgid "Remove device"
+msgstr "Remove device"
+
+#: src/features/remote/paired-devices-dialog.tsx:87
+msgid "Remove device {name} ({id})"
+msgstr "Remove device {name} ({id})"
+
+#. placeholder {0}: image.name
+#: src/features/composer/composer-attachments.tsx:36
+msgid "Remove image: {0}"
+msgstr "Remove image: {0}"
+
+#: src/features/settings/model-providers/reasoning-level-editor.tsx:60
+msgid "Remove level {level}"
+msgstr "Remove level {level}"
+
+#: src/features/projects/edit-project-dialog.tsx:76
+msgid "Remove local project"
+msgstr "Remove local project"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:115
+msgid "Remove model row {position}"
+msgstr "Remove model row {position}"
+
+#: src/features/projects/project-actions-menu.tsx:92
+#: src/features/projects/remove-project-dialog.tsx:27
+msgid "Remove project"
+msgstr "Remove project"
+
+#: src/features/remote/remote-host-settings.tsx:131
+msgid "Remove remote host"
+msgstr "Remove remote host"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:182
+msgid "Remove turn bookmark"
+msgstr "Remove turn bookmark"
+
+#: src/features/remote/paired-devices-dialog.tsx:118
+msgid "Removing…"
+msgstr "Removing…"
+
+#: src/features/threads/thread-actions-menu.tsx:64
+msgid "Rename"
+msgstr "Rename"
+
+#: src/features/composer/commands/catalog.ts:17
+#: src/features/threads/rename-thread-dialog.tsx:27
+msgid "Rename chat"
+msgstr "Rename chat"
+
+#: src/features/settings/model-providers/provider-model-row.tsx:67
+msgid "Reorder model {position} with the arrow keys"
+msgstr "Reorder model {position} with the arrow keys"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:319
+msgid "Replace key"
+msgstr "Replace key"
+
+#: src/features/conversation/run-notifications.ts:35
+msgid "Reply complete"
+msgstr "Reply complete"
+
+#: src/features/shell/app-shell.tsx:151
+msgid "Resize sidebar"
+msgstr "Resize sidebar"
+
+#: src/features/right-panel/right-panel.tsx:152
+msgid "Resize split view"
+msgstr "Resize split view"
+
+#: src/features/right-panel/browser/operation-labels.ts:27
+msgid "Resizing the page"
+msgstr "Resizing the page"
+
+#: src/features/right-panel/terminal/terminal-tab.tsx:33
+msgid "Restart terminal"
+msgstr "Restart terminal"
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:144
+msgid "Restore default models"
+msgstr "Restore default models"
+
+#. placeholder {0}: action.title
+#: src/features/shortcuts/shortcut-row.tsx:48
+msgid "Restore default: {0}"
+msgstr "Restore default: {0}"
+
+#: src/features/settings/data-cleanup.tsx:59
+msgid "Restore or delete chats from the archive."
+msgstr "Restore or delete chats from the archive."
+
+#: src/features/right-panel/tabs/panel-controls.tsx:56
+msgid "Restore panel"
+msgstr "Restore panel"
+
+#: ../ui/src/components/command-menu/command-menu.tsx:171
+msgid "Result type"
+msgstr "Result type"
+
+#: src/features/composer/model-picker/model-list-view.tsx:71
+#: src/features/projects/browse-project-folders.tsx:95
+#: src/features/remote/pair-phone-dialog.tsx:166
+#: src/features/remote/paired-devices-dialog.tsx:129
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:65
+#: src/features/settings/integrations/integration-ui.tsx:49
+#: src/features/settings/model-providers/add-provider-form.tsx:130
+#: src/features/settings/model-providers/model-provider-settings.tsx:133
+#: src/features/settings/model-providers/radius-search.tsx:30
+#: src/features/sidebar/activity/activity-sidebar.tsx:70
+msgid "Retry"
+msgstr "Retry"
+
+#: src/features/conversation/message-command-menu.tsx:59
+msgid "Retry in a new branch"
+msgstr "Retry in a new branch"
+
+#. placeholder {0}: liveStatus.attempt
+#. placeholder {1}: liveStatus.maxAttempts
+#: src/features/conversation/run-lifecycle-status.tsx:33
+msgid "Retrying response ({0}/{1})…"
+msgstr "Retrying response ({0}/{1})…"
+
+#. placeholder {0}: liveStatus.attempt
+#. placeholder {1}: liveStatus.maxAttempts
+#: src/features/conversation/run-lifecycle-status.tsx:30
+msgid "Retrying summary ({0}/{1})…"
+msgstr "Retrying summary ({0}/{1})…"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:74
+msgid "Return to Agent"
+msgstr "Return to Agent"
+
+#. placeholder {0}: host?.name ?? t`This computer`
+#: src/features/remote/remote-location-menu.tsx:29
+msgid "Run location: {0}"
+msgstr "Run location: {0}"
+
+#: src/features/conversation/activity-summary.ts:7
+msgid "Running a command"
+msgstr "Running a command"
+
+#: src/features/conversation/activity-summary.ts:8
+msgid "Running a script"
+msgstr "Running a script"
+
+#: src/features/right-panel/browser/operation-labels.ts:23
+msgid "Running a script on the page"
+msgstr "Running a script on the page"
+
+#: src/features/projects/edit-project-dialog.tsx:84
+#: src/features/remote/remote-host-dialog.tsx:164
+#: src/features/right-panel/file-editor/file-toolbar.tsx:101
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:172
+#: src/features/settings/model-providers/custom-provider-form.tsx:256
+#: src/features/threads/rename-thread-dialog.tsx:30
+msgid "Save"
+msgstr "Save"
+
+#: ../ui/src/components/powerpoint-preview/annotation-note.tsx:29
+msgid "Save annotation"
+msgstr "Save annotation"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:70
+msgid "Save as…"
+msgstr "Save as…"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:86
+msgid "Save key"
+msgstr "Save key"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:122
+msgid "Save to"
+msgstr "Save to"
+
+#: src/features/remote/remote-host-settings.tsx:45
+msgid "Saved hosts"
+msgstr "Saved hosts"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:157
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:172
+#: src/features/settings/model-providers/custom-provider-form.tsx:256
+#: src/features/settings/model-providers/provider-key-form.tsx:86
+msgid "Saving…"
+msgstr "Saving…"
+
+#: src/features/remote/mobile-workspace.tsx:54
+#: src/features/remote/remote-host-settings.tsx:56
+#: src/features/rpc/connection-notice.tsx:40
+msgid "Scan pairing QR code"
+msgstr "Scan pairing QR code"
+
+#: src/features/conversation/codemode-row.tsx:26
+msgid "Script calls"
+msgstr "Script calls"
+
+#: src/features/conversation/scroll-to-bottom-button.tsx:15
+msgid "Scroll to bottom"
+msgstr "Scroll to bottom"
+
+#: src/features/shortcuts/registry.ts:18
+#: src/features/sidebar/sidebar-header.tsx:70
+#: src/features/threads/search-dialog.tsx:110
+#: src/features/threads/search-dialog.tsx:120
+msgid "Search"
+msgstr "Search"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:35
+#: src/features/settings/archived/archived-chats-panel.tsx:36
+msgid "Search archived chats"
+msgstr "Search archived chats"
+
+#: src/features/shortcuts/registry.ts:18
+msgid "Search chats"
+msgstr "Search chats"
+
+#: src/features/threads/search-dialog.tsx:111
+msgid "Search chats and actions"
+msgstr "Search chats and actions"
+
+#: src/features/right-panel/new-tab/launcher-search.tsx:37
+msgid "Search files or enter a URL"
+msgstr "Search files or enter a URL"
+
+#: src/features/settings/integrations/integrations-panel.tsx:30
+msgid "Search MCP servers"
+msgstr "Search MCP servers"
+
+#: src/features/conversation/session-tree/branch-options.tsx:87
+#: src/features/conversation/session-tree/branch-options.tsx:88
+msgid "Search messages"
+msgstr "Search messages"
+
+#: src/features/composer/model-picker/model-list-view.tsx:44
+#: src/features/composer/model-picker/model-list-view.tsx:45
+msgid "Search models"
+msgstr "Search models"
+
+#: src/features/right-panel/browser/address-bar.tsx:56
+msgid "Search or enter a URL"
+msgstr "Search or enter a URL"
+
+#: src/features/threads/search-dialog.tsx:121
+msgid "Search Pi"
+msgstr "Search Pi"
+
+#: src/features/settings/model-providers/provider-picker.tsx:29
+#: src/features/settings/model-providers/provider-picker.tsx:30
+msgid "Search providers"
+msgstr "Search providers"
+
+#: src/features/settings/settings-navigation.tsx:38
+#: src/features/settings/settings-navigation.tsx:39
+msgid "Search settings"
+msgstr "Search settings"
+
+#: src/features/shortcuts/shortcuts-panel.tsx:22
+#: src/features/shortcuts/shortcuts-panel.tsx:23
+msgid "Search shortcuts"
+msgstr "Search shortcuts"
+
+#: src/features/settings/integrations/integrations-panel.tsx:30
+msgid "Search skills"
+msgstr "Search skills"
+
+#: src/features/right-panel/files/files-panel.tsx:137
+#: src/features/right-panel/files/files-panel.tsx:138
+#: src/features/right-panel/files/files-toolbar.tsx:41
+msgid "Search workspace files"
+msgstr "Search workspace files"
+
+#: src/features/conversation/activity-summary.ts:12
+#: src/features/conversation/tool-row.tsx:49
+msgid "Searched"
+msgstr "Searched"
+
+#: src/features/conversation/activity-summary.ts:5
+#: src/features/conversation/tool-row.tsx:139
+msgid "Searching"
+msgstr "Searching"
+
+#: src/features/right-panel/browser/operation-labels.ts:13
+msgid "Searching the page"
+msgstr "Searching the page"
+
+#: src/features/projects/edit-project-dialog.tsx:60
+#: src/features/projects/project-actions-menu.tsx:49
+msgid "Section"
+msgstr "Section"
+
+#: src/features/settings/model-providers/auth-text.ts:63
+msgid "Select {provider} authentication method:"
+msgstr "Select {provider} authentication method:"
+
+#: src/features/settings/model-providers/auth-text.ts:59
+msgid "Select {provider} login method:"
+msgstr "Select {provider} login method:"
+
+#: src/features/right-panel/new-tab/launcher.tsx:51
+msgid "Select a project to browse files."
+msgstr "Select a project to browse files."
+
+#: src/features/settings/model-providers/add-provider-form.tsx:84
+msgid "Select a provider"
+msgstr "Select a provider"
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:127
+msgid "Select an object or drag to mark an area."
+msgstr "Select an object or drag to mark an area."
+
+#: src/features/settings/model-providers/builtin-provider-editor.tsx:90
+#: src/features/settings/model-providers/custom-provider-form.tsx:150
+msgid "Select at least one input type for each model."
+msgstr "Select at least one input type for each model."
+
+#: src/features/projects/browse-project-folders.tsx:130
+msgid "Select this folder"
+msgstr "Select this folder"
+
+#: src/features/conversation/side-chat/selection-actions.tsx:20
+msgid "Selected text actions"
+msgstr "Selected text actions"
+
+#: src/features/right-panel/browser/operation-labels.ts:19
+msgid "Selecting an option"
+msgstr "Selecting an option"
+
+#: src/features/composer/composer.tsx:370
+#: src/features/conversation/user-message-editor.tsx:65
+msgid "Send"
+msgstr "Send"
+
+#: src/features/settings/preference-panels.tsx:19
+msgid "Send with Enter"
+msgstr "Send with Enter"
+
+#: src/features/remote/remote-host-dialog.tsx:132
+#: src/features/remote/remote-host-settings.tsx:83
+msgid "Server ID"
+msgstr "Server ID"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:138
+msgid "Server name"
+msgstr "Server name"
+
+#: src/features/settings/integrations/mcp-settings.tsx:76
+msgid "Servers"
+msgstr "Servers"
+
+#: src/features/settings/settings-sections.tsx:92
+msgid "servers tools connections mcp skills"
+msgstr "servers tools connections mcp skills"
+
+#: src/features/settings/model-providers/auth-text.ts:46
+msgid "Service account credentials file"
+msgstr "Service account credentials file"
+
+#: src/features/conversation/message-command-menu.tsx:69
+#: src/features/conversation/session-tree/session-tree-dialog.tsx:24
+msgid "Session tree"
+msgstr "Session tree"
+
+#: src/features/threads/rename-thread-dialog.tsx:28
+msgid "Set a new title for this chat"
+msgstr "Set a new title for this chat"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:320
+msgid "Set API key"
+msgstr "Set API key"
+
+#: src/features/settings/integrations/mcp-settings.tsx:194
+#: src/features/settings/settings-button.tsx:10
+#: src/features/settings/settings-dialog.tsx:95
+#: src/features/settings/settings-navigation.tsx:33
+#: src/features/settings/settings-navigation.tsx:35
+msgid "Settings"
+msgstr "Settings"
+
+#: src/features/settings/settings-dialog.tsx:55
+msgid "Settings content"
+msgstr "Settings content"
+
+#: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:87
+msgid "Share presentation"
+msgstr "Share presentation"
+
+#: src/features/right-panel/browser/browser-menu.tsx:38
+msgid "Share with Agent"
+msgstr "Share with Agent"
+
+#: ../ui/src/components/shell-block/shell-block.tsx:25
+msgid "Shell"
+msgstr "Shell"
+
+#: src/features/settings/settings-sections.tsx:65
+msgid "shortcut hotkey keyboard"
+msgstr "shortcut hotkey keyboard"
+
+#: src/features/shortcuts/use-shortcut-recorder.ts:9
+msgid "Shortcuts must include ⌘ or Ctrl"
+msgstr "Shortcuts must include ⌘ or Ctrl"
+
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:78
+msgid "Show {hidden, plural, one {# more file} other {# more files}}"
+msgstr "Show {hidden, plural, one {# more file} other {# more files}}"
+
+#: src/features/sidebar/section-actions.tsx:43
+msgid "Show all chats"
+msgstr "Show all chats"
+
+#: src/features/settings/model-providers/provider-key-form.tsx:66
+msgid "Show API key"
+msgstr "Show API key"
+
+#: src/features/composer/commands/catalog.ts:18
+msgid "Show chat information"
+msgstr "Show chat information"
+
+#: src/features/right-panel/changes/changes-panel.tsx:119
+#: src/features/right-panel/changes/changes-panel.tsx:120
+#: src/features/right-panel/file-editor/file-toolbar.tsx:66
+msgid "Show file tree"
+msgstr "Show file tree"
+
+#: src/features/right-panel/files/files-toolbar.tsx:90
+msgid "Show hidden files"
+msgstr "Show hidden files"
+
+#: src/features/right-panel/files/markdown-file-actions.tsx:83
+#: src/features/right-panel/files/open-in-app-button.tsx:49
+msgid "Show in file manager"
+msgstr "Show in file manager"
+
+#: src/features/projects/project-actions-menu.tsx:76
+#: src/features/right-panel/files/markdown-file-actions.tsx:83
+msgid "Show in Finder"
+msgstr "Show in Finder"
+
+#: src/features/composer/commands/catalog.ts:35
+msgid "Show keyboard shortcuts"
+msgstr "Show keyboard shortcuts"
+
+#: ../ui/src/components/file-changes-card/file-changes-card.tsx:78
+msgid "Show less"
+msgstr "Show less"
+
+#: src/features/sidebar/show-more-row.tsx:16
+msgid "Show more"
+msgstr "Show more"
+
+#: src/features/sidebar/activity/activity-options.tsx:55
+msgid "Show priorities"
+msgstr "Show priorities"
+
+#: src/features/sidebar/section-actions.tsx:43
+msgid "Show recent chats only"
+msgstr "Show recent chats only"
+
+#: src/features/shell/titlebar.tsx:57
+msgid "Show sidebar"
+msgstr "Show sidebar"
+
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:40
+msgid "Show slide thumbnails"
+msgstr "Show slide thumbnails"
+
+#: src/features/settings/notification-settings.tsx:38
+msgid "Show system notifications when Pi Desktop is in the background"
+msgstr "Show system notifications when Pi Desktop is in the background"
+
+#: src/features/right-panel/tabs/panel-controls.tsx:69
+msgid "Show tabs"
+msgstr "Show tabs"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:20
+#: src/features/conversation/side-chat/side-chat-pane.tsx:16
+#: src/features/right-panel/tabs/tab-item.tsx:59
+msgid "Side chat"
+msgstr "Side chat"
+
+#: src/features/conversation/side-chat/artifact-preview.tsx:34
+#: src/features/conversation/side-chat/artifact-preview.tsx:38
+msgid "Side chat preview"
+msgstr "Side chat preview"
+
+#: src/features/right-panel/panel-frame.tsx:61
+msgid "Side panel"
+msgstr "Side panel"
+
+#: src/features/settings/preference-panels.tsx:90
+#: src/features/settings/preference-panels.tsx:92
+msgid "Sidebar density"
+msgstr "Sidebar density"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:317
+msgid "Sign in"
+msgstr "Sign in"
+
+#: src/features/settings/model-providers/auth-text.ts:67
+msgid "Sign in to {provider}:"
+msgstr "Sign in to {provider}:"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:24
+msgid "Sign in to Radius again to check web search."
+msgstr "Sign in to Radius again to check web search."
+
+#: src/features/settings/model-providers/auth-text.ts:71
+msgid "Sign in with {provider}"
+msgstr "Sign in with {provider}"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:44
+#: src/features/settings/model-providers/provider-authentication.tsx:289
+msgid "Sign in with an account"
+msgstr "Sign in with an account"
+
+#: src/features/settings/model-providers/auth-text.ts:9
+msgid "Sign in with browser (recommended)"
+msgstr "Sign in with browser (recommended)"
+
+#: src/features/settings/model-providers/auth-text.ts:12
+msgid "Sign in with device code (when signing in from another device)"
+msgstr "Sign in with device code (when signing in from another device)"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:224
+msgid "Sign out"
+msgstr "Sign out"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:204
+msgid "Sign out of this provider?"
+msgstr "Sign out of this provider?"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:386
+msgid "Sign-in expired. Start again to continue."
+msgstr "Sign-in expired. Start again to continue."
+
+#: src/features/settings/model-providers/provider-authentication.tsx:382
+msgid "Sign-in failed. Check your credentials or connection and try again."
+msgstr "Sign-in failed. Check your credentials or connection and try again."
+
+#: src/features/settings/model-providers/provider-authentication.tsx:256
+msgid "Sign-in is unavailable while Pi is offline."
+msgstr ""
+
+#: src/features/settings/model-providers/provider-authentication.tsx:257
+msgid "Sign-in requires a loopback OAuth callback host."
+msgstr ""
+
+#: src/features/settings/model-providers/provider-authentication.tsx:204
+#: src/features/settings/model-providers/provider-ui.tsx:56
+msgid "Signed in"
+msgstr "Signed in"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:138
+msgid "Skill name"
+msgstr "Skill name"
+
+#: src/features/settings/integrations/integrations-panel.tsx:52
+msgid "Skills"
+msgstr "Skills"
+
+#. placeholder {0}: index + 1
+#: ../ui/src/components/powerpoint-preview/slide-rail.tsx:65
+msgid "Slide {0}"
+msgstr "Slide {0}"
+
+#: src/features/settings/preference-panels.tsx:82
+msgid "Small"
+msgstr "Small"
+
+#: src/features/settings/integrations/mcp-settings.tsx:59
+msgid "Some Pi MCP configuration could not be read. Check it in the Pi CLI and reconnect. Existing servers are still available."
+msgstr "Some Pi MCP configuration could not be read. Check it in the Pi CLI and reconnect. Existing servers are still available."
+
+#: src/features/right-panel/files/files-panel.tsx:199
+msgid "Some results are omitted. Try a more specific search."
+msgstr "Some results are omitted. Try a more specific search."
+
+#: src/features/settings/integrations/skill-settings.tsx:228
+msgid "Source"
+msgstr "Source"
+
+#: src/features/right-panel/file-editor/file-toolbar.tsx:84
+msgid "Source code"
+msgstr "Source code"
+
+#: src/features/projects/create-project-dialog.tsx:153
+#: src/features/projects/edit-project-dialog.tsx:52
+msgid "Source folder"
+msgstr "Source folder"
+
+#: src/features/right-panel/browser/browser-overview-button.tsx:14
+msgid "Space overview"
+msgstr "Space overview"
+
+#: src/features/composer/commands/catalog.ts:15
+#: src/features/shortcuts/registry.ts:16
+msgid "Start a new chat"
+msgstr "Start a new chat"
+
+#: src/features/sidebar/project-item.tsx:109
+msgid "Start a new chat in {label}"
+msgstr "Start a new chat in {label}"
+
+#: src/features/settings/integrations/skill-settings.tsx:230
+msgid "Status"
+msgstr "Status"
+
+#: src/features/composer/composer-queue.tsx:34
+msgid "Steering"
+msgstr "Steering"
+
+#: src/features/composer/composer.tsx:354
+msgid "Stop generating"
+msgstr "Stop generating"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:94
+msgid "Stop task"
+msgstr "Stop task"
+
+#: src/features/conversation/run-lifecycle-status.tsx:28
+msgid "Stopping…"
+msgstr "Stopping…"
+
+#: src/features/settings/model-providers/provider-ui.tsx:56
+msgid "Stored credential"
+msgstr "Stored credential"
+
+#. placeholder {0}: project.name
+#: src/features/composer/composer-utility-rail.tsx:83
+msgid "Switch project: {0}"
+msgstr "Switch project: {0}"
+
+#: src/features/settings/preference-panels.tsx:28
+#: src/features/settings/preference-panels.tsx:61
+msgid "System"
+msgstr "System"
+
+#: src/features/settings/notification-settings.tsx:35
+msgid "System notifications are unavailable in this environment"
+msgstr "System notifications are unavailable in this environment"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:86
+msgid "Take over"
+msgstr "Take over"
+
+#: src/features/right-panel/browser/operation-labels.ts:31
+msgid "Taking a screenshot"
+msgstr "Taking a screenshot"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:23
+msgid "Task space"
+msgstr "Task space"
+
+#: src/features/right-panel/files/open-file-applications.tsx:34
+#: src/features/right-panel/new-tab/launcher.tsx:33
+msgid "Terminal"
+msgstr "Terminal"
+
+#: src/i18n/error-message.ts:19
+msgid "Terminal limit reached. Close a terminal before opening another."
+msgstr "Terminal limit reached. Close a terminal before opening another."
+
+#: src/features/settings/model-providers/provider-model-row.tsx:35
+msgid "Text"
+msgstr "Text"
+
+#: src/i18n/error-message.ts:85
+msgid "The backend request timed out"
+msgstr "The backend request timed out"
+
+#: src/i18n/error-message.ts:86
+msgid "The backend returned an invalid response"
+msgstr "The backend returned an invalid response"
+
+#: src/i18n/error-message.ts:70
+msgid "The chat moved to another project. Select the file references again."
+msgstr "The chat moved to another project. Select the file references again."
+
+#: src/i18n/error-message.ts:74
+msgid "The connection credentials are invalid. Reopen Pi Desktop."
+msgstr "The connection credentials are invalid. Reopen Pi Desktop."
+
+#: src/i18n/error-message.ts:106
+msgid "The connection is not authorized"
+msgstr "The connection is not authorized"
+
+#: src/i18n/error-message.ts:83
+msgid "The connection to the local backend timed out"
+msgstr "The connection to the local backend timed out"
+
+#: src/i18n/error-message.ts:80
+msgid "The connection to the local backend was lost"
+msgstr "The connection to the local backend was lost"
+
+#: src/i18n/error-message.ts:84
+msgid "The connection to the remote host timed out"
+msgstr "The connection to the remote host timed out"
+
+#: src/i18n/error-message.ts:81
+msgid "The connection to the remote host was lost"
+msgstr "The connection to the remote host was lost"
+
+#: src/i18n/error-message.ts:77
+msgid "The connection was closed"
+msgstr "The connection was closed"
+
+#: src/i18n/error-message.ts:97
+msgid "The desktop window did not respond"
+msgstr "The desktop window did not respond"
+
+#: src/i18n/error-message.ts:54
+msgid "The endpoint rejected the model list request. Check the API key."
+msgstr "The endpoint rejected the model list request. Check the API key."
+
+#: src/i18n/error-message.ts:32
+msgid "The file does not exist or cannot be accessed"
+msgstr "The file does not exist or cannot be accessed"
+
+#: src/i18n/error-message.ts:35
+msgid "The file does not exist or cannot be read"
+msgstr "The file does not exist or cannot be read"
+
+#: src/i18n/error-message.ts:47
+msgid "The folder does not exist or cannot be accessed"
+msgstr "The folder does not exist or cannot be accessed"
+
+#: src/features/composer/use-draft-images.ts:76
+msgid "The images exceed the size or count limit"
+msgstr "The images exceed the size or count limit"
+
+#: src/features/rpc/connection-notice.tsx:23
+msgid "The local service is not configured. Open this page from Pi Desktop or the local server."
+msgstr "The local service is not configured. Open this page from Pi Desktop or the local server."
+
+#: src/features/rpc/connection-notice.tsx:22
+msgid "The local service is not configured. Run pnpm dev from the repository root."
+msgstr "The local service is not configured. Run pnpm dev from the repository root."
+
+#: src/features/conversation/use-message-command.ts:17
+msgid "The message has not been saved yet"
+msgstr "The message has not been saved yet"
+
+#: src/i18n/error-message.ts:15
+msgid "The message no longer exists"
+msgstr "The message no longer exists"
+
+#: src/features/composer/composer.tsx:118
+#: src/features/composer/composer.tsx:360
+msgid "The operation failed. Try again."
+msgstr "The operation failed. Try again."
+
+#: src/i18n/error-message.ts:65
+msgid "The original message has nothing to resend"
+msgstr "The original message has nothing to resend"
+
+#: src/i18n/error-message.ts:78
+msgid "The page has no local backend connection configured"
+msgstr "The page has no local backend connection configured"
+
+#: src/i18n/error-message.ts:95
+msgid "The pairing connection was closed"
+msgstr "The pairing connection was closed"
+
+#: src/features/remote/pair-phone-dialog.tsx:142
+msgid "The pairing QR code has expired."
+msgstr "The pairing QR code has expired."
+
+#: src/i18n/error-message.ts:91
+msgid "The pairing response was invalid"
+msgstr "The pairing response was invalid"
+
+#: src/i18n/error-message.ts:63
+msgid "The previous reply is still generating"
+msgstr "The previous reply is still generating"
+
+#: src/i18n/error-message.ts:90
+msgid "The relay connection timed out"
+msgstr "The relay connection timed out"
+
+#: src/i18n/error-message.ts:92
+msgid "The relay rejected the connection from this computer."
+msgstr "The relay rejected the connection from this computer."
+
+#: src/i18n/error-message.ts:76
+msgid "The request is too large. Shorten the text or remove some images."
+msgstr "The request is too large. Shorten the text or remove some images."
+
+#: src/features/conversation/run-lifecycle-status.tsx:20
+msgid "The response reached the output limit."
+msgstr "The response reached the output limit."
+
+#: src/features/remote/remote-host-settings.tsx:135
+msgid "The run location will switch back to this computer."
+msgstr "The run location will switch back to this computer."
+
+#: src/i18n/error-message.ts:60
+msgid "The selected model is unavailable. Check Pi's model and authentication settings."
+msgstr "The selected model is unavailable. Check Pi's model and authentication settings."
+
+#: src/i18n/error-message.ts:57
+msgid "The sign-in step has changed"
+msgstr "The sign-in step has changed"
+
+#: src/i18n/error-message.ts:23
+msgid "The skill is missing or the project is not trusted"
+msgstr "The skill is missing or the project is not trusted"
+
+#: src/i18n/error-message.ts:21
+msgid "The terminal does not exist or has exited"
+msgstr "The terminal does not exist or has exited"
+
+#: src/i18n/error-message.ts:22
+msgid "The terminal working directory does not exist"
+msgstr "The terminal working directory does not exist"
+
+#: src/features/settings/preference-panels.tsx:59
+msgid "Theme"
+msgstr "Theme"
+
+#: src/features/settings/settings-sections.tsx:52
+msgid "theme light dark system text size density"
+msgstr "theme light dark system text size density"
+
+#: src/i18n/error-message.ts:17
+msgid "There are no messages to export"
+msgstr "There are no messages to export"
+
+#: src/features/settings/integrations/skill-settings.tsx:56
+msgid "There are no skills in the user or current project Skills directories yet."
+msgstr "There are no skills in the user or current project Skills directories yet."
+
+#: src/features/settings/integrations/skill-settings.tsx:56
+msgid "There are no skills in the user Skills directory yet."
+msgstr "There are no skills in the user Skills directory yet."
+
+#: src/features/composer/commands/use-composer-commands.ts:161
+msgid "There is no assistant reply to copy"
+msgstr "There is no assistant reply to copy"
+
+#: src/features/remote/paired-devices-dialog.tsx:53
+msgid "These devices can connect to this computer."
+msgstr "These devices can connect to this computer."
+
+#: src/features/conversation/activity-batch.tsx:29
+msgid "Thinking"
+msgstr "Thinking"
+
+#: src/features/conversation/activity-batch.tsx:30
+msgid "Thinking…"
+msgstr "Thinking…"
+
+#: src/i18n/error-message.ts:75
+msgid "This action requires a local desktop window"
+msgstr "This action requires a local desktop window"
+
+#: src/features/conversation/use-conversation-content.tsx:55
+#: src/i18n/error-message.ts:67
+msgid "This chat is archived"
+msgstr "This chat is archived"
+
+#: src/i18n/error-message.ts:73
+msgid "This chat's project has changed"
+msgstr "This chat's project has changed"
+
+#: src/features/settings/data-cleanup.tsx:34
+msgid "This clears unsent drafts, pending images, file references, and local notifications. Sent messages are kept in Pi sessions."
+msgstr "This clears unsent drafts, pending images, file references, and local notifications. Sent messages are kept in Pi sessions."
+
+#: src/features/projects/project-device-picker.tsx:17
+#: src/features/projects/project-device-picker.tsx:34
+#: src/features/remote/remote-location-items.tsx:30
+#: src/features/remote/remote-location-menu.tsx:29
+#: src/features/remote/remote-location-menu.tsx:39
+msgid "This computer"
+msgstr "This computer"
+
+#: src/i18n/error-message.ts:82
+msgid "This device is no longer paired. Pair it again to connect."
+msgstr "This device is no longer paired. Pair it again to connect."
+
+#: src/features/remote/paired-devices-dialog.tsx:101
+msgid "This device will disconnect and will need to pair again."
+msgstr "This device will disconnect and will need to pair again."
+
+#: src/i18n/error-message.ts:40
+msgid "This file changed on disk. Copy your edits before reloading the file."
+msgstr "This file changed on disk. Copy your edits before reloading the file."
+
+#: src/i18n/error-message.ts:42
+msgid "This file does not support text editing"
+msgstr "This file does not support text editing"
+
+#: src/i18n/error-message.ts:37
+msgid "This file does not support text preview"
+msgstr "This file does not support text preview"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:121
+msgid "This file is empty"
+msgstr "This file is empty"
+
+#: src/i18n/error-message.ts:43
+msgid "This file is too large to edit here"
+msgstr "This file is too large to edit here"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:105
+msgid "This file is too long to preview in full."
+msgstr "This file is too long to preview in full."
+
+#: src/i18n/error-message.ts:45
+msgid "This folder is already a project"
+msgstr "This folder is already a project"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:59
+msgid "This folder is trusted"
+msgstr "This folder is trusted"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:59
+msgid "This folder is untrusted"
+msgstr "This folder is untrusted"
+
+#: src/i18n/error-message.ts:39
+msgid "This image is too large to preview"
+msgstr "This image is too large to preview"
+
+#: src/i18n/error-message.ts:72
+msgid "This model does not support images. Choose another model to send them."
+msgstr "This model does not support images. Choose another model to send them."
+
+#: src/features/right-panel/powerpoint/presentation-workspace.tsx:46
+msgid "This presentation changed. Annotations from earlier versions were not moved."
+msgstr "This presentation changed. Annotations from earlier versions were not moved."
+
+#: ../ui/src/components/powerpoint-preview/powerpoint-preview.tsx:116
+msgid "This presentation has no slides."
+msgstr "This presentation has no slides."
+
+#: src/i18n/error-message.ts:38
+msgid "This presentation is too large to preview"
+msgstr "This presentation is too large to preview"
+
+#: src/features/settings/integrations/integrations-panel.tsx:37
+msgid "This project is untrusted. Only user integrations are available."
+msgstr "This project is untrusted. Only user integrations are available."
+
+#: src/i18n/error-message.ts:51
+msgid "This provider ID already exists"
+msgstr "This provider ID already exists"
+
+#: src/features/settings/integrations/mcp-settings.tsx:238
+msgid "This server is disabled and will not connect."
+msgstr "This server is disabled and will not connect."
+
+#: src/features/settings/integrations/mcp-settings.tsx:196
+msgid "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
+msgstr "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
+
+#: src/i18n/error-message.ts:55
+msgid "This sign-in method is unavailable"
+msgstr "This sign-in method is unavailable"
+
+#: src/features/right-panel/browser/browser-tab.tsx:108
+msgid "This site blocks embedding through X-Frame-Options or Content Security Policy."
+msgstr "This site blocks embedding through X-Frame-Options or Content Security Policy."
+
+#: src/i18n/error-message.ts:68
+msgid "This skill is disabled. Enable it in Settings to use it."
+msgstr "This skill is disabled. Enable it in Settings to use it."
+
+#: src/features/conversation/format-time.ts:15
+#: src/features/sidebar/activity/activity-sidebar.tsx:81
+msgid "Today"
+msgstr "Today"
+
+#: src/features/shortcuts/registry.ts:23
+msgid "Toggle sidebar"
+msgstr "Toggle sidebar"
+
+#: src/features/conversation/activity-batch.tsx:72
+msgid "Tool calls"
+msgstr "Tool calls"
+
+#: src/features/conversation/tool-input-preview.tsx:11
+msgid "Tool input"
+msgstr "Tool input"
+
+#. placeholder {0}: server.tools.length
+#: src/features/settings/integrations/mcp-settings.tsx:227
+msgid "Tools ({0})"
+msgstr "Tools ({0})"
+
+#: src/features/conversation/usage-details.tsx:36
+msgid "Total tokens"
+msgstr "Total tokens"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:39
+msgid "Transport"
+msgstr "Transport"
+
+#: src/features/composer/commands/project-trust-dialog.tsx:74
+msgid "Trust folder"
+msgstr "Trust folder"
+
+#: src/i18n/error-message.ts:27
+msgid "Trust this project to add resources to it"
+msgstr "Trust this project to add resources to it"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:177
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:180
+msgid "Turn {previewTurn}"
+msgstr "Turn {previewTurn}"
+
+#: ../ui/src/components/turn-navigator/turn-navigator.tsx:136
+msgid "Turn {turn}"
+msgstr "Turn {turn}"
+
+#: src/features/conversation/turn-navigation/conversation-turn-navigator.tsx:32
+msgid "Turn bookmark could not be saved on this device."
+msgstr "Turn bookmark could not be saved on this device."
+
+#: ../ui/src/components/code-block/code-block.tsx:84
+#: src/features/right-panel/file-editor/file-toolbar.tsx:122
+msgid "Turn off word wrap"
+msgstr "Turn off word wrap"
+
+#: ../ui/src/components/code-block/code-block.tsx:84
+#: src/features/right-panel/file-editor/file-toolbar.tsx:122
+msgid "Turn on word wrap"
+msgstr "Turn on word wrap"
+
+#: src/features/right-panel/browser/operation-labels.ts:17
+msgid "Typing on the page"
+msgstr "Typing on the page"
+
+#: src/features/remote/remote-host-dialog.tsx:82
+msgid "Unable to pair this host."
+msgstr "Unable to pair this host."
+
+#: src/features/remote/remote-host-dialog.tsx:63
+msgid "Unable to save the remote host."
+msgstr "Unable to save the remote host."
+
+#: src/features/settings/archived/archived-chat-row.tsx:28
+#: src/features/threads/unarchive-thread-button.tsx:27
+msgid "Unarchive"
+msgstr "Unarchive"
+
+#. placeholder {0}: thread.title
+#: src/features/settings/archived/archived-chat-row.tsx:24
+#: src/features/threads/unarchive-thread-button.tsx:23
+msgid "Unarchive: {0}"
+msgstr "Unarchive: {0}"
+
+#: src/features/conversation/usage-details.tsx:37
+msgid "Uncached input"
+msgstr "Uncached input"
+
+#: src/features/right-panel/terminal/use-terminal.ts:83
+msgid "Unknown"
+msgstr "Unknown"
+
+#: src/features/right-panel/browser/spaces/browser-workspace-controls.tsx:40
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:76
+msgid "Unknown chat"
+msgstr "Unknown chat"
+
+#: src/features/right-panel/terminal/use-terminal.ts:72
+#: src/i18n/error-message.ts:117
+msgid "Unknown error"
+msgstr "Unknown error"
+
+#: src/features/right-panel/browser/spaces/live-spaces.tsx:68
+msgid "Unknown project"
+msgstr "Unknown project"
+
+#: src/i18n/error-message.ts:103
+msgid "Unknown request method"
+msgstr "Unknown request method"
+
+#: src/features/projects/project-actions-menu.tsx:43
+#: src/features/sidebar/thread-quick-actions.tsx:18
+#: src/features/threads/thread-actions-menu.tsx:135
+msgid "Unpin"
+msgstr "Unpin"
+
+#: src/features/sidebar/activity/activity-thread-row.tsx:17
+#: src/features/sidebar/thread-item.tsx:45
+msgid "Unread"
+msgstr "Unread"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:157
+#: src/features/right-panel/tabs/tab-item.tsx:108
+msgid "Unsaved changes"
+msgstr "Unsaved changes"
+
+#: src/features/settings/integrations/mcp-settings.tsx:24
+#: ../ui/src/components/markdown/unverified-image.tsx:30
+msgid "Unverified image"
+msgstr "Unverified image"
+
+#: src/features/projects/browse-project-folders.tsx:77
+msgid "Up"
+msgstr "Up"
+
+#: src/features/remote/pair-phone-dialog.tsx:88
+msgid "Update the relay to enable phone pairing from settings."
+msgstr "Update the relay to enable phone pairing from settings."
+
+#: src/features/remote/paired-devices-dialog.tsx:63
+msgid "Update the relay to manage paired devices."
+msgstr "Update the relay to manage paired devices."
+
+#: src/features/settings/integrations/skill-settings.tsx:168
+msgid "Updating…"
+msgstr "Updating…"
+
+#: src/features/right-panel/browser/operation-labels.ts:25
+msgid "Uploading files"
+msgstr "Uploading files"
+
+#: src/features/conversation/agent-message-actions.tsx:59
+msgid "Usage"
+msgstr "Usage"
+
+#: src/features/settings/model-providers/add-provider-form.tsx:50
+msgid "Use an API key"
+msgstr "Use an API key"
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:227
+msgid "Use each model’s protocol"
+msgstr "Use each model’s protocol"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:149
+msgid "Use letters, numbers, hyphens, or underscores."
+msgstr "Use letters, numbers, hyphens, or underscores."
+
+#: src/features/settings/model-providers/custom-provider-form.tsx:125
+msgid "Use lowercase letters, numbers, and hyphens for the provider ID."
+msgstr "Use lowercase letters, numbers, and hyphens for the provider ID."
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:150
+msgid "Use lowercase letters, numbers, and single hyphens."
+msgstr "Use lowercase letters, numbers, and single hyphens."
+
+#: src/features/settings/model-providers/provider-authentication.tsx:305
+msgid "Use Pi on this computer to sign in with this method."
+msgstr "Use Pi on this computer to sign in with this method."
+
+#: src/features/shortcuts/shortcuts-panel.tsx:29
+msgid "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
+msgstr "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
+
+#: src/i18n/error-message.ts:89
+msgid "Use wss:// for a public relay. Local testing can use ws://."
+msgstr "Use wss:// for a public relay. Local testing can use ws://."
+
+#: src/features/conversation/conversation-usage.tsx:61
+msgid "Used / limit"
+msgstr "Used / limit"
+
+#: src/features/conversation/session-tree/branch-options.tsx:109
+#: src/features/settings/integrations/mcp-settings.tsx:153
+#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/settings/integrations/skill-settings.tsx:176
+#: src/features/settings/integrations/skill-settings.tsx:229
+msgid "User"
+msgstr "User"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:128
+msgid "User (all projects)"
+msgstr "User (all projects)"
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:30
+msgid "User space"
+msgstr "User space"
+
+#: src/features/right-panel/browser/operation-labels.ts:29
+msgid "Using the mouse"
+msgstr "Using the mouse"
+
+#: src/features/composer/models.ts:13
+msgid "Very high"
+msgstr "Very high"
+
+#: src/features/settings/data-cleanup.tsx:62
+msgid "View archive"
+msgstr "View archive"
+
+#: src/features/conversation/tool-row.tsx:56
+msgid "View changes in split view"
+msgstr "View changes in split view"
+
+#. placeholder {0}: server.name
+#. placeholder {0}: skill.name
+#: src/features/settings/integrations/mcp-settings.tsx:208
+#: src/features/settings/integrations/skill-settings.tsx:147
+msgid "View details for {0}"
+msgstr "View details for {0}"
+
+#: src/features/conversation/tool-row.tsx:56
+msgid "View file in split view"
+msgstr "View file in split view"
+
+#: src/features/conversation/run-lifecycle-status.tsx:36
+msgid "Waiting for a response…"
+msgstr "Waiting for a response…"
+
+#: src/features/settings/model-providers/provider-authentication.tsx:373
+msgid "Waiting for authorization…"
+msgstr "Waiting for authorization…"
+
+#: src/features/remote/pair-phone-dialog.tsx:87
+msgid "Waiting for this computer to connect to the relay."
+msgstr "Waiting for this computer to connect to the relay."
+
+#: src/features/right-panel/browser/spaces/browser-space-card.tsx:27
+msgid "Waiting for your input"
+msgstr "Waiting for your input"
+
+#: src/features/right-panel/browser/operation-labels.ts:30
+msgid "Waiting on the page"
+msgstr "Waiting on the page"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:31
+#: src/features/settings/model-providers/radius-search.tsx:28
+msgid "Web search"
+msgstr "Web search"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:35
+msgid "Website"
+msgstr "Website"
+
+#: ../ui/src/components/website-preview-card/website-preview-card.tsx:16
+msgid "Website preview"
+msgstr "Website preview"
+
+#: src/features/remote/relay-setup-form.tsx:58
+#: src/features/remote/remote-host-dialog.tsx:118
+msgid "WebSocket relay URL"
+msgstr "WebSocket relay URL"
+
+#. placeholder {0}: project.name
+#: src/features/home/home-hero.tsx:22
+msgid "What would you like us to build in <0><1>{0}</1></0>?"
+msgstr "What would you like us to build in <0><1>{0}</1></0>?"
+
+#: src/features/home/home-hero.tsx:34
+msgid "What would you like us to build?"
+msgstr "What would you like us to build?"
+
+#: src/features/settings/preference-panels.tsx:38
+msgid "When off, press ⌘/Ctrl + Enter to send or Enter for a new line"
+msgstr "When off, press ⌘/Ctrl + Enter to send or Enter for a new line"
+
+#: src/features/settings/integrations/add-integration-dialog.tsx:163
+msgid "When should Pi use this skill?"
+msgstr "When should Pi use this skill?"
+
+#: src/features/settings/archived/archived-chats-panel.tsx:27
+#: src/features/settings/archived/use-archived-groups.ts:32
+#: src/features/threads/move-thread-dialog.tsx:52
+#: src/features/threads/search-dialog.tsx:114
+msgid "Without a project"
+msgstr "Without a project"
+
+#: src/features/composer/composer-utility-rail.tsx:108
+msgid "Work outside a project"
+msgstr "Work outside a project"
+
+#: src/features/right-panel/file-editor/file-workspace.tsx:150
+msgid "Workspace files"
+msgstr "Workspace files"
+
+#: src/features/conversation/activity-summary.ts:10
+#: src/features/conversation/tool-row.tsx:112
+msgid "Writing"
+msgstr "Writing"
+
+#: src/features/conversation/activity-summary.ts:10
+#: src/features/conversation/tool-row.tsx:112
+msgid "Wrote"
+msgstr "Wrote"
+
+#: src/features/conversation/format-time.ts:16
+#: src/features/sidebar/activity/activity-sidebar.tsx:81
+msgid "Yesterday"
+msgstr "Yesterday"
+
+#: src/features/right-panel/browser/agent-control-bar.tsx:63
+msgid "You control the browser"
+msgstr "You control the browser"
+
+#: src/features/conversation/turn-header.tsx:54
+msgid "You stopped after {seconds, plural, one {# second} other {# seconds}}"
+msgstr "You stopped after {seconds, plural, one {# second} other {# seconds}}"
+
+#: src/features/settings/notification-settings.tsx:37
+msgid "You'll be asked for permission when you turn this on"
+msgstr "You'll be asked for permission when you turn this on"
+
+#: src/features/settings/model-providers/radius-search-check.tsx:25
+msgid "Your account does not have permission to view this setting."
+msgstr "Your account does not have permission to view this setting."
+
+#. placeholder {0}: file ?? ""
+#: src/features/right-panel/file-editor/discard-file-dialog.tsx:25
+msgid "Your edits to {0} will be lost."
+msgstr "Your edits to {0} will be lost."
+
+#: src/features/settings/model-providers/radius-search-check.tsx:20
+msgid "Your organization has web search turned off. An owner or admin can enable it in Radius."
+msgstr "Your organization has web search turned off. An owner or admin can enable it in Radius."
+
+msgid "Direct tools"
+msgstr "Direct tools"
+
+msgid "CodeMode scripts"
+msgstr "CodeMode scripts"
+
+msgid "Discover on demand"
+msgstr "Discover on demand"
+
+msgid "Hidden tools"
+msgstr "Hidden tools"
+
+msgid "Tool exposure"
+msgstr "Tool exposure"
+
+msgid "CodeMode is off"
+msgstr "CodeMode is off"
+
+msgid "Enable CodeMode in plugin settings to use this server."
+msgstr "Enable CodeMode in plugin settings to use this server."

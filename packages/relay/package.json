@@ -1,0 +1,28 @@
+{
+  "name": "@pi-desktop/relay",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/main.js",
+    "pair": "node dist/pair.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@pi-desktop/protocol": "workspace:*",
+    "ws": "catalog:",
+    "@pi-desktop/platform": "workspace:*",
+    "qrcode": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/ws": "catalog:",
+    "typescript": "catalog:",
+    "@types/qrcode": "catalog:"
+  }
+}

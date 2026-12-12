@@ -1,0 +1,36 @@
+{
+  "name": "@pi-desktop/ui-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspress dev --host 127.0.0.1",
+    "build": "rspress build",
+    "preview": "rspress preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lingui/core": "catalog:",
+    "@lingui/react": "catalog:",
+    "@pi-desktop/protocol": "workspace:*",
+    "@pi-desktop/ui": "workspace:*",
+    "@pi-desktop/web": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@lingui/babel-plugin-lingui-macro": "catalog:",
+    "@lingui/conf": "catalog:",
+    "@lingui/loader": "catalog:",
+    "@rsbuild/plugin-babel": "^1.1.0",
+    "@rspress/core": "^2.1.4",
+    "@rspress/plugin-preview": "^2.1.0",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

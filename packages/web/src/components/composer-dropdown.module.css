@@ -1,0 +1,134 @@
+@layer components {
+  .composerDropdownLabel {
+    --composer-dropdown-label-color: var(--color-text);
+    display: contents;
+    &[data-composer-dropdown-foreground="secondary"] {
+      --composer-dropdown-label-color: var(--color-text-secondary);
+    }
+    &[data-composer-dropdown-foreground="tertiary"] {
+      --composer-dropdown-label-color: var(--color-text-tertiary);
+    }
+    &[data-composer-dropdown-foreground="warning"] {
+      --composer-dropdown-label-color: var(--color-text-warning);
+    }
+  }
+  .composerDropdownLabelIcon {
+    width: calc(var(--spacing) * 4);
+    height: calc(var(--spacing) * 4);
+    color: var(--composer-dropdown-label-color);
+    flex-shrink: 0;
+    justify-content: center;
+    align-self: center;
+    align-items: center;
+    line-height: 1;
+    display: flex;
+    &[data-composer-dropdown-icon="surface"] {
+      width: auto;
+      height: auto;
+    }
+    &:not([data-composer-dropdown-icon="surface"]) svg {
+      width: calc(var(--spacing) * 4);
+      height: calc(var(--spacing) * 4);
+      color: currentcolor;
+      display: block;
+    }
+  }
+  .composerDropdownLabelText {
+    align-items: center;
+    gap: var(--spacing);
+    text-align: start;
+    min-width: 0px;
+    display: inline-flex;
+    .composerDropdownLabel:not([data-composer-dropdown-has-category]) & {
+      display: contents;
+    }
+  }
+  .composerDropdownLabelValue {
+    --composer-dropdown-label-value-color: var(--composer-dropdown-label-color);
+    min-width: 0px;
+    color: var(--composer-dropdown-label-value-color);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+    overflow: hidden;
+    & svg {
+      width: calc(var(--spacing) * 4);
+      max-width: calc(var(--spacing) * 4);
+      height: calc(var(--spacing) * 4);
+      max-height: calc(var(--spacing) * 4);
+      color: currentcolor;
+    }
+    [data-composer-dropdown-viewport="expanded"] & {
+      text-overflow: clip;
+      max-width: none;
+      overflow: visible;
+    }
+    :is([data-composer-placement="home"], [data-composer-utility-rail]) & {
+      --composer-dropdown-label-value-color: var(--color-text-tertiary);
+      text-overflow: clip;
+    }
+    :is([data-composer-placement="home"], [data-composer-utility-rail])
+      .composerDropdownLabel:not([data-composer-dropdown-has-category])
+      &,
+    :is([data-composer-placement="home"], [data-composer-utility-rail]) button:enabled:hover &,
+    :is([data-composer-placement="home"], [data-composer-utility-rail]) button:enabled[data-state="open"] & {
+      --composer-dropdown-label-value-color: var(--color-text);
+    }
+  }
+  .composerDropdownLabelValueContent {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0px;
+    max-width: 100%;
+    display: block;
+    overflow: hidden;
+    [data-composer-dropdown-foreground="secondary"] &,
+    [data-composer-dropdown-foreground="tertiary"] &,
+    [data-composer-dropdown-foreground="warning"] & {
+      color: var(--composer-dropdown-label-color);
+    }
+    :is([data-composer-placement="home"], [data-composer-utility-rail]) & {
+      text-overflow: clip;
+    }
+    :is([data-composer-placement="home"], [data-composer-utility-rail])
+      .composerDropdownLabel:not([data-composer-dropdown-viewport="expanded"])
+      &[data-composer-dropdown-overflowing] {
+      mask-image: linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 1rem), rgba(0, 0, 0, 0));
+    }
+    [data-composer-dropdown-viewport="expanded"] & {
+      text-overflow: clip;
+      max-width: none;
+      overflow: visible;
+    }
+  }
+  .composerDropdownLabelChevron {
+    color: var(--composer-dropdown-label-color);
+    [data-floating-composer-options] & {
+      color: var(--color-text-tertiary);
+    }
+    :is([data-composer-placement="home"], [data-composer-utility-rail]) & {
+      display: none;
+    }
+  }
+  .composerDropdownLabel[data-composer-dropdown-presentation="menu"] {
+    & .composerDropdownLabelText {
+      gap: calc(var(--spacing) * 4);
+      flex: 1 1 0%;
+      display: inline-flex;
+    }
+    & .composerDropdownLabelValue {
+      --composer-dropdown-label-value-color: var(--color-text-secondary);
+      margin-inline-start: auto;
+    }
+  }
+  .composerFooterDropdown {
+    align-items: center;
+    min-width: 0px;
+    :is([data-composer-placement="home"], [data-composer-utility-rail]) & {
+      --h-token-button-composer-gap: calc(var(--spacing) * 1.5);
+      max-width: calc(var(--spacing) * 56);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+  }
+}

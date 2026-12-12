@@ -1,0 +1,115 @@
+.example {
+  min-width: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.exampleBody {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 26px);
+}
+
+.exampleTitle {
+  margin: 0;
+  padding: 11px 24px;
+  border-top: 1px solid var(--color-border-subtle);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 550;
+}
+
+.iconControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.iconControls > div:first-child {
+  width: min(100%, 346px);
+}
+
+.iconFilters {
+  display: flex;
+  gap: 4px;
+}
+
+.iconSummary {
+  display: flex;
+  min-height: 22px;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 20px 10px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.iconSummary [role="status"] {
+  color: var(--rp-c-brand);
+}
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 138px), 1fr));
+  gap: 10px;
+}
+
+.iconGrid .iconCard {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 96px;
+  align-content: center;
+  justify-items: center;
+  gap: 11px;
+  padding: 12px 8px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-emphasis);
+}
+
+.iconGrid .iconCard:hover {
+  border-color: color-mix(in oklab, var(--rp-c-brand) 42%, var(--color-border));
+  color: var(--rp-c-brand);
+}
+
+.iconName {
+  max-width: 100%;
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
+  white-space: normal;
+}
+
+.iconCard .iconArt {
+  width: 25px;
+  height: 25px;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 110px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,114 @@
+.dialog {
+  container: settings / inline-size;
+  width: min(calc(92dvw / var(--pi-window-zoom, 1)), 65rem);
+  height: min(calc(88dvh / var(--pi-window-zoom, 1)), 44rem);
+  max-width: calc(100dvw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  border: var(--border-width-hairline) solid var(--color-border);
+}
+
+.layout {
+  --settings-pane-padding: clamp(1.25rem, 4cqi, 2rem);
+  display: grid;
+  grid-template-columns: 13.75rem minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  border-inline-end: var(--border-width-hairline) solid var(--color-border);
+  background-color: var(--app-shell-page-window-fill, var(--color-surface));
+  background-image: linear-gradient(
+    var(--app-shell-sidebar-docked-background),
+    var(--app-shell-sidebar-docked-background)
+  );
+}
+
+.sidebarHeader {
+  display: grid;
+  flex: none;
+  gap: 0.75rem;
+  padding: 1rem 0.75rem 0.625rem;
+}
+
+.search {
+  height: 2rem;
+  border-color: var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.search:focus-within {
+  border-color: var(--color-ring);
+}
+
+.navigation {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.875rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 0.75rem 1rem;
+}
+
+.paneHeader {
+  flex: none;
+  padding: 1rem var(--settings-pane-padding) 0.75rem;
+  border-block-end: var(--border-width-hairline) solid var(--color-border);
+}
+
+.paneBody {
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+  padding: 1.25rem var(--settings-pane-padding) 1.5rem;
+}
+
+.column {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+@container settings (width < 42rem) {
+  .layout {
+    --settings-pane-padding: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    border-inline-end: none;
+    border-block-end: var(--border-width-hairline) solid var(--color-border);
+  }
+
+  .navigation {
+    flex-direction: row;
+    gap: 0.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block-end: 0.625rem;
+  }
+
+  .navGroup {
+    display: flex;
+    flex: none;
+  }
+
+  .navGroup > ul {
+    flex-direction: row;
+  }
+
+  .groupTitle {
+    display: none;
+  }
+
+  .paneHeader,
+  .paneBody {
+    padding-block: 1rem;
+  }
+}

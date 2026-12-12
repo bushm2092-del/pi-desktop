@@ -1,0 +1,17 @@
+/* 设置页开关控件的颜色令牌。 */
+@layer theme {
+  :where(:root),
+  :where([data-theme]) {
+    --switch-track-color: light-dark(var(--gray-150), var(--gray-400));
+    --switch-thumb-color: var(--white);
+  }
+  :where(:root, [data-theme]) {
+    --switch-track-color: var(--color-text);
+    --switch-thumb-color: var(--white);
+  }
+  @supports (color: color-mix(in lab, red, red)) {
+    :where(:root, [data-theme]) {
+      --switch-track-color: color-mix(in oklab, var(--color-text) 10%, transparent);
+    }
+  }
+}

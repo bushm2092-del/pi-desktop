@@ -1,0 +1,5 @@
+@layer components {
+  .fallbackDragRegion:has(~ [data-app-shell-titlebar], ~ * [data-app-shell-titlebar]) {
+    display: none;
+  }
+}

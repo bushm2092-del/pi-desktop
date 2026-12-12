@@ -1,0 +1,59 @@
+/* Adapted from DSH FilesBody.module.css and OpenTargetButton.module.css. See dsh/LICENSE. */
+.page,
+.fileListTheme {
+  --dsw-alias-label-primary: var(--color-text);
+  --dsw-alias-label-secondary: var(--color-text-secondary);
+  --dsw-alias-label-tertiary: var(--color-text-tertiary);
+  --dsw-alias-interactive-bg-hover: var(--color-background-secondary-ghost-hover);
+  --dsw-alias-interactive-bg-active: var(--color-background-secondary-soft-hover);
+  --dsw-alias-state-business-primary: var(--color-ring);
+  --dsw-alias-border-l3: var(--color-border);
+  --dsw-alias-border-l4: var(--color-border);
+  --dsw-radius-sm: 6px;
+  --dsw-radius-md: 10px;
+  color: var(--dsw-alias-label-primary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.page {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  background: var(--color-surface);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 6px 0 12px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l3);
+}
+
+.path {
+  margin-inline-end: 12px;
+}
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-inline-end: 2px;
+  padding: 8px 0 8px 4px;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.body::-webkit-scrollbar-track {
+  margin: 2px;
+}
+
+.header button:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -2px;
+}

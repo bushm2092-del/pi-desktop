@@ -1,0 +1,36 @@
+.actions {
+  margin-inline-start: var(--spacing);
+}
+
+.row:is(
+  [data-selected],
+  :hover,
+  :has(:focus-visible),
+  :has([data-thread-actions-trigger][data-state="open"])
+) {
+  background-color: var(--color-background-secondary-ghost-hover);
+}
+
+@media (hover: hover) {
+  .actions {
+    width: 0;
+    margin-inline-start: 0;
+    overflow: clip;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .row:is(:hover, :has(:focus-visible), :has([data-thread-actions-trigger][data-state="open"])) {
+    .actions {
+      width: auto;
+      margin-inline-start: var(--spacing);
+      overflow: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .status {
+      display: none;
+    }
+  }
+}

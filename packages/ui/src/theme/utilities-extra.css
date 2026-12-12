@@ -1,0 +1,10 @@
+/* 无法写成 @utility 的特殊选择器（如带不透明度的写法），放在 Tailwind 工具类之前。 */
+@layer utilities {
+  .border-border\/80 {
+    border-color: var(--color-border);
+  }
+  .bg-surface-secondary,
+  .bg-surface-secondary\/15 {
+    background-color: var(--color-surface-secondary);
+  }
+}

@@ -1,0 +1,18 @@
+# Menu 菜单
+
+展示操作项、快捷键、分组和子菜单。
+
+## 示例
+
+```tsx file="./_menu.tsx" preview
+```
+
+## 导入方式
+
+```tsx
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@pi-desktop/ui/components/menu";
+```
+
+## 右键菜单
+
+`ContextMenu` 复用 `Menu` 的行、面板、分隔线和主题令牌。将现有控件包在 `ContextMenuTrigger asChild` 中，保留它原有的点击行为，再用 `ContextMenuItem` 和 `ContextMenuSub` 声明右键操作。可在 [Markdown 富文本](/components/markdown) 的文件链接上体验。

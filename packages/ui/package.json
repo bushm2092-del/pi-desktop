@@ -1,0 +1,51 @@
+{
+  "name": "@pi-desktop/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./components/*": "./src/components/*/*.tsx",
+    "./lib/*": "./src/lib/*.ts",
+    "./theme.css": "./src/theme/index.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "dependencies": {
+    "@lingui/core": "catalog:",
+    "@lingui/react": "catalog:",
+    "@mermaid-js/layout-elk": "catalog:",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "catalog:",
+    "cn": "^0.5.2",
+    "katex": "catalog:",
+    "lucide-react": "catalog:",
+    "mdast-util-gfm-autolink-literal": "catalog:",
+    "mdast-util-gfm-strikethrough": "catalog:",
+    "mdast-util-gfm-table": "catalog:",
+    "mdast-util-gfm-task-list-item": "catalog:",
+    "mermaid": "catalog:",
+    "micromark-extension-gfm-autolink-literal": "catalog:",
+    "micromark-extension-gfm-strikethrough": "catalog:",
+    "micromark-extension-gfm-table": "catalog:",
+    "micromark-extension-gfm-task-list-item": "catalog:",
+    "pptx-react-viewer": "catalog:",
+    "radix-ui": "^1.8.1",
+    "streamdown": "catalog:",
+    "rehype-highlight": "catalog:",
+    "rehype-katex": "catalog:",
+    "rehype-raw": "catalog:",
+    "rehype-sanitize": "catalog:",
+    "remark-math": "catalog:",
+    "sonner": "catalog:",
+    "tailwind-merge": "catalog:"
+  }
+}

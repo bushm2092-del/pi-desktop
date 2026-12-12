@@ -1,0 +1,16 @@
+# Popover 浮层
+
+与菜单同款外观的浮层，可放单选项、滑块等非菜单内容。默认以触发器定位；受控浮层可用 `PopoverAnchor` 定位至独立元素，例如幻灯片的选区。
+
+## 示例
+
+```tsx file="./_popover.tsx" preview
+```
+
+默认浮层复用菜单外观。`PopoverContent variant="bare"` 保留定位和焦点管理，不带菜单的内边距、描边或背景，适合轮次摘要这样由内层卡片提供外观的浮层。
+
+## 导入方式
+
+```tsx
+import { Popover, PopoverAnchor, PopoverContent, PopoverLabel, PopoverOption, PopoverTrigger } from "@pi-desktop/ui/components/popover";
+```

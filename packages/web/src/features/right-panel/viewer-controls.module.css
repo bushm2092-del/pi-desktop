@@ -1,0 +1,85 @@
+@layer components {
+  .divider {
+    height: calc(var(--spacing, 0.25rem) * 4);
+    background-color: var(--color-border);
+    flex-shrink: 0;
+    width: 1px;
+    margin-inline: calc(var(--spacing, 0.25rem) * 0.5);
+  }
+  .joined .divider {
+    margin-inline: var(--spacing, 0.25rem);
+  }
+  .inputSurface {
+    isolation: isolate;
+    position: relative;
+  }
+  .inputSurface::after {
+    pointer-events: none;
+    z-index: -10;
+    content: "";
+    border-radius: var(--radius-full, 9999px);
+    position: absolute;
+    inset: 0;
+  }
+  .inputSurface:focus-within::after,
+  .inputSurface:hover::after {
+    background-color: var(--color-background-secondary-ghost-hover);
+  }
+}
+@layer components {
+  .controlSurface {
+    --tw-backdrop-blur: blur(var(--blur-xl, 24px));
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,)
+      var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,)
+      var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .controlSurface {
+    background: linear-gradient(
+      var(--color-background-viewer-control),
+      var(--color-background-viewer-control)
+    );
+    box-shadow: var(--shadow-viewer-surface);
+  }
+  .controlSurface:where([data-theme="dark"]) {
+    box-shadow:
+      0 0 0 var(--border-width-hairline) var(--color-border),
+      var(--shadow-xl-spread);
+  }
+  @container style(--theme-variant: dark) {
+    .controlSurface:where(:not([data-theme])) {
+      box-shadow:
+        0 0 0 var(--border-width-hairline) var(--color-border),
+        var(--shadow-xl-spread);
+    }
+  }
+  .capsule {
+    padding: calc(var(--spacing, 0.25rem) * 0.5);
+  }
+  .capsule {
+    height: var(--viewer-control-height, calc(var(--spacing) * 9));
+  }
+  :is([data-viewer-density="compact"] .capsule) {
+    height: calc(var(--spacing, 0.25rem) * 8);
+  }
+  [data-viewer-density="compact"] .capsule {
+    --viewer-control-height: calc(var(--spacing) * 8);
+  }
+  .capsule:not(.group, .inputSurface)
+    > :nth-child(
+      1 of :not([aria-hidden="true"], [data-viewer-header-collapsed], [hidden], :global(.sr-only))
+    ):nth-last-child(
+      1 of :not([aria-hidden="true"], [data-viewer-header-collapsed], [hidden], :global(.sr-only))
+    ):is(button),
+  .capsule:not(.group, .inputSurface)
+    > :nth-child(
+      1 of :not([aria-hidden="true"], [data-viewer-header-collapsed], [hidden], :global(.sr-only))
+    ):nth-last-child(
+      1 of :not([aria-hidden="true"], [data-viewer-header-collapsed], [hidden], :global(.sr-only))
+    )
+    > button:only-child {
+    margin: calc(var(--spacing, 0.25rem) * -0.5);
+    border-radius: var(--radius-full, 9999px);
+    min-height: var(--viewer-control-height, calc(var(--spacing) * 9));
+    min-width: var(--viewer-control-height, calc(var(--spacing) * 9));
+  }
+}

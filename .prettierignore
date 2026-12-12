@@ -1,0 +1,9 @@
+node_modules
+dist
+release
+pnpm-lock.yaml
+*.tsbuildinfo
+packages/ui/src/theme/assets
+packages/ui-docs/.rspress
+AGENTS.md
+docs

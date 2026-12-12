@@ -1,0 +1,118 @@
+import { i18n, type MessageDescriptor } from "@lingui/core";
+import { msg, t } from "@lingui/core/macro";
+import { RpcRequestError } from "@pi-desktop/client";
+import {
+  ApplicationError,
+  applicationErrorDataSchema,
+  BusinessErrorCode,
+  JsonRpcErrorCode,
+  type ApplicationIssue,
+} from "@pi-desktop/protocol";
+
+const applicationMessages = {
+  threadNotFound: msg`Chat not found`,
+  conversationWorkspaceUnavailable: msg`Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config.`,
+  messageNotFound: msg`The message no longer exists`,
+  turnPromptNotFound: msg`Could not find the user message for this turn`,
+  nothingToExport: msg`There are no messages to export`,
+  addressUnreachable: msg`Could not reach this address`,
+  terminalLimit: msg`Terminal limit reached. Close a terminal before opening another.`,
+  terminalStartFailed: msg`Could not start the terminal`,
+  terminalNotFound: msg`The terminal does not exist or has exited`,
+  terminalDirectoryMissing: msg`The terminal working directory does not exist`,
+  skillNotFound: msg`The skill is missing or the project is not trusted`,
+  skillAlreadyExists: msg`A skill with this name already exists`,
+  skillSaveFailed: msg`Could not save the skill`,
+  projectContextMissing: msg`Project context is missing`,
+  projectResourceUntrusted: msg`Trust this project to add resources to it`,
+  mcpServerNotFound: msg`MCP server configuration not found`,
+  mcpServerAlreadyExists: msg`An MCP server with this name already exists`,
+  mcpConfigSaveFailed: msg`Could not save Pi's MCP configuration`,
+  fileOutsideProject: msg`Only files inside the project can be opened`,
+  fileUnavailable: msg`The file does not exist or cannot be accessed`,
+  fileReferenceType: msg`Choose a regular file or folder in the project`,
+  directoryUnreadable: msg`Could not read this directory`,
+  fileUnreadable: msg`The file does not exist or cannot be read`,
+  filePreviewType: msg`Only regular files can be previewed`,
+  filePreviewBinary: msg`This file does not support text preview`,
+  presentationTooLarge: msg`This presentation is too large to preview`,
+  filePreviewImageTooLarge: msg`This image is too large to preview`,
+  fileChanged: msg`This file changed on disk. Copy your edits before reloading the file.`,
+  fileSaveFailed: msg`Could not save this file`,
+  fileEditUnsupported: msg`This file does not support text editing`,
+  fileEditTooLarge: msg`This file is too large to edit here`,
+  projectNotFound: msg`Project not found`,
+  projectDirectoryInUse: msg`This folder is already a project`,
+  projectDirectoryNotAbsolute: msg`Enter an absolute path to a local folder`,
+  projectDirectoryUnavailable: msg`The folder does not exist or cannot be accessed`,
+  modelsConfigInvalid: msg`Pi's models.json could not be loaded or edited. Check the file in Pi.`,
+  modelsConfigChanged: msg`Pi's models.json changed. Reopen the provider settings and try again.`,
+  modelsConfigSaveFailed: msg`Could not save Pi's models.json`,
+  modelProviderExists: msg`This provider ID already exists`,
+  modelProviderReadOnly: msg`Edit this provider in Pi`,
+  modelDiscoveryFailed: msg`Could not fetch models. Check the API address and protocol, or add models manually.`,
+  modelDiscoveryUnauthorized: msg`The endpoint rejected the model list request. Check the API key.`,
+  modelAuthUnavailable: msg`This sign-in method is unavailable`,
+  modelAuthInProgress: msg`A sign-in is already in progress for this provider`,
+  modelAuthStepChanged: msg`The sign-in step has changed`,
+  modelAuthLogoutFailed: msg`Could not remove the credential from Pi`,
+  modelAuthSaveFailed: msg`Could not save the API key in Pi`,
+  selectedModelUnavailable: msg`The selected model is unavailable. Check Pi's model and authentication settings.`,
+  unsupportedThinkingLevel: msg`Choose a reasoning level supported by the selected model`,
+  modelDefaultsSaveFailed: msg`Could not save Pi's default model or reasoning effort`,
+  runInProgress: msg`The previous reply is still generating`,
+  chatGenerationEnded: msg`Generation ended. Send the message again.`,
+  nothingToResend: msg`The original message has nothing to resend`,
+  compactionFailed: msg`Could not compact this chat`,
+  threadArchived: msg`This chat is archived`,
+  skillDisabled: msg`This skill is disabled. Enable it in Settings to use it.`,
+  projectRequired: msg`Choose a project first`,
+  fileReferenceProjectChanged: msg`The chat moved to another project. Select the file references again.`,
+  noModelAvailable: msg`No models are available. Configure a model and credentials in Pi.`,
+  modelDoesNotSupportImages: msg`This model does not support images. Choose another model to send them.`,
+  threadProjectChanged: msg`This chat's project has changed`,
+  invalidWorkspaceCredentials: msg`The connection credentials are invalid. Reopen Pi Desktop.`,
+  desktopWindowRequired: msg`This action requires a local desktop window`,
+  requestTooLarge: msg`The request is too large. Shorten the text or remove some images.`,
+  connectionClosed: msg`The connection was closed`,
+  localConnectionUnconfigured: msg`The page has no local backend connection configured`,
+  backendInitializeFailed: msg`Could not initialize the backend`,
+  localDisconnected: msg`The connection to the local backend was lost`,
+  remoteDisconnected: msg`The connection to the remote host was lost`,
+  remotePairingInvalid: msg`This device is no longer paired. Pair it again to connect.`,
+  localConnectionTimeout: msg`The connection to the local backend timed out`,
+  remoteConnectionTimeout: msg`The connection to the remote host timed out`,
+  requestTimeout: msg`The backend request timed out`,
+  invalidBackendResponse: msg`The backend returned an invalid response`,
+  invalidPairingCode: msg`Enter a valid pairing code`,
+  invalidRelayAddress: msg`Enter a WebSocket relay URL without credentials or query parameters`,
+  insecureRelayAddress: msg`Use wss:// for a public relay. Local testing can use ws://.`,
+  relayConnectionTimeout: msg`The relay connection timed out`,
+  invalidPairingResponse: msg`The pairing response was invalid`,
+  relayEnrollmentRejected: msg`The relay rejected the connection from this computer.`,
+  relayConfigurationInProgress: msg`Another relay connection attempt is already in progress`,
+  relayUnavailable: msg`Could not connect to the WebSocket relay`,
+  pairingClosed: msg`The pairing connection was closed`,
+  nativeFileOperationFailed: msg`Could not complete the local file operation`,
+  desktopUnresponsive: msg`The desktop window did not respond`,
+} satisfies Record<ApplicationIssue, MessageDescriptor>;
+
+const rpcMessages: Partial<Record<number, MessageDescriptor>> = {
+  [JsonRpcErrorCode.ParseError]: msg`Could not parse the request`,
+  [JsonRpcErrorCode.InvalidRequest]: msg`Invalid request`,
+  [JsonRpcErrorCode.MethodNotFound]: msg`Unknown request method`,
+  [JsonRpcErrorCode.InvalidParams]: msg`Invalid request parameters`,
+  [JsonRpcErrorCode.InternalError]: msg`Internal server error`,
+  [BusinessErrorCode.Unauthorized]: msg`The connection is not authorized`,
+};
+
+export function errorMessage(error: Error): string {
+  if (error instanceof ApplicationError) return i18n._(applicationMessages[error.issue]);
+  if (error instanceof RpcRequestError) {
+    const detail = applicationErrorDataSchema.safeParse(error.error.data).data;
+    if (detail) return i18n._(applicationMessages[detail.issue]);
+    const message = rpcMessages[error.code];
+    if (message) return i18n._(message);
+  }
+  return error.message || t`Unknown error`;
+}

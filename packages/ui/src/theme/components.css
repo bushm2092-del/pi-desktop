@@ -1,0 +1,112 @@
+@layer components {
+  .heading-xl {
+    font-size: var(--font-heading-xl-size);
+    font-weight: var(--font-heading-xl-weight);
+    letter-spacing: var(--font-heading-xl-tracking);
+    line-height: var(--font-heading-xl-line-height);
+  }
+  .icon-xs {
+    width: var(--control-icon-size-xs);
+    height: var(--control-icon-size-xs);
+  }
+  @supports (animation-timeline: --scroll-fade) {
+    .horizontal-scroll-fade-mask {
+      mask: linear-gradient(
+        to right in oklch,
+        oklch(60% 0 0/0),
+        oklch(85% 0 0) var(--left-fade) calc(100% - var(--right-fade)),
+        oklch(60% 0 0/0)
+      );
+      animation-name: edge-fade-horizontal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self x);
+    }
+    .horizontal-scroll-fade-mask:dir(rtl) {
+      animation-direction: reverse;
+    }
+  }
+  @supports (animation-timeline: --scroll-fade) {
+    .vertical-scroll-fade-mask {
+      --edge-fade-fixed-top: initial;
+      animation-name: edge-fade;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self y);
+    }
+    .vertical-scroll-fade-mask {
+      mask: linear-gradient(
+        to bottom in oklch,
+        oklch(60% 0 0/0),
+        oklch(85% 0 0) var(--top-fade) calc(100% - var(--bottom-fade)),
+        oklch(60% 0 0/0)
+      );
+    }
+  }
+  .vertical-scroll-fade-mask-bottom {
+    mask: linear-gradient(to bottom, black calc(100% - var(--edge-fade-distance, 1rem)), transparent);
+  }
+  .icon-xs {
+    height: var(--icon-size, 16px);
+    width: var(--icon-size, 16px);
+  }
+  .heading-xl {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+  }
+  .heading-xl {
+    letter-spacing: inherit;
+  }
+  .heading-dialog {
+    font-size: var(--text-heading-md);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.36px;
+    line-height: 28px;
+  }
+}
+@layer components {
+  /* 拖拽排序：拖动项变淡，目标位置出现一条指示线。 */
+  .drag-reorder {
+    position: relative;
+  }
+  .drag-reorder[data-dragging] {
+    opacity: 0.4;
+  }
+  .drag-reorder[data-drop-position]::before {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    pointer-events: none;
+    border-radius: var(--radius-full);
+    background: var(--color-ring);
+  }
+  .drag-reorder[data-drop-axis="y"][data-drop-position]::before {
+    inset-inline: 0;
+    height: 2px;
+  }
+  .drag-reorder[data-drop-axis="y"][data-drop-position="before"]::before {
+    top: 0;
+  }
+  .drag-reorder[data-drop-axis="y"][data-drop-position="after"]::before {
+    bottom: 0;
+  }
+  .drag-reorder[data-drop-axis="x"][data-drop-position]::before {
+    inset-block: 4px;
+    width: 2px;
+  }
+  .drag-reorder[data-drop-axis="x"][data-drop-position="before"]::before {
+    inset-inline-start: 0;
+  }
+  .drag-reorder[data-drop-axis="x"][data-drop-position="after"]::before {
+    inset-inline-end: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drag-reorder {
+      transition: opacity 0.15s var(--ease-in-out);
+    }
+    .drag-reorder[data-drop-position]::before {
+      animation: drag-indicator-in 0.15s var(--ease-in-out);
+    }
+  }
+}

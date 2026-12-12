@@ -1,0 +1,12 @@
+[
+  {
+    "text": "组件",
+    "link": "/",
+    "activeMatch": "^/(?:$|components/)"
+  },
+  {
+    "text": "图标库",
+    "link": "/icons",
+    "activeMatch": "^/icons"
+  }
+]

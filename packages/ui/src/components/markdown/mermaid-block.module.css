@@ -1,0 +1,10 @@
+@layer components {
+  .mermaidBlock {
+    margin-block: calc(var(--markdown-space) * 2);
+  }
+}
+@layer components {
+  .mermaidBlock:has([data-mermaid-streaming]) {
+    margin-block: 0px;
+  }
+}

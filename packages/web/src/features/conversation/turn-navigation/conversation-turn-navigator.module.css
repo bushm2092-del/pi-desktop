@@ -1,0 +1,36 @@
+.railLayer {
+  /* Use the text column to measure the available room for an overlay at the panel edge. */
+  --thread-inline-padding: var(--thread-body-inline-padding, var(--padding-toolbar));
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.railLayer::before {
+  content: "";
+  order: 1;
+  inline-size: calc(100% - 2 * var(--thread-inline-padding));
+  max-inline-size: calc(var(--thread-content-max-width) - 2 * var(--thread-inline-padding));
+}
+
+.railLayer::after {
+  content: "";
+  order: 2;
+  flex: 1;
+}
+
+.railGutter {
+  position: relative;
+  flex: 1;
+  container: turn-gutter / inline-size;
+}
+
+.railPosition {
+  position: absolute;
+  inset: 0;
+}
+
+@container turn-gutter (width < 52px) {
+  .railPosition { display: none; }
+}

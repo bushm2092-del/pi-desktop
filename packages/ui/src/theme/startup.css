@@ -1,0 +1,27 @@
+/* Dependency CSS can load before app.css, so establish Tailwind's layer order here. */
+@layer properties, theme, base, components, utilities;
+
+:root {
+  --startup-background: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+:root:not([data-pi-window-type="electron"]),
+:root:not([data-pi-window-type="electron"]) body {
+  background: var(--startup-background);
+}
+
+body {
+  outline: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
