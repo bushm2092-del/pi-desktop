@@ -81,7 +81,7 @@ export async function exportSession(record: SessionRecord, format: ExportFormat)
             ? splitConversationQuotes(message.content)
             : { text: message.content, quotes: [] };
           return [
-            message.role === "user" ? "## 用户" : "## 助手",
+            message.role === "user" ? "## 用户" : message.role === "extension" ? "## 扩展" : "## 助手",
             ...quotes.map((quote) => [quote.title, ...quote.text.split(/\r?\n/u)].map((line) => `> ${line}`).join("\n")),
             text,
             ...(message.images ?? []).map(({ mimeType, data }) => `![图片](data:${mimeType};base64,${data})`),

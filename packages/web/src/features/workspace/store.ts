@@ -49,6 +49,7 @@ interface WorkspaceState extends WorkspaceNavigation {
   settingsOpen: boolean;
   settingsSection: SettingsSection;
   searchOpen: boolean;
+  resumeFrom?: string;
 
   startNewChat: (projectId?: string | null) => void;
   toggleSidebar: () => void;

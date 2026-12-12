@@ -40,9 +40,14 @@ msgstr "[与后端的连接已断开，终端已结束]"
 
 #. placeholder {0}: transportLabels[server.transport]
 #. placeholder {1}: server.tools.length
-#: src/features/settings/integrations/mcp-settings.tsx:256
+#: src/features/settings/integrations/mcp-settings.tsx:260
 msgid "{0} · {1, plural, one {# tool} other {# tools}}"
 msgstr "{0} · {1, plural, other {# 个工具}}"
+
+#. placeholder {0}: matches.length
+#: src/features/settings/packages/catalog.tsx:115
+msgid "{0} matches loaded"
+msgstr "已加载 {0} 个匹配项"
 
 #. placeholder {0}: tab.title
 #: src/features/right-panel/terminal/terminal-tab.tsx:29
@@ -101,7 +106,7 @@ msgstr "压缩前 {tokens} 个 token"
 msgid "{toolCount, plural, one {# tool call} other {# tool calls}}"
 msgstr "{toolCount, plural, other {# 次工具调用}}"
 
-#: src/features/composer/composer.tsx:183
+#: src/features/composer/composer.tsx:221
 msgid "A message can reference up to 20 files"
 msgstr "一条消息最多能引用 20 个文件"
 
@@ -109,7 +114,7 @@ msgstr "一条消息最多能引用 20 个文件"
 msgid "A message can reference up to eight conversation excerpts"
 msgstr "一条消息最多可引用八段会话摘录"
 
-#: src/i18n/error-message.ts:56
+#: src/i18n/error-message.ts:59
 msgid "A sign-in is already in progress for this provider"
 msgstr "此供应商已有认证正在进行"
 
@@ -121,7 +126,7 @@ msgstr "已存在同名技能"
 msgid "Account"
 msgstr "账号"
 
-#: src/features/threads/search-dialog.tsx:21
+#: src/features/threads/search-dialog.tsx:23
 msgid "Actions"
 msgstr "操作"
 
@@ -129,7 +134,7 @@ msgstr "操作"
 msgid "Active"
 msgstr "当前使用"
 
-#: src/features/conversation/activity-batch.tsx:72
+#: src/features/conversation/activity-batch.tsx:80
 #: src/features/conversation/turn-header.tsx:32
 #: src/features/conversation/turn-header.tsx:59
 msgid "Activity"
@@ -220,6 +225,10 @@ msgstr "添加标签页"
 msgid "Add to conversation"
 msgstr "添加到对话"
 
+#: src/features/settings/packages/package-actions.tsx:24
+msgid "Add to project"
+msgstr "添加到项目"
+
 #: src/features/composer/use-draft-images.ts:48
 msgid "Add up to 4 images with a combined size of 512 KB or less"
 msgstr "最多添加 4 张图片，总大小不能超过 512 KB"
@@ -258,7 +267,7 @@ msgid "Agent resources"
 msgstr "Agent 资源"
 
 #: src/features/settings/notification-settings.tsx:66
-#: src/features/threads/search-dialog.tsx:20
+#: src/features/threads/search-dialog.tsx:22
 msgid "All"
 msgstr "全部"
 
@@ -267,13 +276,17 @@ msgid "All chats"
 msgstr "全部聊天"
 
 #: src/features/settings/archived/archived-chats-panel.tsx:26
-#: src/features/threads/search-dialog.tsx:114
+#: src/features/threads/search-dialog.tsx:121
 msgid "All projects"
 msgstr "所有项目"
 
 #: src/features/right-panel/changes/changes-panel.tsx:70
 msgid "All turns"
 msgstr "全部轮次"
+
+#: src/features/settings/packages/catalog.tsx:56
+msgid "All types"
+msgstr "全部类型"
 
 #: src/features/settings/notification-settings.tsx:36
 msgid "Allow notifications in your browser or system settings"
@@ -288,7 +301,11 @@ msgstr "允许"
 msgid "Already used by “{0}”"
 msgstr "已被「{0}」使用"
 
-#: src/i18n/error-message.ts:29
+#: src/features/extensions/editor-choice.tsx:13
+msgid "An extension requires the Pi terminal editor for its custom input features."
+msgstr "插件的自定义输入功能需要使用 Pi 终端编辑器。"
+
+#: src/i18n/error-message.ts:32
 msgid "An MCP server with this name already exists"
 msgstr "已存在同名 MCP 服务器"
 
@@ -304,11 +321,15 @@ msgstr "标注备注"
 msgid "Annotations could not be saved on this device."
 msgstr "无法在此设备上保存标注。"
 
-#: src/i18n/error-message.ts:93
+#: src/i18n/error-message.ts:29
+msgid "Another package operation is in progress."
+msgstr "已有其他插件操作正在进行。"
+
+#: src/i18n/error-message.ts:96
 msgid "Another relay connection attempt is already in progress"
 msgstr "正在进行另一项中转连接请求"
 
-#: src/features/threads/search-dialog.tsx:116
+#: src/features/threads/search-dialog.tsx:123
 msgid "Any time"
 msgstr "不限时间"
 
@@ -375,8 +396,8 @@ msgstr "归档聊天"
 msgid "Archive the current chat"
 msgstr "归档当前聊天"
 
-#: src/features/threads/search-dialog.tsx:23
-#: src/features/threads/search-dialog.tsx:41
+#: src/features/threads/search-dialog.tsx:25
+#: src/features/threads/search-dialog.tsx:45
 msgid "Archived"
 msgstr "已归档"
 
@@ -389,22 +410,22 @@ msgstr "已归档的聊天"
 msgid "Archived conversations"
 msgstr "已归档聊天"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:58
+#: src/features/settings/integrations/mcp-connection-fields.tsx:72
 msgid "Arguments"
 msgstr "参数"
 
-#: src/features/composer/composer.tsx:73
+#: src/features/composer/composer.tsx:92
 msgid "Ask anything"
 msgstr "随心输入"
 
 #: src/features/conversation/side-chat/conversation-actions.tsx:47
 #: src/features/conversation/side-chat/selection-actions.tsx:31
-#: src/features/conversation/use-conversation-content.tsx:64
+#: src/features/conversation/use-conversation-content.tsx:71
 msgid "Ask in side chat"
 msgstr "在侧边聊天中提问"
 
 #: src/features/conversation/agent-message.tsx:104
-#: src/features/conversation/session-tree/branch-options.tsx:109
+#: src/features/conversation/session-tree/branch-options.tsx:105
 msgid "Assistant"
 msgstr "助手"
 
@@ -417,7 +438,7 @@ msgstr "附件图片 {0}"
 msgid "Attached images"
 msgstr "附加图片"
 
-#: src/features/settings/integrations/mcp-settings.tsx:25
+#: src/features/settings/integrations/mcp-settings.tsx:27
 msgid "Authentication required"
 msgstr "需要认证"
 
@@ -464,7 +485,7 @@ msgstr "持有者令牌"
 msgid "Bookmark turn"
 msgstr "收藏此轮对话"
 
-#: src/features/composer/commands/catalog.ts:20
+#: src/features/composer/commands/catalog.ts:47
 #: src/features/conversation/session-tree/session-tree-dialog.tsx:24
 msgid "Branch from a previous message"
 msgstr "从之前的消息创建分支"
@@ -476,10 +497,6 @@ msgstr "分支到新聊天"
 #: src/features/projects/browse-project-folders.tsx:72
 msgid "Browse folders on the selected device"
 msgstr "浏览所选设备上的文件夹"
-
-#: src/features/settings/plugin-settings.tsx:44
-msgid "Browse packages"
-msgstr "浏览插件"
 
 #: src/features/right-panel/browser/browser-overview-button.tsx:13
 #: src/features/right-panel/browser/browser-tab.tsx:118
@@ -502,7 +519,8 @@ msgstr "浏览器登录（默认）"
 msgid "Browser spaces"
 msgstr "浏览空间"
 
-#: src/features/settings/plugin-settings.tsx:49
+#: src/features/settings/packages/marketplace.tsx:29
+#: src/features/settings/plugin-settings.tsx:24
 msgid "Built-in capabilities"
 msgstr "内置能力"
 
@@ -540,6 +558,8 @@ msgstr "无法在此处显示"
 
 #: ../ui/src/components/powerpoint-preview/annotation-note.tsx:28
 #: src/features/conversation/user-message-editor.tsx:64
+#: src/features/extensions/extension-dialog.tsx:104
+#: src/features/extensions/text.ts:8
 #: src/features/projects/create-project-dialog.tsx:170
 #: src/features/projects/edit-project-dialog.tsx:81
 #: src/features/projects/remove-project-dialog.tsx:32
@@ -556,6 +576,7 @@ msgstr "无法在此处显示"
 #: src/features/settings/model-providers/provider-authentication.tsx:215
 #: src/features/settings/model-providers/provider-authentication.tsx:348
 #: src/features/settings/model-providers/remove-provider-dialog.tsx:58
+#: src/features/settings/packages/package-actions.tsx:94
 #: src/features/threads/thread-form-dialog.tsx:63
 msgid "Cancel"
 msgstr "取消"
@@ -564,7 +585,7 @@ msgstr "取消"
 msgid "Cancelling…"
 msgstr "正在取消…"
 
-#: src/features/composer/commands/catalog.ts:14
+#: src/features/composer/commands/catalog.ts:41
 msgid "Change reasoning effort"
 msgstr "调整推理强度"
 
@@ -588,7 +609,7 @@ msgstr "已更改的文件"
 msgid "Changes"
 msgstr "变更"
 
-#: src/features/settings/plugin-settings.tsx:73
+#: src/features/settings/plugin-settings.tsx:48
 msgid "Changes take effect the next time the agent starts a run."
 msgstr "更改将在下一次 Agent 运行开始时生效。"
 
@@ -623,10 +644,10 @@ msgstr "会话不存在"
 msgid "Chat sidebar options"
 msgstr "聊天侧边栏选项"
 
-#: src/features/conversation/conversation-details.tsx:48
-#: src/features/conversation/conversation-details.tsx:48
-#: src/features/conversation/conversation-details.tsx:52
+#: src/features/conversation/conversation-details.tsx:49
+#: src/features/conversation/conversation-details.tsx:49
 #: src/features/conversation/conversation-details.tsx:53
+#: src/features/conversation/conversation-details.tsx:54
 msgid "Chat statistics"
 msgstr "会话统计"
 
@@ -643,14 +664,18 @@ msgstr "聊天标题"
 msgid "Chat type"
 msgstr "聊天类型"
 
-#: src/features/threads/search-dialog.tsx:22
-#: src/features/threads/search-dialog.tsx:40
+#: src/features/threads/search-dialog.tsx:24
+#: src/features/threads/search-dialog.tsx:44
 msgid "Chats"
 msgstr "聊天"
 
 #: src/features/settings/model-providers/radius-search-check.tsx:41
 msgid "Check again"
 msgstr "重新检测"
+
+#: src/features/settings/packages/marketplace.tsx:58
+msgid "Check for updates"
+msgstr "检查更新"
 
 #: src/features/settings/integrations/add-integration-dialog.tsx:76
 msgid "Check the server name and connection fields."
@@ -669,7 +694,7 @@ msgstr "正在检查中转连接…"
 msgid "Choose a folder"
 msgstr "选择文件夹"
 
-#: src/features/composer/commands/catalog.ts:13
+#: src/features/composer/commands/catalog.ts:40
 #: src/features/composer/model-picker/index.tsx:42
 #: src/features/composer/model-picker/index.tsx:93
 #: src/features/composer/model-picker/model-list-view.tsx:40
@@ -677,7 +702,7 @@ msgstr "选择文件夹"
 msgid "Choose a model"
 msgstr "选择模型"
 
-#: src/features/composer/commands/use-composer-commands.ts:103
+#: src/features/composer/commands/use-composer-commands.ts:105
 msgid "Choose a model by its full provider/model ID"
 msgstr "请使用完整的供应商/模型 ID 选择模型"
 
@@ -687,7 +712,7 @@ msgid "Choose a project"
 msgstr "选择项目"
 
 #: src/features/composer/commands/use-composer-commands.ts:52
-#: src/i18n/error-message.ts:69
+#: src/i18n/error-message.ts:72
 msgid "Choose a project first"
 msgstr "请先选择项目"
 
@@ -695,16 +720,16 @@ msgstr "请先选择项目"
 msgid "Choose a project for the new chat"
 msgstr "为新聊天选择项目"
 
-#: src/features/composer/completion/use-input-completion.ts:88
+#: src/features/composer/completion/use-input-completion.ts:137
 msgid "Choose a project to reference files"
 msgstr "选择一个项目以引用文件"
 
-#: src/features/composer/commands/use-composer-commands.ts:125
-#: src/i18n/error-message.ts:61
+#: src/features/composer/commands/use-composer-commands.ts:127
+#: src/i18n/error-message.ts:64
 msgid "Choose a reasoning level supported by the selected model"
 msgstr "请选择此模型支持的推理档位"
 
-#: src/i18n/error-message.ts:33
+#: src/i18n/error-message.ts:36
 msgid "Choose a regular file or folder in the project"
 msgstr "请选择项目中的普通文件或文件夹"
 
@@ -716,7 +741,7 @@ msgstr "请选择有效的 PNG、JPEG、WebP 或 GIF 图片"
 msgid "Choose again"
 msgstr "重新选择"
 
-#: src/features/composer/commands/use-composer-commands.ts:175
+#: src/features/composer/commands/use-composer-commands.ts:173
 msgid "Choose HTML, JSONL, or Markdown for export"
 msgstr "请选择 HTML、JSONL 或 Markdown 格式"
 
@@ -768,6 +793,7 @@ msgstr "正在点击元素"
 
 #: ../ui/src/components/alert/alert.tsx:67
 #: ../ui/src/components/dialog/dialog.tsx:48
+#: src/features/extensions/text.ts:12
 #: src/features/remote/pair-phone-dialog.tsx:151
 #: src/features/remote/paired-devices-dialog.tsx:131
 #: src/features/remote/relay-setup-form.tsx:89
@@ -799,6 +825,14 @@ msgstr "正在关闭浏览器标签"
 msgid "CodeMode"
 msgstr "CodeMode"
 
+#: src/features/settings/integrations/mcp-settings.tsx:26
+msgid "CodeMode is off"
+msgstr "CodeMode 已关闭"
+
+#: src/features/settings/integrations/mcp-exposure.ts:5
+msgid "CodeMode scripts"
+msgstr "CodeMode 脚本"
+
 #: src/features/right-panel/changes/changes-panel.tsx:72
 msgid "Collapse all changes"
 msgstr "折叠所有变更"
@@ -815,7 +849,7 @@ msgstr "收起侧边聊天"
 msgid "Comfortable"
 msgstr "宽松"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:54
+#: src/features/settings/integrations/mcp-connection-fields.tsx:68
 msgid "Command"
 msgstr "命令"
 
@@ -835,7 +869,7 @@ msgstr "命令输出"
 msgid "Command Prompt"
 msgstr "命令提示符"
 
-#: src/features/composer/completion/use-input-completion.ts:100
+#: src/features/composer/completion/use-input-completion.ts:149
 msgid "Commands"
 msgstr "命令"
 
@@ -843,11 +877,11 @@ msgstr "命令"
 msgid "Compact"
 msgstr "紧凑"
 
-#: src/features/composer/commands/catalog.ts:24
+#: src/features/composer/commands/catalog.ts:52
 msgid "Compact the current context"
 msgstr "压缩当前上下文"
 
-#: src/features/composer/composer.tsx:256
+#: src/features/composer/composer.tsx:341
 #: src/features/conversation/run-lifecycle-status.tsx:31
 msgid "Compacting context…"
 msgstr "正在压缩上下文…"
@@ -901,6 +935,11 @@ msgstr "请在本机环境中配置凭据。"
 msgid "Configured providers"
 msgstr "已配置的供应商"
 
+#: src/features/extensions/extension-dialog.tsx:107
+#: src/features/extensions/text.ts:7
+msgid "Confirm"
+msgstr "确认"
+
 #: src/features/remote/remote-host-dialog.tsx:99
 msgid "Confirm the relay address and pair this host."
 msgstr "确认中转地址后配对这台主机。"
@@ -922,7 +961,7 @@ msgid "Connect to relay"
 msgstr "连接中转"
 
 #: src/features/remote/paired-devices-dialog.tsx:81
-#: src/features/settings/integrations/mcp-settings.tsx:21
+#: src/features/settings/integrations/mcp-settings.tsx:22
 msgid "Connected"
 msgstr "已连接"
 
@@ -934,12 +973,12 @@ msgstr "正在连接中转…"
 msgid "Connecting to the host from your pairing invitation."
 msgstr "正在连接配对邀请中的主机。"
 
-#: src/features/settings/integrations/mcp-settings.tsx:144
-#: src/features/settings/integrations/mcp-settings.tsx:222
+#: src/features/settings/integrations/mcp-settings.tsx:146
+#: src/features/settings/integrations/mcp-settings.tsx:225
 msgid "Connecting…"
 msgstr "正在连接…"
 
-#: src/features/settings/integrations/mcp-settings.tsx:22
+#: src/features/settings/integrations/mcp-settings.tsx:23
 msgid "Connection failed"
 msgstr "连接失败"
 
@@ -955,7 +994,7 @@ msgstr "上下文已压缩"
 msgid "Context compaction failed."
 msgstr "上下文压缩失败。"
 
-#: src/features/conversation/conversation-usage.tsx:47
+#: src/features/conversation/conversation-usage.tsx:54
 #: src/features/conversation/usage-details.tsx:31
 msgid "Context usage"
 msgstr "上下文占用"
@@ -968,11 +1007,13 @@ msgstr "上下文已自动压缩"
 msgid "Context window"
 msgstr "上下文窗口"
 
+#: src/features/extensions/extension-dialog.tsx:107
+#: src/features/extensions/text.ts:9
 #: src/features/settings/model-providers/provider-authentication.tsx:96
 msgid "Continue"
 msgstr "继续"
 
-#: src/features/conversation/use-conversation-content.tsx:64
+#: src/features/conversation/use-conversation-content.tsx:71
 msgid "Continue the conversation"
 msgstr "继续对话"
 
@@ -992,7 +1033,7 @@ msgstr "会话轮次导航"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/features/composer/composer.tsx:256
+#: src/features/composer/composer.tsx:341
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
 
@@ -1038,7 +1079,7 @@ msgstr "复制路径"
 msgid "Copy table"
 msgstr "复制表格"
 
-#: src/features/composer/commands/catalog.ts:28
+#: src/features/composer/commands/catalog.ts:56
 msgid "Copy the last assistant reply"
 msgstr "复制助手的上一条回复"
 
@@ -1051,19 +1092,19 @@ msgstr "无法切换浏览器控制权"
 msgid "Could not check Radius. Check your connection and try again."
 msgstr "暂时无法获取 Radius 状态，请检查网络后重试。"
 
-#: src/i18n/error-message.ts:66
+#: src/i18n/error-message.ts:69
 msgid "Could not compact this chat"
 msgstr "无法压缩此聊天"
 
-#: src/i18n/error-message.ts:96
+#: src/i18n/error-message.ts:99
 msgid "Could not complete the local file operation"
 msgstr "无法完成本机文件操作"
 
-#: src/i18n/error-message.ts:94
+#: src/i18n/error-message.ts:97
 msgid "Could not connect to the WebSocket relay"
 msgstr "无法连接 WebSocket 中转。"
 
-#: src/features/settings/integrations/mcp-settings.tsx:198
+#: src/features/settings/integrations/mcp-settings.tsx:200
 msgid "Could not connect. Check Pi's MCP configuration and the server status, then reconnect."
 msgstr "无法建立连接。请检查 Pi 的 MCP 配置和服务器状态，然后重新连接。"
 
@@ -1079,7 +1120,7 @@ msgstr "无法创建会话工作目录。请检查 Pi Desktop 配置中的 conve
 msgid "Could not fetch models."
 msgstr "无法获取模型。"
 
-#: src/i18n/error-message.ts:53
+#: src/i18n/error-message.ts:56
 msgid "Could not fetch models. Check the API address and protocol, or add models manually."
 msgstr "无法获取模型。请检查 API 地址和协议，或手动添加模型。"
 
@@ -1091,13 +1132,17 @@ msgstr "找不到这一轮的用户消息"
 msgid "Could not generate a reply. Try again."
 msgstr "生成失败，请重试"
 
-#: src/i18n/error-message.ts:79
+#: src/i18n/error-message.ts:82
 msgid "Could not initialize the backend"
 msgstr "后端初始化失败"
 
 #: src/features/right-panel/browser/spaces/live-spaces.tsx:60
 msgid "Could not load browser space sources"
 msgstr "无法加载浏览空间的来源信息"
+
+#: src/i18n/error-message.ts:27
+msgid "Could not load package data. Check your connection and retry."
+msgstr "无法加载插件数据，请检查网络连接后重试。"
 
 #: src/features/composer/model-picker/model-list-view.tsx:69
 msgid "Could not load Pi models"
@@ -1123,7 +1168,7 @@ msgstr "无法打开登录页面。"
 msgid "Could not open this presentation."
 msgstr "无法打开此演示文稿。"
 
-#: src/i18n/error-message.ts:101
+#: src/i18n/error-message.ts:104
 msgid "Could not parse the request"
 msgstr "无法解析请求"
 
@@ -1135,12 +1180,12 @@ msgstr "无法访问该网址"
 msgid "Could not read the selected images"
 msgstr "无法读取所选图片"
 
-#: src/i18n/error-message.ts:34
+#: src/i18n/error-message.ts:37
 msgid "Could not read this directory"
 msgstr "无法读取此目录"
 
 #. placeholder {0}: errorMessage(query.error)
-#: src/features/settings/integrations/mcp-settings.tsx:55
+#: src/features/settings/integrations/mcp-settings.tsx:57
 msgid "Could not reconnect: {0}"
 msgstr "重新连接失败：{0}"
 
@@ -1149,7 +1194,7 @@ msgstr "重新连接失败：{0}"
 msgid "Could not reload skills: {0}"
 msgstr "重新读取技能失败：{0}"
 
-#: src/i18n/error-message.ts:58
+#: src/i18n/error-message.ts:61
 msgid "Could not remove the credential from Pi"
 msgstr "无法移除 Pi 保存的凭据"
 
@@ -1161,19 +1206,19 @@ msgstr "无法移除已保存的凭据。"
 msgid "Could not request notification permission"
 msgstr "无法请求通知权限"
 
-#: src/i18n/error-message.ts:62
+#: src/i18n/error-message.ts:65
 msgid "Could not save Pi's default model or reasoning effort"
 msgstr "无法保存 Pi 的默认模型或思考强度"
 
-#: src/i18n/error-message.ts:30
+#: src/i18n/error-message.ts:33
 msgid "Could not save Pi's MCP configuration"
 msgstr "无法保存 Pi 的 MCP 配置"
 
-#: src/i18n/error-message.ts:50
+#: src/i18n/error-message.ts:53
 msgid "Could not save Pi's models.json"
 msgstr "无法保存 Pi 的 models.json"
 
-#: src/i18n/error-message.ts:59
+#: src/i18n/error-message.ts:62
 msgid "Could not save the API key in Pi"
 msgstr "无法将 API 密钥保存到 Pi"
 
@@ -1189,7 +1234,7 @@ msgstr "无法保存供应商。"
 msgid "Could not save the skill"
 msgstr "无法保存技能"
 
-#: src/i18n/error-message.ts:41
+#: src/i18n/error-message.ts:44
 msgid "Could not save this file"
 msgstr "无法保存此文件"
 
@@ -1226,7 +1271,7 @@ msgstr "创建项目"
 msgid "Credential command in models.json"
 msgstr "models.json 中的凭据命令"
 
-#: src/features/conversation/session-tree/branch-options.tsx:113
+#: src/features/conversation/session-tree/branch-options.tsx:109
 msgid "Current branch"
 msgstr "当前分支"
 
@@ -1289,9 +1334,17 @@ msgstr "删除供应商"
 msgid "Description"
 msgstr "描述"
 
+#: src/features/settings/packages/package-detail.tsx:104
+msgid "Desktop compatibility unverified"
+msgstr "尚未验证桌面兼容性"
+
 #: src/features/threads/move-thread-dialog.tsx:46
 msgid "Destination project"
 msgstr "目标项目"
+
+#: src/features/settings/packages/marketplace.tsx:78
+msgid "Details"
+msgstr "详情"
 
 #: src/features/settings/model-providers/auth-text.ts:8
 msgid "Device code login (headless)"
@@ -1301,7 +1354,11 @@ msgstr "设备码登录（适用于无浏览器环境）"
 msgid "Diagnostics"
 msgstr "诊断"
 
-#: src/features/settings/integrations/mcp-settings.tsx:163
+#: src/features/settings/integrations/mcp-exposure.ts:4
+msgid "Direct tools"
+msgstr "直接调用"
+
+#: src/features/settings/integrations/mcp-settings.tsx:165
 msgid "Disable"
 msgstr "停用"
 
@@ -1310,14 +1367,14 @@ msgstr "停用"
 msgid "Disable skill {0}"
 msgstr "停用技能 {0}"
 
-#: src/features/settings/integrations/mcp-settings.tsx:23
+#: src/features/settings/integrations/mcp-settings.tsx:24
 #: src/features/settings/integrations/skill-settings.tsx:165
 #: src/features/settings/integrations/skill-settings.tsx:231
 msgid "Disabled"
 msgstr "已停用"
 
-#: src/features/settings/integrations/mcp-settings.tsx:144
-#: src/features/settings/integrations/mcp-settings.tsx:222
+#: src/features/settings/integrations/mcp-settings.tsx:146
+#: src/features/settings/integrations/mcp-settings.tsx:225
 msgid "Disabling…"
 msgstr "正在停用…"
 
@@ -1328,6 +1385,14 @@ msgstr "放弃更改"
 #: src/features/right-panel/file-editor/discard-file-dialog.tsx:23
 msgid "Discard unsaved changes?"
 msgstr "放弃未保存的更改？"
+
+#: src/features/settings/packages/marketplace.tsx:24
+msgid "Discover"
+msgstr "发现"
+
+#: src/features/settings/integrations/mcp-exposure.ts:6
+msgid "Discover on demand"
+msgstr "按需发现"
 
 #: src/features/right-panel/powerpoint/presentation-workspace.tsx:47
 msgid "Dismiss"
@@ -1346,6 +1411,10 @@ msgstr "不信任"
 msgid "Download"
 msgstr "下载"
 
+#: src/features/settings/packages/package-detail.tsx:25
+msgid "Download history unavailable"
+msgstr "暂无下载历史"
+
 #: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:83
 msgid "Download original presentation"
 msgstr "下载原始演示文稿"
@@ -1362,7 +1431,7 @@ msgstr "正在拖拽元素"
 msgid "Dropping onto an element"
 msgstr "正在拖放到元素"
 
-#: src/features/composer/commands/catalog.ts:21
+#: src/features/composer/commands/catalog.ts:48
 msgid "Duplicate the current chat"
 msgstr "复制当前聊天"
 
@@ -1403,7 +1472,7 @@ msgstr "编辑快捷键：{0}"
 msgid "Edit the display name of this paired host."
 msgstr "编辑已配对主机的显示名称。"
 
-#: src/i18n/error-message.ts:52
+#: src/i18n/error-message.ts:55
 msgid "Edit this provider in Pi"
 msgstr "请在 Pi 中编辑此供应商"
 
@@ -1431,10 +1500,14 @@ msgstr "正在编辑"
 msgid "Elapsed: {0}"
 msgstr "用时 {0}"
 
-#: src/features/settings/integrations/mcp-settings.tsx:163
+#: src/features/settings/integrations/mcp-settings.tsx:165
 #: src/features/settings/model-providers/radius-search.tsx:32
 msgid "Enable"
 msgstr "启用"
+
+#: src/features/settings/integrations/mcp-settings.tsx:196
+msgid "Enable CodeMode in plugin settings to use this server."
+msgstr "在插件设置中开启 CodeMode，即可使用此服务器。"
 
 #: src/features/settings/model-providers/radius-search.tsx:70
 msgid "Enable Radius web search?"
@@ -1482,7 +1555,7 @@ msgstr "输入网址"
 msgid "Enter a valid name, description, and instructions for the skill."
 msgstr "请填写有效的技能名称、描述和指令。"
 
-#: src/i18n/error-message.ts:87
+#: src/i18n/error-message.ts:90
 msgid "Enter a valid pairing code"
 msgstr "请输入有效的配对码。"
 
@@ -1490,7 +1563,7 @@ msgstr "请输入有效的配对码。"
 msgid "Enter a valid URL or select a project to search files."
 msgstr "请输入有效网址，或选择项目后搜索文件。"
 
-#: src/i18n/error-message.ts:88
+#: src/i18n/error-message.ts:91
 msgid "Enter a WebSocket relay URL without credentials or query parameters"
 msgstr "请输入不带凭据或查询参数的 WebSocket 中继地址"
 
@@ -1498,7 +1571,7 @@ msgstr "请输入不带凭据或查询参数的 WebSocket 中继地址"
 msgid "Enter Amazon Bedrock bearer token"
 msgstr "输入 Amazon Bedrock 持有者令牌"
 
-#: src/i18n/error-message.ts:46
+#: src/i18n/error-message.ts:49
 msgid "Enter an absolute path to a local folder"
 msgstr "请输入本机目录的绝对路径"
 
@@ -1561,7 +1634,7 @@ msgstr "输入中继地址和一次性配对码。"
 msgid "Enter this device code on the provider’s sign-in page."
 msgstr "请在供应商的登录页面输入此设备码。"
 
-#: src/features/composer/composer.tsx:355
+#: src/features/composer/composer.tsx:264
 msgid "Enter to steer · Alt+Enter to queue a follow-up"
 msgstr "Enter 插入指令 · Alt+Enter 排队续发"
 
@@ -1574,7 +1647,7 @@ msgstr "请输入正数作为 token 上限，例如 128K 或 1M。"
 msgid "Environment credentials"
 msgstr "本机环境凭据"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+#: src/features/settings/integrations/mcp-connection-fields.tsx:88
 msgid "Environment variables (optional)"
 msgstr "环境变量（选填）"
 
@@ -1608,20 +1681,28 @@ msgid "Expires at {0}. Use this code once."
 msgstr "{0} 过期。此二维码只能使用一次。"
 
 #: src/features/composer/commands/command-dialogs.tsx:82
-#: src/features/conversation/conversation-details.tsx:41
+#: src/features/conversation/conversation-details.tsx:42
 msgid "Export"
 msgstr "导出"
 
-#: src/features/composer/commands/catalog.ts:29
+#: src/features/composer/commands/catalog.ts:60
 #: src/features/composer/commands/command-dialogs.tsx:48
-#: src/features/conversation/conversation-details.tsx:31
 #: src/features/conversation/conversation-details.tsx:32
+#: src/features/conversation/conversation-details.tsx:33
 msgid "Export chat"
 msgstr "导出聊天"
 
 #: src/features/settings/settings-sections.tsx:99
 msgid "extension browser automation codemode scripts tools"
 msgstr "扩展 浏览器 自动化 codemode 脚本 工具"
+
+#: src/features/composer/completion/use-input-completion.ts:149
+msgid "Extension suggestions"
+msgstr "插件补全建议"
+
+#: src/features/settings/packages/kinds.ts:5
+msgid "Extensions"
+msgstr "扩展"
 
 #: src/features/conversation/activity-summary.ts:31
 #: src/features/conversation/tool-row.tsx:48
@@ -1684,7 +1765,7 @@ msgstr "筛选变更文件"
 msgid "Filter files in this folder"
 msgstr "筛选此文件夹中的文件"
 
-#: src/features/composer/commands/catalog.ts:16
+#: src/features/composer/commands/catalog.ts:43
 msgid "Find and resume a chat"
 msgstr "查找并继续聊天"
 
@@ -1747,17 +1828,22 @@ msgstr "正在生成"
 msgid "Generating…"
 msgstr "正在生成…"
 
-#: src/i18n/error-message.ts:64
+#: src/i18n/error-message.ts:67
 msgid "Generation ended. Send the message again."
 msgstr "生成已结束，请重新发送消息。"
 
-#: src/features/conversation/run-notifications.ts:35
+#: src/features/conversation/run-notifications.ts:39
 msgid "Generation failed"
 msgstr "生成失败"
 
 #: src/features/settings/model-providers/auth-text.ts:32
 msgid "GitHub Enterprise URL/domain (blank for github.com)"
 msgstr "GitHub Enterprise 地址或域名（使用 github.com 时留空）"
+
+#: src/features/settings/packages/marketplace.tsx:79
+#: src/features/settings/packages/package-actions.tsx:58
+msgid "Global"
+msgstr "全局"
 
 #: src/features/files/project-file-picker.tsx:74
 msgid "Go up one level"
@@ -1774,6 +1860,10 @@ msgstr "Google Cloud 凭据"
 #: src/features/right-panel/browser/operation-labels.ts:21
 msgid "Handling a dialog"
 msgstr "正在处理对话框"
+
+#: src/features/settings/integrations/mcp-exposure.ts:7
+msgid "Hidden tools"
+msgstr "工具已隐藏"
 
 #: src/features/settings/model-providers/provider-key-form.tsx:66
 msgid "Hide API key"
@@ -1809,11 +1899,11 @@ msgstr "主机 服务器 公网 中继 WebSocket WSS 运行位置"
 msgid "Hovering over an element"
 msgstr "正在悬停元素"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+#: src/features/settings/integrations/mcp-connection-fields.tsx:88
 msgid "HTTP headers (optional)"
 msgstr "HTTP 请求头（选填）"
 
-#: src/features/conversation/session-tree/branch-options.tsx:111
+#: src/features/conversation/session-tree/branch-options.tsx:107
 #: src/features/settings/model-providers/provider-model-row.tsx:35
 msgid "Image"
 msgstr "图片"
@@ -1834,6 +1924,24 @@ msgstr "参数预览已截断"
 msgid "Input types"
 msgstr "输入类型"
 
+#: src/features/settings/packages/package-actions.tsx:24
+#: src/features/settings/packages/package-actions.tsx:55
+msgid "Install"
+msgstr "安装"
+
+#: src/features/settings/packages/package-actions.tsx:24
+msgid "Install globally"
+msgstr "全局安装"
+
+#: src/features/settings/packages/package-actions.tsx:74
+msgid "Install location"
+msgstr "安装位置"
+
+#: src/features/settings/packages/marketplace.tsx:26
+#: src/features/settings/packages/package-actions.tsx:24
+msgid "Installed"
+msgstr "已安装"
+
 #: src/features/settings/integrations/add-integration-dialog.tsx:167
 msgid "Instructions (Markdown)"
 msgstr "指令（Markdown）"
@@ -1846,7 +1954,7 @@ msgstr "集成类型"
 msgid "Integrations"
 msgstr "集成"
 
-#: src/i18n/error-message.ts:105
+#: src/i18n/error-message.ts:108
 msgid "Internal server error"
 msgstr "服务内部错误"
 
@@ -1855,11 +1963,11 @@ msgstr "服务内部错误"
 msgid "Interrupted"
 msgstr "已中断"
 
-#: src/i18n/error-message.ts:102
+#: src/i18n/error-message.ts:105
 msgid "Invalid request"
 msgstr "无效请求"
 
-#: src/i18n/error-message.ts:104
+#: src/i18n/error-message.ts:107
 msgid "Invalid request parameters"
 msgstr "请求参数无效"
 
@@ -1903,11 +2011,11 @@ msgstr "语言 英文 English 简体中文 Chinese 按 Enter 发送 回车 换�
 msgid "Large"
 msgstr "大"
 
-#: src/features/threads/search-dialog.tsx:116
+#: src/features/threads/search-dialog.tsx:123
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
-#: src/features/threads/search-dialog.tsx:116
+#: src/features/threads/search-dialog.tsx:123
 msgid "Last 7 days"
 msgstr "最近 7 天"
 
@@ -1915,15 +2023,15 @@ msgstr "最近 7 天"
 msgid "Last turn"
 msgstr "上一轮"
 
-#: src/features/threads/search-dialog.tsx:115
+#: src/features/threads/search-dialog.tsx:122
 msgid "Last updated"
 msgstr "最近更新时间"
 
-#: src/features/settings/plugin-settings.tsx:63
+#: src/features/settings/plugin-settings.tsx:38
 msgid "Let the agent combine tool calls in a script. When browser automation is also enabled, scripts can use its browser API."
 msgstr "让 Agent 在脚本中组合调用工具。同时开启浏览器自动化时，脚本可使用浏览器 API。"
 
-#: src/features/settings/plugin-settings.tsx:52
+#: src/features/settings/plugin-settings.tsx:27
 msgid "Let the agent use the embedded browser in the local desktop app. This also works without CodeMode."
 msgstr "让 Agent 操作本机桌面应用的内嵌浏览器。关闭 CodeMode 后仍可使用。"
 
@@ -1944,13 +2052,17 @@ msgstr "已列出"
 msgid "Load image"
 msgstr "加载图像"
 
+#: src/features/settings/packages/catalog.tsx:159
+msgid "Load more"
+msgstr "加载更多"
+
 #: src/features/right-panel/browser/spaces/live-spaces.tsx:51
 #: src/features/settings/integrations/integration-ui.tsx:12
 msgid "Loading"
 msgstr "正在加载"
 
 #: src/features/sidebar/activity/activity-sidebar.tsx:73
-#: src/features/threads/search-dialog.tsx:132
+#: src/features/threads/search-dialog.tsx:139
 msgid "Loading chats…"
 msgstr "正在读取聊天…"
 
@@ -1984,9 +2096,10 @@ msgstr "正在加载演示文稿…"
 msgid "Loading providers…"
 msgstr "正在加载供应商…"
 
-#: src/features/composer/completion/use-input-completion.ts:92
-#: src/features/conversation/conversation-usage.tsx:30
-#: src/features/conversation/session-tree/branch-options.tsx:119
+#: src/features/composer/completion/use-input-completion.ts:141
+#: src/features/conversation/conversation-placeholder.tsx:26
+#: src/features/conversation/conversation-usage.tsx:37
+#: src/features/conversation/session-tree/branch-options.tsx:115
 #: src/features/conversation/side-chat/artifact-preview.tsx:42
 #: src/features/files/project-file-picker.tsx:97
 #: src/features/right-panel/changes/changes-panel.tsx:141
@@ -2001,19 +2114,19 @@ msgstr "正在读取…"
 msgid "Low"
 msgstr "低"
 
-#: src/features/composer/commands/catalog.ts:33
+#: src/features/composer/commands/catalog.ts:67
 msgid "Manage MCP servers"
 msgstr "管理 MCP 服务器"
 
-#: src/features/composer/commands/catalog.ts:34
+#: src/features/composer/commands/catalog.ts:68
 msgid "Manage Pi project trust"
 msgstr "管理 Pi 项目信任"
 
-#: src/features/composer/commands/catalog.ts:32
+#: src/features/composer/commands/catalog.ts:66
 msgid "Manage provider credentials"
 msgstr "管理供应商凭据"
 
-#: src/features/composer/commands/catalog.ts:31
+#: src/features/composer/commands/catalog.ts:65
 msgid "Manage provider sign-in"
 msgstr "管理供应商登录"
 
@@ -2049,11 +2162,11 @@ msgstr "进入完整视图"
 msgid "Maximum"
 msgstr "最高"
 
-#: src/i18n/error-message.ts:28
+#: src/i18n/error-message.ts:31
 msgid "MCP server configuration not found"
 msgstr "MCP 服务器配置不存在"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:69
+#: src/features/settings/integrations/mcp-connection-fields.tsx:83
 msgid "MCP server URL"
 msgstr "MCP 服务器地址"
 
@@ -2072,6 +2185,10 @@ msgstr "消息操作"
 #: src/features/composer/models.ts:9
 msgid "Minimal"
 msgstr "最低"
+
+#: src/features/settings/packages/marketplace.tsx:79
+msgid "Missing"
+msgstr "缺失"
 
 #: src/features/remote/pair-phone-dialog.tsx:104
 #: src/features/remote/relay-setup-form.tsx:70
@@ -2114,6 +2231,10 @@ msgstr "更多操作"
 msgid "More actions for {0}"
 msgstr "查看 {0} 更多操作"
 
+#: src/features/settings/packages/catalog.tsx:69
+msgid "Most downloads"
+msgstr "下载量最高"
+
 #: src/features/threads/move-thread-dialog.tsx:35
 msgid "Move"
 msgstr "移动"
@@ -2130,7 +2251,11 @@ msgstr "更改侧栏中的项目归属，聊天继续使用原执行目录。"
 msgid "Move to project"
 msgstr "移动到项目"
 
-#: src/features/composer/commands/catalog.ts:19
+#: src/features/settings/packages/catalog.tsx:71
+msgid "Name"
+msgstr "名称"
+
+#: src/features/composer/commands/catalog.ts:46
 msgid "Navigate the session tree"
 msgstr "浏览会话树"
 
@@ -2150,7 +2275,7 @@ msgstr "新建浏览器标签页"
 #: src/features/sidebar/mobile-sidebar-footer.tsx:18
 #: src/features/sidebar/section-actions.tsx:70
 #: src/features/sidebar/sidebar-actions.tsx:23
-#: src/features/threads/search-dialog.tsx:37
+#: src/features/threads/search-dialog.tsx:41
 msgid "New chat"
 msgstr "新聊天"
 
@@ -2163,8 +2288,12 @@ msgstr "新建侧边聊天"
 msgid "New tab"
 msgstr "新标签页"
 
+#: src/features/extensions/text.ts:6
+msgid "No"
+msgstr "否"
+
 #: src/features/settings/archived/archived-chats-panel.tsx:68
-#: src/features/threads/search-dialog.tsx:134
+#: src/features/threads/search-dialog.tsx:141
 msgid "No archived chats"
 msgstr "没有已归档的聊天"
 
@@ -2203,11 +2332,11 @@ msgstr "暂无可用的交互式认证方式。"
 msgid "No line-by-line diff was recorded for this file."
 msgstr "这次操作没有记录逐行差异。"
 
-#: src/features/composer/completion/use-input-completion.ts:85
+#: src/features/composer/completion/use-input-completion.ts:134
 msgid "No matching commands"
 msgstr "没有匹配的命令"
 
-#: src/features/composer/completion/use-input-completion.ts:94
+#: src/features/composer/completion/use-input-completion.ts:143
 #: src/features/right-panel/changes/changes-panel.tsx:143
 msgid "No matching files"
 msgstr "没有匹配的文件"
@@ -2216,11 +2345,11 @@ msgstr "没有匹配的文件"
 msgid "No matching files in this folder"
 msgstr "此文件夹中没有匹配的文件"
 
-#: src/features/settings/integrations/mcp-settings.tsx:72
+#: src/features/settings/integrations/mcp-settings.tsx:74
 msgid "No matching MCP servers"
 msgstr "没有匹配的 MCP 服务器"
 
-#: src/features/conversation/session-tree/branch-options.tsx:119
+#: src/features/conversation/session-tree/branch-options.tsx:115
 msgid "No matching messages"
 msgstr "没有匹配的消息"
 
@@ -2228,11 +2357,15 @@ msgstr "没有匹配的消息"
 msgid "No matching models"
 msgstr "没有匹配的模型"
 
+#: src/features/settings/packages/catalog.tsx:118
+msgid "No matching packages in the loaded results"
+msgstr "已加载的结果中没有匹配的插件"
+
 #: src/features/settings/model-providers/provider-picker.tsx:60
 msgid "No matching providers"
 msgstr "没有匹配的供应商"
 
-#: src/features/threads/search-dialog.tsx:135
+#: src/features/threads/search-dialog.tsx:142
 msgid "No matching results"
 msgstr "没有匹配的结果"
 
@@ -2252,7 +2385,7 @@ msgstr "没有匹配的技能"
 msgid "No matching workspace files"
 msgstr "未找到匹配的工作区文件"
 
-#: src/features/settings/integrations/mcp-settings.tsx:64
+#: src/features/settings/integrations/mcp-settings.tsx:66
 msgid "No MCP servers are configured. Add a server to get started."
 msgstr "还没有配置 MCP 服务器。请先添加一个服务器。"
 
@@ -2260,13 +2393,17 @@ msgstr "还没有配置 MCP 服务器。请先添加一个服务器。"
 msgid "No models are available in this workspace."
 msgstr "此工作区暂无可用模型。"
 
-#: src/i18n/error-message.ts:71
+#: src/i18n/error-message.ts:74
 msgid "No models are available. Configure a model and credentials in Pi."
 msgstr "没有可用模型，请先在 Pi 中配置模型和凭据"
 
 #: src/features/settings/model-providers/custom-provider-form.tsx:109
 msgid "No new models were added."
 msgstr "没有新模型可添加。"
+
+#: src/features/settings/packages/marketplace.tsx:68
+msgid "No npm packages installed"
+msgstr "尚未安装 npm 插件包"
 
 #: src/features/remote/paired-devices-dialog.tsx:65
 msgid "No paired devices yet."
@@ -2285,6 +2422,10 @@ msgstr "此设备没有可浏览的项目文件夹。请在服务端配置中通
 msgid "No projects yet"
 msgstr "暂无项目"
 
+#: src/features/settings/packages/package-detail.tsx:115
+msgid "No README available"
+msgstr "暂无 README"
+
 #: src/features/remote/remote-host-settings.tsx:112
 msgid "No remote hosts yet"
 msgstr "暂无远程主机"
@@ -2302,9 +2443,13 @@ msgstr "无会话归属"
 msgid "No subfolders"
 msgstr "没有子文件夹"
 
-#: src/features/settings/integrations/mcp-settings.tsx:238
+#: src/features/settings/integrations/mcp-settings.tsx:241
 msgid "No tools were found."
 msgstr "没有读取到工具。"
+
+#: src/features/settings/packages/marketplace.tsx:68
+msgid "No updates found"
+msgstr "未发现更新"
 
 #: src/features/settings/model-providers/provider-ui.tsx:61
 msgid "Not configured"
@@ -2331,6 +2476,18 @@ msgstr "通知事件"
 msgid "Notifications"
 msgstr "通知"
 
+#: src/features/settings/packages/package-detail.tsx:30
+msgid "npm downloads · last month"
+msgstr "npm 下载量 · 近一个月"
+
+#: src/features/settings/packages/marketplace.tsx:66
+msgid "npm packages shared with Pi TUI"
+msgstr "与 Pi TUI 共享的 npm 插件包"
+
+#: src/features/settings/packages/catalog.tsx:114
+msgid "npm results · Pi catalog data unavailable"
+msgstr "npm 结果 · Pi 官方目录数据暂不可用"
+
 #: src/features/composer/models.ts:8
 msgid "Off"
 msgstr "关闭"
@@ -2339,11 +2496,11 @@ msgstr "关闭"
 msgid "Offline"
 msgstr "离线"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:62
+#: src/features/settings/integrations/mcp-connection-fields.tsx:76
 msgid "One argument per line"
 msgstr "每行一个参数"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:78
+#: src/features/settings/integrations/mcp-connection-fields.tsx:92
 msgid "One NAME=value per line"
 msgstr "每行填写一组 NAME=value"
 
@@ -2355,11 +2512,11 @@ msgstr "一次性手机配对二维码"
 msgid "Only complete text files can be copied."
 msgstr "仅可复制完整的文本文件。"
 
-#: src/i18n/error-message.ts:31
+#: src/i18n/error-message.ts:34
 msgid "Only files inside the project can be opened"
 msgstr "只能打开项目目录内的文件"
 
-#: src/i18n/error-message.ts:36
+#: src/i18n/error-message.ts:39
 msgid "Only regular files can be previewed"
 msgstr "只能预览普通文件"
 
@@ -2395,7 +2552,7 @@ msgid "Open file: {name}"
 msgstr "打开文件：{name}"
 
 #: src/features/shortcuts/registry.ts:17
-#: src/features/threads/search-dialog.tsx:38
+#: src/features/threads/search-dialog.tsx:42
 msgid "Open folder"
 msgstr "打开文件夹"
 
@@ -2418,7 +2575,7 @@ msgstr "在手机上打开 Pi Mobile，扫描配对二维码即可连接本机�
 msgid "Open project file"
 msgstr "打开项目文件"
 
-#: src/features/composer/commands/catalog.ts:30
+#: src/features/composer/commands/catalog.ts:64
 #: src/features/shortcuts/registry.ts:20
 msgid "Open settings"
 msgstr "打开设置"
@@ -2459,6 +2616,14 @@ msgstr "输出 token"
 #: src/features/conversation/tool-row.tsx:165
 msgid "Output was truncated"
 msgstr "输出已截断"
+
+#: src/features/settings/packages/catalog.tsx:53
+msgid "Package type"
+msgstr "插件类型"
+
+#: src/features/settings/packages/package-actions.tsx:90
+msgid "Packages can run code on the server and access your files. Only install packages you trust."
+msgstr "插件包可以在服务端运行代码并访问你的文件。请只安装你信任的插件包。"
 
 #: src/features/remote/pair-phone-dialog.tsx:95
 #: src/features/remote/pair-phone-dialog.tsx:182
@@ -2502,17 +2667,36 @@ msgstr "粘贴 Anthropic 登录后显示的授权码"
 msgid "Phone pairing requires a WSS relay address."
 msgstr "配对手机需要 WSS 中转地址。"
 
+#: src/features/settings/packages/catalog.tsx:111
+msgid "Pi catalog · npm data unavailable"
+msgstr "Pi 官方目录 · npm 数据暂不可用"
+
+#: src/features/settings/packages/catalog.tsx:113
+msgid "Pi catalog and npm · monthly downloads by source"
+msgstr "Pi 官方目录和 npm · 月下载量按来源标注"
+
+#: src/i18n/error-message.ts:28
+msgid "Pi could not change this package. Check npm access and the package configuration."
+msgstr "Pi 无法修改此插件包，请检查 npm 访问权限和插件包配置。"
+
 #: src/features/settings/settings-dialog.tsx:96
 msgid "Pi Desktop preferences"
 msgstr "Pi Desktop 偏好"
+
+#: src/features/extensions/extension-dialog.tsx:59
+#: src/features/extensions/extension-dialog.tsx:61
+#: src/features/extensions/pi-terminal.tsx:111
+#: src/features/extensions/pi-terminal.tsx:112
+msgid "Pi extension"
+msgstr "Pi 扩展"
 
 #: src/features/composer/commands/project-trust-dialog.tsx:54
 msgid "Pi loads project configuration and project resources from trusted folders."
 msgstr "Pi 会加载受信任目录中的项目配置和项目资源。"
 
-#: src/features/settings/plugin-settings.tsx:25
-msgid "Pi Package Catalog"
-msgstr "Pi 官方插件目录"
+#: src/features/settings/packages/use-packages.ts:67
+msgid "Pi packages updated. Busy chats will load changes on their next turn."
+msgstr "Pi 插件包已更新，运行中的会话将在下一轮加载变更。"
 
 #: src/features/right-panel/browser/browser-tab.tsx:107
 #: src/features/right-panel/browser/browser-tab.tsx:185
@@ -2523,15 +2707,19 @@ msgstr "为了安全，不能在内嵌浏览器中打开 Pi 自己的页面。"
 msgid "Pi project trust"
 msgstr "Pi 项目信任"
 
+#: src/features/extensions/editor-choice.tsx:17
+msgid "Pi terminal editor is active. Desktop mentions are unavailable."
+msgstr "正在使用 Pi 终端编辑器，桌面引用功能暂不可用。"
+
 #: src/features/settings/model-providers/custom-provider-form.tsx:188
 msgid "Pi uses the credential stored in auth.json before this API key."
 msgstr "Pi 会优先使用 auth.json 中已保存的凭据。"
 
-#: src/i18n/error-message.ts:49
+#: src/i18n/error-message.ts:52
 msgid "Pi's models.json changed. Reopen the provider settings and try again."
 msgstr "Pi 的 models.json 已更改。请重新打开供应商设置后重试。"
 
-#: src/i18n/error-message.ts:48
+#: src/i18n/error-message.ts:51
 msgid "Pi's models.json could not be loaded or edited. Check the file in Pi."
 msgstr "无法加载或编辑 Pi 的 models.json，请在 Pi 中检查文件。"
 
@@ -2546,10 +2734,15 @@ msgstr "编辑自定义供应商前，请先检查 Pi 的 models.json。"
 msgid "Pin"
 msgstr "置顶"
 
+#: src/features/settings/packages/marketplace.tsx:80
+msgid "Pinned"
+msgstr "已锁定版本"
+
 #: src/features/settings/archived/archived-chats-panel.tsx:18
 msgid "Pinned chats"
 msgstr "已置顶的聊天"
 
+#: src/features/settings/packages/marketplace.tsx:23
 #: src/features/settings/settings-sections.tsx:98
 msgid "Plugins"
 msgstr "插件"
@@ -2567,7 +2760,7 @@ msgstr "正在准备 {name}"
 msgid "Preparing sign-in…"
 msgstr "正在准备登录…"
 
-#: src/features/conversation/activity-batch.tsx:62
+#: src/features/conversation/activity-batch.tsx:71
 #: src/features/conversation/run-lifecycle-status.tsx:35
 msgid "Preparing tool calls…"
 msgstr "正在准备工具调用…"
@@ -2610,12 +2803,12 @@ msgstr "优先事项"
 
 #: src/features/projects/project-select-menu.tsx:33
 #: src/features/settings/archived/archived-chats-panel.tsx:50
-#: src/features/settings/integrations/mcp-settings.tsx:153
-#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/settings/integrations/mcp-settings.tsx:155
+#: src/features/settings/integrations/mcp-settings.tsx:220
 #: src/features/settings/integrations/skill-settings.tsx:176
 #: src/features/settings/integrations/skill-settings.tsx:229
 #: src/features/sidebar/sidebar-panel.tsx:170
-#: src/features/threads/search-dialog.tsx:113
+#: src/features/threads/search-dialog.tsx:120
 msgid "Project"
 msgstr "项目"
 
@@ -2637,7 +2830,7 @@ msgstr "项目所在设备"
 msgid "Project name"
 msgstr "项目名称"
 
-#: src/i18n/error-message.ts:44
+#: src/i18n/error-message.ts:47
 msgid "Project not found"
 msgstr "项目不存在"
 
@@ -2655,6 +2848,10 @@ msgstr "项目侧边栏选项"
 msgid "Project: {projectName}"
 msgstr "项目：{projectName}"
 
+#: src/features/settings/packages/kinds.ts:5
+msgid "Prompt templates"
+msgstr "提示词模板"
+
 #: src/features/settings/model-providers/reasoning-level-editor.tsx:53
 msgid "Provider default"
 msgstr "供应商默认值"
@@ -2667,7 +2864,7 @@ msgstr "供应商 ID"
 msgid "Queued messages"
 msgstr "排队消息"
 
-#: src/features/threads/search-dialog.tsx:39
+#: src/features/threads/search-dialog.tsx:43
 msgid "Quick actions"
 msgstr "快捷操作"
 
@@ -2723,8 +2920,13 @@ msgstr "推理等级"
 msgid "Recent"
 msgstr "最近"
 
-#: src/features/settings/integrations/mcp-settings.tsx:67
-#: src/features/settings/integrations/mcp-settings.tsx:247
+#: src/features/settings/packages/catalog.tsx:70
+#: src/features/settings/packages/catalog.tsx:93
+msgid "Recently published"
+msgstr "最近发布"
+
+#: src/features/settings/integrations/mcp-settings.tsx:69
+#: src/features/settings/integrations/mcp-settings.tsx:251
 msgid "Reconnect"
 msgstr "重新连接"
 
@@ -2732,11 +2934,11 @@ msgstr "重新连接"
 msgid "Reconnecting · Attempt {reconnectAttempt}"
 msgstr "正在重新连接 · 第 {reconnectAttempt} 次"
 
-#: src/features/settings/integrations/mcp-settings.tsx:52
+#: src/features/settings/integrations/mcp-settings.tsx:54
 msgid "Reconnecting MCP servers and checking their tools…"
 msgstr "正在重新连接 MCP 服务器并检查工具…"
 
-#: src/features/settings/integrations/mcp-settings.tsx:247
+#: src/features/settings/integrations/mcp-settings.tsx:251
 msgid "Reconnecting…"
 msgstr "正在重新连接…"
 
@@ -2745,7 +2947,7 @@ msgid "Recorded model calls"
 msgstr "有用量记录的模型调用"
 
 #: src/features/composer/add-menu.tsx:43
-#: src/features/composer/completion/use-input-completion.ts:100
+#: src/features/composer/completion/use-input-completion.ts:149
 #: src/features/files/project-file-picker.tsx:59
 msgid "Reference project files"
 msgstr "引用项目文件"
@@ -2773,11 +2975,11 @@ msgstr "重新加载"
 msgid "Reload page"
 msgstr "重新加载页面"
 
-#: src/features/composer/commands/catalog.ts:36
+#: src/features/composer/commands/catalog.ts:70
 msgid "Reload Pi resources"
 msgstr "重新加载 Pi 资源"
 
-#: src/features/conversation/conversation-usage.tsx:67
+#: src/features/conversation/conversation-usage.tsx:74
 msgid "Remaining"
 msgstr "剩余空间"
 
@@ -2856,7 +3058,7 @@ msgstr "正在移除…"
 msgid "Rename"
 msgstr "重命名"
 
-#: src/features/composer/commands/catalog.ts:17
+#: src/features/composer/commands/catalog.ts:44
 #: src/features/threads/rename-thread-dialog.tsx:27
 msgid "Rename chat"
 msgstr "重命名聊天"
@@ -2869,9 +3071,13 @@ msgstr "用方向键移动第 {position} 行模型"
 msgid "Replace key"
 msgstr "更换密钥"
 
-#: src/features/conversation/run-notifications.ts:35
+#: src/features/conversation/run-notifications.ts:39
 msgid "Reply complete"
 msgstr "回复已完成"
+
+#: src/features/settings/packages/package-detail.tsx:101
+msgid "Repository"
+msgstr "代码仓库"
 
 #: src/features/shell/app-shell.tsx:151
 msgid "Resize sidebar"
@@ -2911,6 +3117,8 @@ msgid "Result type"
 msgstr "结果类型"
 
 #: src/features/composer/model-picker/model-list-view.tsx:71
+#: src/features/conversation/conversation-placeholder.tsx:17
+#: src/features/extensions/text.ts:10
 #: src/features/projects/browse-project-folders.tsx:95
 #: src/features/remote/pair-phone-dialog.tsx:166
 #: src/features/remote/paired-devices-dialog.tsx:129
@@ -2919,6 +3127,9 @@ msgstr "结果类型"
 #: src/features/settings/model-providers/add-provider-form.tsx:130
 #: src/features/settings/model-providers/model-provider-settings.tsx:133
 #: src/features/settings/model-providers/radius-search.tsx:30
+#: src/features/settings/packages/catalog.tsx:80
+#: src/features/settings/packages/marketplace.tsx:34
+#: src/features/settings/packages/package-detail.tsx:84
 #: src/features/sidebar/activity/activity-sidebar.tsx:70
 msgid "Retry"
 msgstr "重试"
@@ -2960,6 +3171,7 @@ msgstr "正在运行脚本"
 msgid "Running a script on the page"
 msgstr "正在运行页面脚本"
 
+#: src/features/extensions/text.ts:11
 #: src/features/projects/edit-project-dialog.tsx:84
 #: src/features/remote/remote-host-dialog.tsx:164
 #: src/features/right-panel/file-editor/file-toolbar.tsx:101
@@ -3012,8 +3224,8 @@ msgstr "滚动到底部"
 
 #: src/features/shortcuts/registry.ts:18
 #: src/features/sidebar/sidebar-header.tsx:70
-#: src/features/threads/search-dialog.tsx:110
-#: src/features/threads/search-dialog.tsx:120
+#: src/features/threads/search-dialog.tsx:117
+#: src/features/threads/search-dialog.tsx:127
 msgid "Search"
 msgstr "搜索"
 
@@ -3026,7 +3238,7 @@ msgstr "搜索已归档的聊天"
 msgid "Search chats"
 msgstr "搜索聊天"
 
-#: src/features/threads/search-dialog.tsx:111
+#: src/features/threads/search-dialog.tsx:118
 msgid "Search chats and actions"
 msgstr "搜索聊天和操作"
 
@@ -3038,8 +3250,8 @@ msgstr "搜索文件或输入网址"
 msgid "Search MCP servers"
 msgstr "搜索 MCP 服务器"
 
-#: src/features/conversation/session-tree/branch-options.tsx:87
-#: src/features/conversation/session-tree/branch-options.tsx:88
+#: src/features/conversation/session-tree/branch-options.tsx:83
+#: src/features/conversation/session-tree/branch-options.tsx:84
 msgid "Search messages"
 msgstr "搜索消息"
 
@@ -3052,7 +3264,11 @@ msgstr "搜索模型"
 msgid "Search or enter a URL"
 msgstr "搜索或输入网址"
 
-#: src/features/threads/search-dialog.tsx:121
+#: src/features/settings/packages/catalog.tsx:37
+msgid "Search packages, authors or descriptions"
+msgstr "搜索插件、作者或描述"
+
+#: src/features/threads/search-dialog.tsx:128
 msgid "Search Pi"
 msgstr "搜索 Pi"
 
@@ -3137,7 +3353,7 @@ msgstr "选中文本操作"
 msgid "Selecting an option"
 msgstr "正在选择选项"
 
-#: src/features/composer/composer.tsx:370
+#: src/features/composer/composer.tsx:465
 #: src/features/conversation/user-message-editor.tsx:65
 msgid "Send"
 msgstr "发送"
@@ -3155,7 +3371,7 @@ msgstr "服务器 ID"
 msgid "Server name"
 msgstr "服务器名称"
 
-#: src/features/settings/integrations/mcp-settings.tsx:76
+#: src/features/settings/integrations/mcp-settings.tsx:78
 msgid "Servers"
 msgstr "服务器"
 
@@ -3180,7 +3396,6 @@ msgstr "为这条聊天设置新标题"
 msgid "Set API key"
 msgstr "设置 API 密钥"
 
-#: src/features/settings/integrations/mcp-settings.tsx:194
 #: src/features/settings/settings-button.tsx:10
 #: src/features/settings/settings-dialog.tsx:95
 #: src/features/settings/settings-navigation.tsx:33
@@ -3224,7 +3439,7 @@ msgstr "显示全部聊天"
 msgid "Show API key"
 msgstr "显示 API 密钥"
 
-#: src/features/composer/commands/catalog.ts:18
+#: src/features/composer/commands/catalog.ts:45
 msgid "Show chat information"
 msgstr "查看聊天信息"
 
@@ -3248,7 +3463,7 @@ msgstr "在文件管理器中显示"
 msgid "Show in Finder"
 msgstr "在 Finder 中显示"
 
-#: src/features/composer/commands/catalog.ts:35
+#: src/features/composer/commands/catalog.ts:69
 msgid "Show keyboard shortcuts"
 msgstr "查看键盘快捷键"
 
@@ -3367,6 +3582,7 @@ msgid "Skill name"
 msgstr "技能名称"
 
 #: src/features/settings/integrations/integrations-panel.tsx:52
+#: src/features/settings/packages/kinds.ts:5
 msgid "Skills"
 msgstr "技能"
 
@@ -3379,13 +3595,17 @@ msgstr "第 {0} 张幻灯片"
 msgid "Small"
 msgstr "小"
 
-#: src/features/settings/integrations/mcp-settings.tsx:59
+#: src/features/settings/integrations/mcp-settings.tsx:61
 msgid "Some Pi MCP configuration could not be read. Check it in the Pi CLI and reconnect. Existing servers are still available."
 msgstr "部分 Pi MCP 配置无法读取。请在 Pi CLI 中检查配置后重新连接，现有服务器仍可继续使用。"
 
 #: src/features/right-panel/files/files-panel.tsx:199
 msgid "Some results are omitted. Try a more specific search."
 msgstr "部分结果未显示，请缩小搜索范围。"
+
+#: src/features/settings/packages/catalog.tsx:66
+msgid "Sort packages"
+msgstr "插件排序"
 
 #: src/features/settings/integrations/skill-settings.tsx:228
 msgid "Source"
@@ -3404,7 +3624,7 @@ msgstr "源文件夹"
 msgid "Space overview"
 msgstr "空间总览"
 
-#: src/features/composer/commands/catalog.ts:15
+#: src/features/composer/commands/catalog.ts:42
 #: src/features/shortcuts/registry.ts:16
 msgid "Start a new chat"
 msgstr "开始新聊天"
@@ -3421,7 +3641,7 @@ msgstr "状态"
 msgid "Steering"
 msgstr "待插入"
 
-#: src/features/composer/composer.tsx:354
+#: src/features/composer/composer.tsx:263
 msgid "Stop generating"
 msgstr "停止生成"
 
@@ -3476,63 +3696,63 @@ msgstr "最多同时打开 ${maxTerminalsPerOwner} 个终端"
 msgid "Text"
 msgstr "文本"
 
-#: src/i18n/error-message.ts:85
+#: src/i18n/error-message.ts:88
 msgid "The backend request timed out"
 msgstr "后端请求超时"
 
-#: src/i18n/error-message.ts:86
+#: src/i18n/error-message.ts:89
 msgid "The backend returned an invalid response"
 msgstr "后端响应不符合协议"
 
-#: src/i18n/error-message.ts:70
+#: src/i18n/error-message.ts:73
 msgid "The chat moved to another project. Select the file references again."
 msgstr "会话的项目已改变，请重新选择引用文件"
 
-#: src/i18n/error-message.ts:74
+#: src/i18n/error-message.ts:77
 msgid "The connection credentials are invalid. Reopen Pi Desktop."
 msgstr "连接凭证无效，请重新打开 Pi Desktop"
 
-#: src/i18n/error-message.ts:106
+#: src/i18n/error-message.ts:109
 msgid "The connection is not authorized"
 msgstr "连接未获授权"
 
-#: src/i18n/error-message.ts:83
+#: src/i18n/error-message.ts:86
 msgid "The connection to the local backend timed out"
 msgstr "连接本地后端超时"
 
-#: src/i18n/error-message.ts:80
+#: src/i18n/error-message.ts:83
 msgid "The connection to the local backend was lost"
 msgstr "本机后端连接已断开"
 
-#: src/i18n/error-message.ts:84
+#: src/i18n/error-message.ts:87
 msgid "The connection to the remote host timed out"
 msgstr "连接远程主机超时"
 
-#: src/i18n/error-message.ts:81
+#: src/i18n/error-message.ts:84
 msgid "The connection to the remote host was lost"
 msgstr "远程主机连接已断开"
 
-#: src/i18n/error-message.ts:77
+#: src/i18n/error-message.ts:80
 msgid "The connection was closed"
 msgstr "连接已关闭"
 
-#: src/i18n/error-message.ts:97
+#: src/i18n/error-message.ts:100
 msgid "The desktop window did not respond"
 msgstr "桌面窗口未响应"
 
-#: src/i18n/error-message.ts:54
+#: src/i18n/error-message.ts:57
 msgid "The endpoint rejected the model list request. Check the API key."
 msgstr "接口拒绝了模型列表请求，请检查 API 密钥。"
 
-#: src/i18n/error-message.ts:32
+#: src/i18n/error-message.ts:35
 msgid "The file does not exist or cannot be accessed"
 msgstr "文件不存在或无法访问"
 
-#: src/i18n/error-message.ts:35
+#: src/i18n/error-message.ts:38
 msgid "The file does not exist or cannot be read"
 msgstr "文件不存在或无法读取"
 
-#: src/i18n/error-message.ts:47
+#: src/i18n/error-message.ts:50
 msgid "The folder does not exist or cannot be accessed"
 msgstr "目录不存在或无法访问"
 
@@ -3556,20 +3776,20 @@ msgstr "消息尚未保存"
 msgid "The message no longer exists"
 msgstr "消息已不存在"
 
-#: src/features/composer/composer.tsx:118
-#: src/features/composer/composer.tsx:360
+#: src/features/composer/composer.tsx:145
+#: src/features/composer/composer.tsx:271
 msgid "The operation failed. Try again."
 msgstr "操作失败，请重试"
 
-#: src/i18n/error-message.ts:65
+#: src/i18n/error-message.ts:68
 msgid "The original message has nothing to resend"
 msgstr "原消息没有可重发的内容"
 
-#: src/i18n/error-message.ts:78
+#: src/i18n/error-message.ts:81
 msgid "The page has no local backend connection configured"
 msgstr "页面未配置本地后端连接"
 
-#: src/i18n/error-message.ts:95
+#: src/i18n/error-message.ts:98
 msgid "The pairing connection was closed"
 msgstr "配对连接已关闭。"
 
@@ -3577,23 +3797,23 @@ msgstr "配对连接已关闭。"
 msgid "The pairing QR code has expired."
 msgstr "配对二维码已过期。"
 
-#: src/i18n/error-message.ts:91
+#: src/i18n/error-message.ts:94
 msgid "The pairing response was invalid"
 msgstr "无效的配对响应。"
 
-#: src/i18n/error-message.ts:63
+#: src/i18n/error-message.ts:66
 msgid "The previous reply is still generating"
 msgstr "上一轮仍在生成"
 
-#: src/i18n/error-message.ts:90
+#: src/i18n/error-message.ts:93
 msgid "The relay connection timed out"
 msgstr "连接中转超时。"
 
-#: src/i18n/error-message.ts:92
+#: src/i18n/error-message.ts:95
 msgid "The relay rejected the connection from this computer."
 msgstr "中转拒绝了这台电脑的连接。"
 
-#: src/i18n/error-message.ts:76
+#: src/i18n/error-message.ts:79
 msgid "The request is too large. Shorten the text or remove some images."
 msgstr "请求内容过大，请缩短文本或减少图片"
 
@@ -3605,11 +3825,11 @@ msgstr "回复已达到输出上限。"
 msgid "The run location will switch back to this computer."
 msgstr "运行位置会切回此计算机。"
 
-#: src/i18n/error-message.ts:60
+#: src/i18n/error-message.ts:63
 msgid "The selected model is unavailable. Check Pi's model and authentication settings."
 msgstr "所选模型不可用，请检查 Pi 的模型和认证配置"
 
-#: src/i18n/error-message.ts:57
+#: src/i18n/error-message.ts:60
 msgid "The sign-in step has changed"
 msgstr "登录步骤已变化"
 
@@ -3633,6 +3853,10 @@ msgstr "主题"
 msgid "theme light dark system text size density"
 msgstr "主题 浅色 深色 跟随系统 字号 密度"
 
+#: src/features/settings/packages/kinds.ts:5
+msgid "Themes"
+msgstr "主题"
+
 #: src/i18n/error-message.ts:17
 msgid "There are no messages to export"
 msgstr "没有可导出的消息"
@@ -3645,7 +3869,7 @@ msgstr "用户级或当前项目的 Skills 目录中还没有技能。"
 msgid "There are no skills in the user Skills directory yet."
 msgstr "用户级 Skills 目录中还没有技能。"
 
-#: src/features/composer/commands/use-composer-commands.ts:161
+#: src/features/composer/commands/use-composer-commands.ts:163
 msgid "There is no assistant reply to copy"
 msgstr "暂无可复制的助手回复"
 
@@ -3653,24 +3877,33 @@ msgstr "暂无可复制的助手回复"
 msgid "These devices can connect to this computer."
 msgstr "这些设备可以连接到这台电脑。"
 
-#: src/features/conversation/activity-batch.tsx:29
+#: src/features/conversation/activity-batch.tsx:33
 msgid "Thinking"
 msgstr "思考"
 
-#: src/features/conversation/activity-batch.tsx:30
+#: src/features/conversation/activity-batch.tsx:34
 msgid "Thinking…"
 msgstr "正在思考…"
 
-#: src/i18n/error-message.ts:75
+#: src/i18n/error-message.ts:78
 msgid "This action requires a local desktop window"
 msgstr "此操作需要本机桌面窗口"
 
-#: src/features/conversation/use-conversation-content.tsx:55
-#: src/i18n/error-message.ts:67
+#: src/features/settings/packages/package-actions.tsx:87
+msgid "This changes global Pi packages for both Pi Desktop and Pi TUI on the server."
+msgstr "此操作会修改服务端的全局 Pi 插件包，同时影响 Pi Desktop 和 Pi TUI。"
+
+#. placeholder {0}: m.project?.name
+#: src/features/settings/packages/package-actions.tsx:86
+msgid "This changes Pi packages for project {0} and affects Pi TUI in this project."
+msgstr "此操作会修改项目 {0} 的 Pi 插件包，同时影响该项目中的 Pi TUI。"
+
+#: src/features/conversation/use-conversation-content.tsx:62
+#: src/i18n/error-message.ts:70
 msgid "This chat is archived"
 msgstr "会话已经归档"
 
-#: src/i18n/error-message.ts:73
+#: src/i18n/error-message.ts:76
 msgid "This chat's project has changed"
 msgstr "会话的项目已改变"
 
@@ -3686,7 +3919,7 @@ msgstr "将清除所有未发送的草稿、待发送图片、文件引用和本
 msgid "This computer"
 msgstr "此计算机"
 
-#: src/i18n/error-message.ts:82
+#: src/i18n/error-message.ts:85
 msgid "This device is no longer paired. Pair it again to connect."
 msgstr "此设备的配对已失效，请重新配对。"
 
@@ -3694,15 +3927,15 @@ msgstr "此设备的配对已失效，请重新配对。"
 msgid "This device will disconnect and will need to pair again."
 msgstr "此设备将断开连接，需要重新配对后才能连接。"
 
-#: src/i18n/error-message.ts:40
+#: src/i18n/error-message.ts:43
 msgid "This file changed on disk. Copy your edits before reloading the file."
 msgstr "磁盘上的文件已更改。请先复制你的编辑内容，再重新加载文件。"
 
-#: src/i18n/error-message.ts:42
+#: src/i18n/error-message.ts:45
 msgid "This file does not support text editing"
 msgstr "此文件不支持文本编辑"
 
-#: src/i18n/error-message.ts:37
+#: src/i18n/error-message.ts:40
 msgid "This file does not support text preview"
 msgstr "此文件不支持文本预览"
 
@@ -3710,7 +3943,7 @@ msgstr "此文件不支持文本预览"
 msgid "This file is empty"
 msgstr "此文件为空"
 
-#: src/i18n/error-message.ts:43
+#: src/i18n/error-message.ts:46
 msgid "This file is too large to edit here"
 msgstr "文件太大，无法在此编辑"
 
@@ -3718,7 +3951,7 @@ msgstr "文件太大，无法在此编辑"
 msgid "This file is too long to preview in full."
 msgstr "文件较长，预览已截断。"
 
-#: src/i18n/error-message.ts:45
+#: src/i18n/error-message.ts:48
 msgid "This folder is already a project"
 msgstr "此目录已登记为项目"
 
@@ -3730,11 +3963,11 @@ msgstr "此目录受信任"
 msgid "This folder is untrusted"
 msgstr "此目录未受信任"
 
-#: src/i18n/error-message.ts:39
+#: src/i18n/error-message.ts:42
 msgid "This image is too large to preview"
 msgstr "图片太大，无法预览"
 
-#: src/i18n/error-message.ts:72
+#: src/i18n/error-message.ts:75
 msgid "This model does not support images. Choose another model to send them."
 msgstr "当前模型不支持图片，请切换模型后再发送"
 
@@ -3746,27 +3979,31 @@ msgstr "演示文稿已更改，旧版本的标注未迁移。"
 msgid "This presentation has no slides."
 msgstr "此演示文稿没有幻灯片。"
 
-#: src/i18n/error-message.ts:38
+#: src/i18n/error-message.ts:41
 msgid "This presentation is too large to preview"
 msgstr "演示文稿太大，无法预览"
+
+#: src/features/settings/packages/marketplace.tsx:40
+msgid "This project is untrusted. Only global packages are available."
+msgstr "此项目未受信任，仅可使用全局插件包。"
 
 #: src/features/settings/integrations/integrations-panel.tsx:37
 msgid "This project is untrusted. Only user integrations are available."
 msgstr "该项目未受信任，目前仅可使用用户级集成。"
 
-#: src/i18n/error-message.ts:51
+#: src/i18n/error-message.ts:54
 msgid "This provider ID already exists"
 msgstr "此供应商 ID 已存在"
 
-#: src/features/settings/integrations/mcp-settings.tsx:238
+#: src/features/settings/integrations/mcp-settings.tsx:242
 msgid "This server is disabled and will not connect."
 msgstr "服务器已停用，不会连接。"
 
-#: src/features/settings/integrations/mcp-settings.tsx:196
+#: src/features/settings/integrations/mcp-settings.tsx:198
 msgid "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
 msgstr "此服务器需要认证。请先在 Pi CLI 中完成认证，然后重新连接。"
 
-#: src/i18n/error-message.ts:55
+#: src/i18n/error-message.ts:58
 msgid "This sign-in method is unavailable"
 msgstr "此登录方式不可用"
 
@@ -3774,7 +4011,7 @@ msgstr "此登录方式不可用"
 msgid "This site blocks embedding through X-Frame-Options or Content Security Policy."
 msgstr "该网站不允许被嵌入其他页面（X-Frame-Options 或 CSP 限制）。"
 
-#: src/i18n/error-message.ts:68
+#: src/i18n/error-message.ts:71
 msgid "This skill is disabled. Enable it in Settings to use it."
 msgstr "该技能已停用，请在设置中重新启用"
 
@@ -3787,16 +4024,20 @@ msgstr "今天"
 msgid "Toggle sidebar"
 msgstr "切换侧边栏"
 
-#: src/features/conversation/activity-batch.tsx:72
+#: src/features/conversation/activity-batch.tsx:80
 msgid "Tool calls"
 msgstr "工具调用"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:54
+msgid "Tool exposure"
+msgstr "工具暴露方式"
 
 #: src/features/conversation/tool-input-preview.tsx:11
 msgid "Tool input"
 msgstr "工具参数"
 
 #. placeholder {0}: server.tools.length
-#: src/features/settings/integrations/mcp-settings.tsx:227
+#: src/features/settings/integrations/mcp-settings.tsx:230
 msgid "Tools ({0})"
 msgstr "工具（{0}）"
 
@@ -3804,7 +4045,7 @@ msgstr "工具（{0}）"
 msgid "Total tokens"
 msgstr "总 token 数"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:39
+#: src/features/settings/integrations/mcp-connection-fields.tsx:41
 msgid "Transport"
 msgstr "传输方式"
 
@@ -3812,7 +4053,7 @@ msgstr "传输方式"
 msgid "Trust folder"
 msgstr "信任此目录"
 
-#: src/i18n/error-message.ts:27
+#: src/i18n/error-message.ts:30
 msgid "Trust this project to add resources to it"
 msgstr "信任此项目后即可添加项目资源"
 
@@ -3825,7 +4066,7 @@ msgstr "第 {previewTurn} 轮"
 msgid "Turn {turn}"
 msgstr "第 {turn} 轮"
 
-#: src/features/conversation/turn-navigation/conversation-turn-navigator.tsx:32
+#: src/features/conversation/turn-navigation/conversation-turn-navigator.tsx:31
 msgid "Turn bookmark could not be saved on this device."
 msgstr "无法在此设备上保存轮次收藏。"
 
@@ -3866,6 +4107,11 @@ msgstr "取消归档：{0}"
 msgid "Uncached input"
 msgstr "未缓存输入"
 
+#: src/features/settings/packages/package-actions.tsx:47
+#: src/features/settings/packages/package-actions.tsx:55
+msgid "Uninstall"
+msgstr "卸载"
+
 #: src/features/right-panel/terminal/use-terminal.ts:83
 msgid "Unknown"
 msgstr "未知"
@@ -3876,7 +4122,7 @@ msgid "Unknown chat"
 msgstr "未知会话"
 
 #: src/features/right-panel/terminal/use-terminal.ts:72
-#: src/i18n/error-message.ts:117
+#: src/i18n/error-message.ts:120
 msgid "Unknown error"
 msgstr "未知错误"
 
@@ -3884,7 +4130,7 @@ msgstr "未知错误"
 msgid "Unknown project"
 msgstr "未知项目"
 
-#: src/i18n/error-message.ts:103
+#: src/i18n/error-message.ts:106
 msgid "Unknown request method"
 msgstr "未知请求方法"
 
@@ -3904,7 +4150,6 @@ msgstr "未读"
 msgid "Unsaved changes"
 msgstr "有未保存的更改"
 
-#: src/features/settings/integrations/mcp-settings.tsx:24
 #: ../ui/src/components/markdown/unverified-image.tsx:30
 msgid "Unverified image"
 msgstr "未经验证的图像"
@@ -3913,6 +4158,11 @@ msgstr "未经验证的图像"
 msgid "Up"
 msgstr "上一级"
 
+#: src/features/settings/packages/package-actions.tsx:39
+#: src/features/settings/packages/package-actions.tsx:55
+msgid "Update"
+msgstr "更新"
+
 #: src/features/remote/pair-phone-dialog.tsx:88
 msgid "Update the relay to enable phone pairing from settings."
 msgstr "更新中转服务后，即可在设置中配对手机。"
@@ -3920,6 +4170,10 @@ msgstr "更新中转服务后，即可在设置中配对手机。"
 #: src/features/remote/paired-devices-dialog.tsx:63
 msgid "Update the relay to manage paired devices."
 msgstr "请更新中转服务以管理已配对设备。"
+
+#: src/features/settings/packages/marketplace.tsx:61
+msgid "Updates"
+msgstr "可更新"
 
 #: src/features/settings/integrations/skill-settings.tsx:168
 msgid "Updating…"
@@ -3936,6 +4190,10 @@ msgstr "用量"
 #: src/features/settings/model-providers/add-provider-form.tsx:50
 msgid "Use an API key"
 msgstr "使用 API 密钥"
+
+#: src/features/extensions/editor-choice.tsx:25
+msgid "Use desktop editor"
+msgstr "切回桌面输入框"
 
 #: src/features/settings/model-providers/custom-provider-form.tsx:227
 msgid "Use each model’s protocol"
@@ -3957,21 +4215,25 @@ msgstr "可使用小写字母、数字及单个连字符。"
 msgid "Use Pi on this computer to sign in with this method."
 msgstr "请在本机的 Pi 中使用此方式登录。"
 
+#: src/features/extensions/editor-choice.tsx:25
+msgid "Use Pi terminal editor"
+msgstr "使用 Pi 终端编辑器"
+
 #: src/features/shortcuts/shortcuts-panel.tsx:29
 msgid "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
 msgstr "点击铅笔重新录制；垃圾桶清除该快捷键，清除或修改后可用「恢复默认」还原。"
 
-#: src/i18n/error-message.ts:89
+#: src/i18n/error-message.ts:92
 msgid "Use wss:// for a public relay. Local testing can use ws://."
 msgstr "公网中继使用 wss://，本机测试可以使用 ws://。"
 
-#: src/features/conversation/conversation-usage.tsx:61
+#: src/features/conversation/conversation-usage.tsx:68
 msgid "Used / limit"
 msgstr "已用 / 上限"
 
-#: src/features/conversation/session-tree/branch-options.tsx:109
-#: src/features/settings/integrations/mcp-settings.tsx:153
-#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/conversation/session-tree/branch-options.tsx:105
+#: src/features/settings/integrations/mcp-settings.tsx:155
+#: src/features/settings/integrations/mcp-settings.tsx:220
 #: src/features/settings/integrations/skill-settings.tsx:176
 #: src/features/settings/integrations/skill-settings.tsx:229
 msgid "User"
@@ -4003,7 +4265,7 @@ msgstr "在分栏查看变更"
 
 #. placeholder {0}: server.name
 #. placeholder {0}: skill.name
-#: src/features/settings/integrations/mcp-settings.tsx:208
+#: src/features/settings/integrations/mcp-settings.tsx:210
 #: src/features/settings/integrations/skill-settings.tsx:147
 msgid "View details for {0}"
 msgstr "查看 {0} 详情"
@@ -4070,13 +4332,18 @@ msgstr "Pi 应在什么情况下使用这个技能？"
 #: src/features/settings/archived/archived-chats-panel.tsx:27
 #: src/features/settings/archived/use-archived-groups.ts:32
 #: src/features/threads/move-thread-dialog.tsx:52
-#: src/features/threads/search-dialog.tsx:114
+#: src/features/threads/search-dialog.tsx:121
 msgid "Without a project"
 msgstr "无项目"
 
 #: src/features/composer/composer-utility-rail.tsx:108
 msgid "Work outside a project"
 msgstr "不在项目中工作"
+
+#: src/features/settings/packages/marketplace.tsx:45
+#: src/features/settings/packages/package-actions.tsx:100
+msgid "Working…"
+msgstr "处理中…"
 
 #: src/features/right-panel/file-editor/file-workspace.tsx:150
 msgid "Workspace files"
@@ -4091,6 +4358,10 @@ msgstr "正在写入"
 #: src/features/conversation/tool-row.tsx:112
 msgid "Wrote"
 msgstr "已写入"
+
+#: src/features/extensions/text.ts:5
+msgid "Yes"
+msgstr "是"
 
 #: src/features/conversation/format-time.ts:16
 #: src/features/sidebar/activity/activity-sidebar.tsx:81
@@ -4121,24 +4392,3 @@ msgstr "对「{0}」的编辑将丢失。"
 #: src/features/settings/model-providers/radius-search-check.tsx:20
 msgid "Your organization has web search turned off. An owner or admin can enable it in Radius."
 msgstr "当前组织尚未开启网页搜索。组织所有者或管理员可以前往 Radius 开启。"
-
-msgid "Direct tools"
-msgstr "直接调用"
-
-msgid "CodeMode scripts"
-msgstr "CodeMode 脚本"
-
-msgid "Discover on demand"
-msgstr "按需发现"
-
-msgid "Hidden tools"
-msgstr "工具已隐藏"
-
-msgid "Tool exposure"
-msgstr "工具暴露方式"
-
-msgid "CodeMode is off"
-msgstr "CodeMode 已关闭"
-
-msgid "Enable CodeMode in plugin settings to use this server."
-msgstr "在插件设置中开启 CodeMode，即可使用此服务器。"

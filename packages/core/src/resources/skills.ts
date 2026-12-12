@@ -16,8 +16,8 @@ function scopeOf(skill: Skill): SkillScope {
   return skill.sourceInfo.scope === "project" ? "project" : "user";
 }
 
-function scopedResources(cwd: string, projectId: string | null, override?: Parameters<typeof sessionResources>[3]) {
-  return sessionResources(cwd, sessionSettings(cwd, projectId !== null), [], override);
+function scopedResources(cwd: string, projectId: string | null, override?: Parameters<typeof sessionResources>[2]) {
+  return sessionResources(cwd, sessionSettings(cwd, projectId !== null), override);
 }
 
 type NewSkill = Pick<MethodParams<"skills.add">, "scope" | "name" | "description" | "content">;

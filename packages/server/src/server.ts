@@ -13,7 +13,7 @@ import {
 } from "@pi-desktop/storage";
 import type { HostActions } from "./desktop/host-actions.js";
 import { createDispatcher } from "./rpc/dispatcher.js";
-import { createHandlers } from "./rpc/handlers.js";
+import { createHandlers, extensionAudience } from "./rpc/handlers.js";
 import { mobilePairingHandlers } from "./rpc/mobile-pairing.js";
 import { modelProviderHandlers } from "./rpc/model-providers.js";
 import { ProjectFolders } from "./rpc/project-folders.js";
@@ -71,12 +71,18 @@ export async function startServer(options: ServerOptions) {
     lifecycle: (event) => sockets.notify("chat.lifecycle", event),
     contentReplaced: (event) => sockets.notify("chat.contentReplaced", event),
     finished: (event) => sockets.notify("chat.finished", event),
-  }, skills, () => preferences.get());
+  }, skills, () => preferences.get(), {
+    changed: (audience) => sockets.notify("extensions.changed", {}, peer => extensionAudience(peer) === audience),
+    notify: (audience, event) => sockets.notify("extensions.notify", event, peer => extensionAudience(peer) === audience),
+  });
   const terminals = new Terminals(projects, {
     output: ({ ownerId, ...event }) => sockets.notifyPeer(ownerId, "terminal.output", event),
     exit: ({ ownerId, ...event }) => sockets.notifyPeer(ownerId, "terminal.exit", event),
   });
-  const notifyModelsChanged = () => sockets.notify("models.changed", {});
+  const notifyModelsChanged = () => {
+    chat.invalidateResources();
+    sockets.notify("models.changed", {});
+  };
   const modelAuth = new ModelProviderAuth(notifyModelsChanged);
   const relay = new DesktopRelay(database, (emit) => sockets.openRemotePeer(emit), options.relayDefaults);
   const receive = createDispatcher(
@@ -90,7 +96,11 @@ export async function startServer(options: ServerOptions) {
       token,
       () => sockets.notify("threads.readChanged", {}),
       (threadId) => sockets.notify("threads.changed", { threadId }),
+      (threadId) => sockets.notify("extensions.registered", { threadId }),
+      (peer, from, threadId, draft) => sockets.notifyPeer(peer, "threads.replaced", { from, threadId, draft }),
       notifyModelsChanged,
+      (projectId)=>sockets.notify("packages.changed",{projectId}),
+      data=>sockets.notify("packages.progress",data),
       modelProviderHandlers(modelAuth, notifyModelsChanged, options.hostActions),
       mobilePairingHandlers(relay),
       new ProjectFolders(options.projectBrowseRoots, options.personalDirectory),
@@ -108,6 +118,7 @@ export async function startServer(options: ServerOptions) {
     return (closing ??= (async () => {
       const httpClosed = new Promise<void>((resolve) => http.close(() => resolve()));
       relay.close();
+      chat.runtimes.closeDialogs();
       await sockets.close();
       terminals.closeAll();
       await modelAuth.close();

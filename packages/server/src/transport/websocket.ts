@@ -95,9 +95,9 @@ export function createSockets(
     }
   }, 25_000).unref();
 
-  const notify = <N extends NotificationName>(method: N, params: NotificationParams<N>) => {
+  const notify = <N extends NotificationName>(method: N, params: NotificationParams<N>, accepts?: (peer: ConnectionState) => boolean) => {
     const frame = JSON.stringify({ jsonrpc: "2.0", method, params });
-    for (const [peer, emit] of connections) if (peer.initialized) emit(frame);
+    for (const [peer, emit] of connections) if (peer.initialized && (!accepts || accepts(peer))) emit(frame);
   };
 
   /** 只推送给指定连接，用于终端输出这类属于单个连接的数据。 */

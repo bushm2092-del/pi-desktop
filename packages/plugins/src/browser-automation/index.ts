@@ -70,5 +70,5 @@ export function createBrowserAutomationPlugin(
       },
     });
   };
-  return { extension, tools: codeModeEnabled ? ["browser_*"] : browserToolNames };
+  return { extension, tools: codeModeEnabled ? [] : browserToolNames };
 }

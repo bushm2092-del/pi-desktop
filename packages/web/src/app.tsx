@@ -1,3 +1,4 @@
+import { ExtensionHost } from "./features/extensions/extension-host";
 import type { PairingInvitation } from "@pi-desktop/platform/pairing";
 import { rendererPlatform } from "@pi-desktop/platform/renderer";
 import { Toaster } from "@pi-desktop/ui/components/toast";
@@ -35,6 +36,7 @@ export function App({ initialPairing }: { initialPairing: PairingInvitation | nu
         <RemoveProjectDialog />
         <SearchDialog />
         <SettingsDialog />
+        <ExtensionHost />
         <Toaster />
       </TooltipProvider>
     </RpcProvider>

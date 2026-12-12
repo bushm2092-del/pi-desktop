@@ -60,6 +60,19 @@ export function sessionHistory(threadId: string, manager: SessionManager, entrie
   const cwd = manager.getCwd();
 
   for (const entry of entries) {
+    if (entry.type === "custom_message") {
+      if (!entry.display) continue;
+      const content = messageText(entry.content);
+      const images = Array.isArray(entry.content) ? entry.content.flatMap(block => {
+        const parsed = chatImageSchema.safeParse(block);
+        return parsed.success ? [parsed.data] : [];
+      }) : [];
+      if (content || images.length) messages.push({
+        id: threadId + ":extension:" + entry.id, entryId: entry.id, threadId, role: "extension",
+        customType: entry.customType, content, images, createdAt: entryTime(entry.timestamp, 0), status: "done",
+      });
+      continue;
+    }
     if (entry.type === "compaction") {
       const last = messages.at(-1);
       if (last) {
@@ -115,6 +128,7 @@ export function sessionHistory(threadId: string, manager: SessionManager, entrie
         assistant.status = status;
       } else {
         assistant = turnMessage(threadId, turn, "assistant", content, status, message.timestamp);
+        if (previous?.role === "extension" && messages.some(item => item.id === assistant?.id)) assistant.id += ":" + entry.id;
         messages.push(assistant);
       }
       assistant.lifecycle = {

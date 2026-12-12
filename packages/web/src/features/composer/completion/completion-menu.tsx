@@ -12,6 +12,8 @@ export type CompletionItem =
       name: string;
       description: string;
       argumentHint?: string;
+      argumentValue?: string;
+      suggestion?: number;
       builtin?: boolean;
       icon?: CommandIcon;
     }
@@ -48,14 +50,16 @@ export function CompletionMenu({
         const label = item.kind === "command" ? skillLabel(item.name) : undefined;
         const Icon = item.kind === "command" ? (item.icon ?? (label ? SkillIcon : Terminal)) : undefined;
         const description =
-          item.kind === "command"
-            ? item.description
-            : item.relativePath === item.name
-              ? undefined
-              : item.relativePath;
+          item.kind === "command" ? item.description : item.relativePath === item.name ? undefined : item.relativePath;
         return (
           <MenuOption
-            key={item.kind === "command" ? item.name : item.path}
+            key={
+              item.kind === "command"
+                ? item.suggestion !== undefined
+                  ? "plugin:" + item.suggestion
+                  : (item.argumentValue ?? item.name)
+                : item.path
+            }
             id={`${id}-${index}`}
             active={index === active}
             icon={

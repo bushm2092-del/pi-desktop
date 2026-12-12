@@ -2,6 +2,7 @@ export interface InputToken {
   kind: "command" | "file";
   query: string;
   leading?: boolean;
+  argumentFor?: string;
   start: number;
   end: number;
 }

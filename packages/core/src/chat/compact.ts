@@ -1,19 +1,7 @@
-import type { SessionRecord } from "../repository.js";
+import type { AgentSession } from "@earendil-works/pi-coding-agent";
 import { CoreError } from "../errors.js";
-import type { Skills } from "../resources/skills.js";
-import { readSession } from "../sessions/pi-sessions.js";
-import { createChatRuntime } from "./runtime.js";
 
-export async function compactSession(
-  record: SessionRecord,
-  skills: Skills,
-  signal: AbortSignal,
-  instructions?: string,
-) {
-  const manager = readSession(record);
-  if (!manager) throw new CoreError("Conflict", "会话没有可压缩的上下文", "compactionFailed");
-  const runtime = await createChatRuntime(manager, record.cwd, {}, { skills, projectId: record.projectId });
-  const { session } = runtime;
+export async function compactSession(session: AgentSession, signal: AbortSignal, instructions?: string) {
   const abort = () => session.abortCompaction();
   try {
     if (signal.aborted) return { canceled: true };
@@ -32,6 +20,5 @@ export async function compactSession(
     }
   } finally {
     signal.removeEventListener("abort", abort);
-    await runtime.dispose();
   }
 }

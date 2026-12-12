@@ -26,3 +26,4 @@ export { checkRadiusSearch } from "./resources/radius-search-check.js";
 export { enableRadiusSearch, radiusSearchStatus } from "./resources/radius-search.js";
 export { addMcp, listMcp, setMcpEnabled } from "./resources/mcp.js";
 export { projectTrust, sessionSettings } from "./sessions/pi-sessions.js";
+export { PackageService } from "./packages/manager.js";

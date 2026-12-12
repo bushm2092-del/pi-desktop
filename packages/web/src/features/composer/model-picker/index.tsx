@@ -35,7 +35,7 @@ export function ModelPicker({
   const openTo = useRef<"model" | "thinking">("model");
   const { model, effort } = useWorkspaceStore((state) => modelChoiceFor(state, draftKey));
   const setChoice = useWorkspaceStore((state) => state.setModelChoice);
-  const models = useModels();
+  const models = useModels(threadId);
   const automatic = useAutomaticModel(projectId, threadId);
   const selection = model ?? automatic.data ?? null;
   const selected = models.data?.find((item) => sameModel(selection, item));

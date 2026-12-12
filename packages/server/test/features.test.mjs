@@ -104,7 +104,8 @@ test("feature RPCs preserve sessions and enforce resource scope", { timeout: 30_
     ...originalPreferences,
     notifications: true,
   });
-  assert.deepEqual(await call("projects.trust", readParams), { cwd, trusted: true });
+  assert.deepEqual(await call("projects.trust", readParams), { cwd, trusted: false });
+  await call("projects.trust", { ...readParams, trusted: true });
   assert.ok((await call("skills.list", readParams)).skills.some(({ name }) => name === "workspace-note"));
   assert.deepEqual(await call("projects.trust", { ...readParams, trusted: false }), { cwd, trusted: false });
   const newSkill = { name: "added-note", description: 'Use when a request says "note: review".', content: "# Review\n\nReview the selected note." };

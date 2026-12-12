@@ -1,3 +1,4 @@
+import type { AgentSession } from "@earendil-works/pi-coding-agent";
 import { splitConversationQuotes, type MethodResult } from "@pi-desktop/protocol";
 import { CoreError } from "../errors.js";
 import type { SessionRecord } from "../repository.js";
@@ -37,11 +38,10 @@ export function sessionTree(record: SessionRecord): MethodResult<"threads.tree">
   return rows;
 }
 
-export function switchSessionBranch(record: SessionRecord, entryId: string) {
-  const manager = readSession(record);
-  const entry = manager?.getEntry(entryId);
+export async function switchSessionBranch(session: AgentSession, entryId: string) {
+  const manager = session.sessionManager;
+  const entry = manager.getEntry(entryId);
   if (
-    !manager ||
     entry?.type !== "message" ||
     (entry.message.role !== "user" && entry.message.role !== "assistant")
   ) {
@@ -51,10 +51,13 @@ export function switchSessionBranch(record: SessionRecord, entryId: string) {
   const draft = entry.message.role === "user"
     ? branchPrompt(manager, messageText(entry.message.content), entry.parentId)
     : undefined;
-  const leaf = entry.message.role === "user" ? entry.parentId : entryId;
-  if (leaf) manager.branch(leaf);
-  else manager.resetLeaf();
+  const result = await navigateTree(session, entryId);
+  return result.cancelled ? {} : { draft };
+}
+
+export async function navigateTree(session: AgentSession, entryId: string, options?: Parameters<AgentSession["navigateTree"]>[1]) {
+  const result = await session.navigateTree(entryId, options);
   // Pi reloads the last appended entry as its leaf. This marker persists the selection without entering model context.
-  manager.appendCustomEntry("pi-desktop:tree-position");
-  return { draft };
+  if (!result.cancelled) session.sessionManager.appendCustomEntry("pi-desktop:tree-position");
+  return result;
 }

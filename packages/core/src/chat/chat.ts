@@ -1,11 +1,20 @@
-import type { AgentSessionRuntime, SessionManager } from "@earendil-works/pi-coding-agent";
-import { splitConversationQuotes, type BrowserAutomation, type ChatImage, type MethodParams, type ModelSelection, type ThinkingLevel, type WorkspacePreferences } from "@pi-desktop/protocol";
+import type { ExtensionEvents } from "../extensions/ui.js";
+import type { AgentSessionRuntime } from "@earendil-works/pi-coding-agent";
+import {
+  splitConversationQuotes,
+  type ChatImage,
+  type MethodParams,
+  type ModelSelection,
+  type ThinkingLevel,
+  type WorkspacePreferences,
+} from "@pi-desktop/protocol";
 import { CoreError } from "../errors.js";
 import type { Sessions } from "../sessions/sessions.js";
+import { sessionHistory } from "../sessions/history.js";
 import { historyPage, liveHistoryPage } from "../sessions/history-page.js";
-import { openSession, readSession } from "../sessions/pi-sessions.js";
+import { readSession } from "../sessions/pi-sessions.js";
 import { ChatRun, type ChatEvents } from "./run.js";
-import { createChatRuntime } from "./runtime.js";
+import { ThreadRuntimes, type ChatHost } from "./thread-runtimes.js";
 import { resolvePromptReferences } from "./prompt-references.js";
 import type { Skills } from "../resources/skills.js";
 import { sessionTree, switchSessionBranch } from "../sessions/branch-commands.js";
@@ -22,73 +31,177 @@ interface ChatInput {
 
 interface ActiveRun {
   run: ChatRun;
-  runtime?: AgentSessionRuntime;
-  accepted?: boolean;
+  runtime: AgentSessionRuntime;
   usesBrowser: boolean;
 }
 
 export class Chat {
+  readonly runtimes: ThreadRuntimes;
+  private readonly transitions = new Map<string, Promise<unknown>>();
+  private readonly activations = new Map<string, Promise<void>>();
+  private readonly stoppedTransitions = new Set<string>();
   private readonly runs = new Map<string, ActiveRun>();
-  private readonly compactions = new Map<string, {
-    stop: () => void;
-    done: Promise<{ canceled: boolean }>;
-  }>();
+  private readonly compactions = new Map<
+    string,
+    {
+      stop: () => void;
+      done: Promise<{ canceled: boolean }>;
+    }
+  >();
 
   constructor(
     private readonly sessions: Sessions,
     private readonly events: ChatEvents,
     private readonly skills: Skills,
     private readonly getPreferences: () => Pick<WorkspacePreferences, "browserAutomationEnabled" | "codeModeEnabled">,
-  ) {}
+    extensionEvents: ExtensionEvents,
+  ) {
+    this.runtimes = new ThreadRuntimes(
+      sessions,
+      (id) => this.runs.has(id),
+      (id) => this.assertIdle(id),
+      skills,
+      getPreferences,
+      extensionEvents,
+      (id, runtime) => {
+        void this.shutdownThread(id, runtime).catch((error) => console.error("Pi extension shutdown", error));
+      },
+    );
+  }
+
+  private async shutdownThread(id: string, runtime: AgentSessionRuntime) {
+    // A plugin may request shutdown during session_start or while handling a command.
+    await this.runtimes.reservation(id);
+    await this.transitions.get(id);
+    await (this.runs.get(id)?.run.done ?? this.compactions.get(id)?.done);
+    if (this.runtimes.owns(id, runtime) && !this.transitions.has(id)) {
+      await this.release([id], () => {});
+    }
+  }
+
+  invalidateResources(projectId?: string) {
+    this.runtimes.invalidate(projectId);
+  }
+
+  private async transition<T>(ids: string[], action: () => Promise<T>) {
+    ids.forEach((id) => this.assertIdle(id));
+    const done = Promise.resolve().then(action);
+    ids.forEach((id) => this.transitions.set(id, done));
+    try {
+      return await done;
+    } finally {
+      for (const id of ids) {
+        this.transitions.delete(id);
+        this.stoppedTransitions.delete(id);
+      }
+    }
+  }
+
+  async release<T>(ids: string[], action: () => T) {
+    return this.transition(ids, async () => {
+      await Promise.all(ids.map((id) => this.runtimes.release(id)));
+      return action();
+    });
+  }
+
+  async activate(threadId: string, host: ChatHost) {
+    const activating = this.activations.get(threadId);
+    if (activating) return activating;
+    if (
+      (this.runtimes.has(threadId) && !this.runtimes.stale(threadId)) ||
+      this.runs.has(threadId) ||
+      this.transitions.has(threadId) ||
+      this.runtimes.reservation(threadId)
+    ) return;
+    const thread = this.sessions.require(threadId);
+    if (thread.archived || !thread.sessionFile) return;
+    const task = this.transition([threadId], async () => {
+      await this.runtimes.acquire(thread, host);
+      host.registered(threadId);
+    });
+    this.activations.set(threadId, task);
+    try {
+      await task;
+    } finally {
+      this.activations.delete(threadId);
+    }
+  }
+
+  shortcut(threadId: string, key: string, host: ChatHost) {
+    const invoke = () => this.runtimes.shortcut(threadId, key, host.audience);
+    return this.runs.has(threadId) ? invoke() : this.transition([threadId], invoke);
+  }
+
+  reload(threadId: string, host: ChatHost) {
+    return this.transition([threadId], () => this.runtimes.reload(this.unarchivedThread(threadId), host));
+  }
 
   history(params: MethodParams<"threads.history">) {
     const record = this.sessions.require(params.threadId);
     const active = this.runs.get(params.threadId);
-    if (active?.accepted) return liveHistoryPage(params, active.run.messages);
-    return historyPage(params, readSession(record));
+    if (active) return liveHistoryPage(params, active.run.messages);
+    return historyPage(params, this.runtimes.manager(record.id) ?? readSession(record));
   }
 
   messages(threadId: string) {
     const active = this.runs.get(threadId);
-    if (active?.accepted) {
+    if (active) {
       this.sessions.require(threadId);
       return active.run.messages;
     }
-    return this.sessions.messages(threadId);
+    const manager = this.runtimes.manager(threadId);
+    return manager ? sessionHistory(threadId, manager).messages : this.sessions.messages(threadId);
   }
 
   isRunning(threadId: string) {
-    return this.runs.get(threadId)?.accepted === true || this.compactions.has(threadId);
+    return this.runs.has(threadId) || this.compactions.has(threadId) || this.runtimes.isBusy(threadId);
   }
 
   assertIdle(threadId: string) {
-    if (this.runs.has(threadId) || this.compactions.has(threadId)) {
+    if (this.runtimes.reservation(threadId) || this.transitions.has(threadId) || this.isRunning(threadId)) {
       throw new CoreError("RunInProgress", "上一轮仍在生成", "runInProgress");
     }
   }
 
-  fork(threadId: string, entryId: string) {
-    this.assertIdle(threadId);
-    return this.sessions.fork(threadId, entryId).thread;
+  async replace({ threadId, targetId, forkBefore }: MethodParams<"threads.replace">, host: ChatHost) {
+    await this.activations.get(threadId);
+    return this.transition([threadId], () =>
+      this.runtimes.replace(
+        this.unarchivedThread(threadId),
+        host,
+        targetId ? this.unarchivedThread(targetId) : undefined,
+        forkBefore,
+      ),
+    );
   }
 
-  clone(threadId: string) {
-    this.assertIdle(threadId);
-    return this.sessions.clone(threadId);
+  fork(threadId: string, host: ChatHost, entryId?: string, position?: "at" | "before") {
+    return this.transition([threadId], () =>
+      this.runtimes.fork(this.unarchivedThread(threadId), host, entryId, position),
+    );
   }
 
   tree(threadId: string) {
     return sessionTree(this.sessions.require(threadId));
   }
 
-  navigate(threadId: string, entryId: string) {
-    return switchSessionBranch(this.editableThread(threadId), entryId);
+  navigate(threadId: string, entryId: string, host: ChatHost) {
+    return this.transition([threadId], async () => {
+      const thread = this.unarchivedThread(threadId);
+      if (!thread.sessionFile) throw new CoreError("NotFound", "消息已不存在", "messageNotFound");
+      const { session } = await this.runtimes.acquire(thread, host);
+      return switchSessionBranch(session, entryId);
+    });
   }
 
-  compact(threadId: string, instructions?: string) {
+  compact(threadId: string, instructions: string | undefined, host: ChatHost) {
     const thread = this.editableThread(threadId);
     const controller = new AbortController();
-    const done = compactSession(thread, this.skills, controller.signal, instructions);
+    if (!thread.sessionFile) throw new CoreError("Conflict", "会话没有可压缩的上下文", "compactionFailed");
+    const done = this.runtimes.acquire(thread, host).then(async ({ session }) => {
+      await session.settingsManager.reload();
+      return compactSession(session, controller.signal, instructions);
+    });
     this.compactions.set(threadId, { stop: () => controller.abort(), done });
     return done.finally(() => {
       this.compactions.delete(threadId);
@@ -106,74 +219,73 @@ export class Chat {
     return thread;
   }
 
-  async regenerate({ threadId, entryId, text }: MethodParams<"chat.regenerate">, browser?: BrowserAutomation) {
+  async regenerate({ threadId, entryId, text }: MethodParams<"chat.regenerate">, host: ChatHost) {
     this.assertIdle(threadId);
-    const { thread, prompt, branch } = this.sessions.fork(threadId, entryId, true);
+    const { prompt, entryId: userEntry } = this.sessions.promptAt(threadId, entryId);
+    const input = text ?? prompt.content;
+    if (!input.trim() && !prompt.images?.length)
+      throw new CoreError("Conflict", "原消息没有可重发的内容", "nothingToResend");
+    const thread = await this.fork(threadId, host, userEntry, "before");
+    if (!thread) return null;
     try {
-      if (!prompt) throw new CoreError("Conflict", "找不到这一轮的用户消息", "turnPromptNotFound");
-      const input = text ?? prompt.content;
-      if (!input.trim() && !prompt.images?.length) throw new CoreError("Conflict", "原消息没有可重发的内容", "nothingToResend");
-      const { result, start } = await this.prepare({ threadId: thread.id, text: input, images: prompt.images }, branch, browser);
-      return { result: { ...result, thread: this.sessions.require(thread.id) }, start };
+      const { result, start } = await this.prepare({ threadId: thread.id, text: input, images: prompt.images }, host);
+      return { result: { ...result, thread }, start };
     } catch (error) {
+      await this.runtimes.release(thread.id);
       await this.sessions.delete(thread.id);
       throw error;
     }
   }
 
-  async prepare({ threadId, text, images, references, ...choice }: ChatInput, target?: SessionManager, browser?: BrowserAutomation) {
+  async prepare({ threadId, text, images, references, ...choice }: ChatInput, host: ChatHost) {
+    await this.activations.get(threadId);
     const thread = this.editableThread(threadId);
     const { prompt, source } = await resolvePromptReferences(text, references ?? [], thread, this.skills);
     const current = this.editableThread(threadId);
     if (current.cwd !== thread.cwd || current.projectId !== thread.projectId) {
       throw new CoreError("Conflict", "会话的项目已改变，请重新选择引用文件", "fileReferenceProjectChanged");
     }
-    const { browserAutomationEnabled, codeModeEnabled } = this.getPreferences();
-    const browserPlugin = browserAutomationEnabled && browser ? { threadId, run: browser } : undefined;
-    const manager = target ?? openSession(thread);
-    const run = new ChatRun(threadId, { prompt, source, images }, manager, this.events);
-    const active: ActiveRun = { run, usesBrowser: Boolean(browserPlugin) };
-    this.runs.set(threadId, active);
-    try {
-      const runtime = await createChatRuntime(manager, thread.cwd, choice, {
-        skills: this.skills,
-        projectId: thread.projectId,
-        plugins: { browser: browserPlugin, codeModeEnabled },
-      });
-      active.runtime = runtime;
+    return this.transition([threadId], async () => {
+      const previous = this.runtimes.manager(threadId);
+      const runtime = await this.runtimes.acquire(current, host, choice);
       const { session } = runtime;
-      if (!session.model) {
+      const manager = session.sessionManager;
+      const command = prompt.startsWith("/") && session.extensionRunner.getCommand(prompt.slice(1).split(" ", 1)[0]!);
+      if (!command && !session.model) {
         throw new CoreError("ModelUnavailable", "没有可用模型，请先在 Pi 中配置模型和凭据", "noModelAvailable");
       }
-      if (images?.length && !session.model.input.includes("image")) {
+      if (images?.length && !session.model?.input.includes("image")) {
         throw new CoreError("ModelUnavailable", "当前模型不支持图片，请切换模型后再发送", "modelDoesNotSupportImages");
       }
       const latest = this.sessions.require(threadId);
       if (latest.archived) throw new CoreError("Conflict", "会话已经归档", "threadArchived");
-      this.sessions.updateRunIndex(threadId, manager.getSessionFile(), { prompt: source });
-      active.accepted = true;
+      if (!command) this.sessions.updateRunIndex(threadId, manager.getSessionFile(), { prompt: source });
+      const run = new ChatRun(threadId, { prompt, source, images }, manager, this.events);
+      if (this.stoppedTransitions.has(threadId)) run.stop();
+      this.runs.set(threadId, {
+        run,
+        runtime,
+        usesBrowser: Boolean(host.browser && this.getPreferences().browserAutomationEnabled),
+      });
       return {
         result: run.accepted,
-        start: () => this.execute(threadId, runtime, run, manager.getSessionFile()),
+        start: () => {
+          this.runtimes.components(threadId, host.audience)?.sent(text);
+          const done = this.execute(threadId, runtime, run, manager.getSessionFile());
+          if (previous !== manager) host.registered(threadId);
+          return done;
+        },
       };
-    } catch (error) {
-      try {
-        await active.runtime?.dispose();
-      } finally {
-        this.runs.delete(threadId);
-        run.discard();
-      }
-      throw error;
-    }
+    });
   }
 
-  async enqueue({ threadId, text, images, references, mode }: MethodParams<"chat.enqueue">, browser?: BrowserAutomation) {
+  async enqueue({ threadId, text, images, references, mode }: MethodParams<"chat.enqueue">, host: ChatHost) {
     const active = this.runs.get(threadId);
     if (!active) {
-      const { start } = await this.prepare({ threadId, text, images, references }, undefined, browser);
+      const { start } = await this.prepare({ threadId, text, images, references }, host);
       return start;
     }
-    if (active.usesBrowser && !browser) {
+    if (active.usesBrowser && !host.browser) {
       throw new CoreError("Conflict", "请在本机桌面窗口继续使用浏览器的会话", "desktopWindowRequired");
     }
     const thread = this.unarchivedThread(threadId);
@@ -182,8 +294,8 @@ export class Chat {
     if (current.cwd !== thread.cwd || current.projectId !== thread.projectId) {
       throw new CoreError("Conflict", "会话的项目已改变，请重新选择引用文件", "fileReferenceProjectChanged");
     }
-    const session = active.runtime?.session;
-    if (!active.accepted || !session || active !== this.runs.get(threadId)) {
+    const session = active.runtime.session;
+    if (active !== this.runs.get(threadId)) {
       throw new CoreError("Conflict", "生成已结束，请重新发送消息", "chatGenerationEnded");
     }
     if (images?.length && !session.model?.input.includes("image")) {
@@ -194,38 +306,45 @@ export class Chat {
 
   async stop(threadId: string) {
     this.sessions.require(threadId);
+    if (this.transitions.has(threadId)) this.stoppedTransitions.add(threadId);
+    this.runtimes.cancel(threadId);
     this.compactions.get(threadId)?.stop();
     const active = this.runs.get(threadId);
-    await active?.run.stop(active.runtime?.session);
+    if (active) await active.run.stop(active.runtime.session);
+    else if (!this.compactions.has(threadId)) await this.runtimes.stop(threadId);
   }
 
   async close() {
+    await Promise.allSettled(this.transitions.values());
     const compacting = [...this.compactions.values()];
     compacting.forEach(({ stop }) => stop());
-    await Promise.allSettled(
-      [...compacting.map(({ done }) => done), ...[...this.runs.values()].map(async ({ run, runtime }) => {
+    await Promise.allSettled([
+      ...compacting.map(({ done }) => done),
+      ...[...this.runs.values()].map(async ({ run, runtime }) => {
         try {
-          await run.stop(runtime?.session);
+          await run.stop(runtime.session);
         } finally {
           await run.done;
         }
-      })],
-    );
+      }),
+    ]);
+    await this.runtimes.close();
   }
 
   private async execute(threadId: string, runtime: AgentSessionRuntime, run: ChatRun, sessionFile?: string) {
     let result: Awaited<ReturnType<ChatRun["execute"]>> | undefined;
     try {
       result = await run.execute(runtime.session);
-      this.sessions.updateRunIndex(threadId, sessionFile, { reply: result.message });
-    } finally {
-      try {
-        await runtime.dispose();
-      } finally {
-        this.runs.delete(threadId);
-        run.discard();
-        if (result) this.events.finished({ threadId, ...result });
+      if (
+        this.runtimes.owns(threadId, runtime) &&
+        (result.userMessage || result.message.entryId || result.message.status !== "done")
+      ) {
+        this.sessions.updateRunIndex(threadId, sessionFile, { reply: result.message });
       }
+    } finally {
+      this.runs.delete(threadId);
+      run.discard();
+      if (result) this.events.finished({ threadId, ...result });
     }
   }
 }

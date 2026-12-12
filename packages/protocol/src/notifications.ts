@@ -1,3 +1,5 @@
+import { packageNotifications } from "./packages.js";
+import { extensionNotifications } from "./extension-ui.js";
 import { z } from "zod";
 import { messageSchema, reasoningBlockSchema, toolActivitySchema } from "./entities.js";
 import { terminalNotifications } from "./terminal.js";
@@ -5,7 +7,11 @@ import { chatLifecycleSchema } from "./chat-lifecycle.js";
 
 /** 服务端推送：流式输出、完成状态。 */
 export const notifications = {
+  ...packageNotifications,
+  ...extensionNotifications,
   "threads.readChanged": z.object({}),
+  "extensions.registered": z.object({ threadId: z.string() }),
+  "threads.replaced": z.object({ from: z.string(), threadId: z.string(), draft: z.string().optional() }),
   "threads.changed": z.object({ threadId: z.string() }),
   "models.changed": z.object({}),
   "chat.started": z.object({

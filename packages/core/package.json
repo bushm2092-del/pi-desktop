@@ -19,11 +19,14 @@
   "dependencies": {
     "@earendil-works/pi-ai": "catalog:",
     "@earendil-works/pi-coding-agent": "catalog:",
+    "@earendil-works/pi-tui": "catalog:",
     "@pi-desktop/plugins": "workspace:*",
     "@pi-desktop/protocol": "workspace:*",
     "jsonc-parser": "3.3.1",
     "node-pty": "catalog:",
-    "proper-lockfile": "4.1.2"
+    "parse5": "catalog:",
+    "proper-lockfile": "4.1.2",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

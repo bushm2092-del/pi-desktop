@@ -14,9 +14,10 @@ import { useRpc } from "../rpc/rpc-provider";
 import { threadModelKey } from "../composer/models";
 import { threadsKey } from "../threads/queries";
 import { preferencesKey } from "../settings/preferences";
-import { advanceLocalRun, notifyLocalRunFinished, trackLocalRun } from "./run-notifications";
+import { clearLocalRun, advanceLocalRun, notifyLocalRunFinished, trackLocalRun } from "./run-notifications";
 import { refreshUsage } from "./conversation-usage";
 import { useRunNotices } from "./run-notice-store";
+import { useWorkspaceStore } from "../workspace/store";
 import { useRemoteHosts } from "../remote/remote-hosts";
 
 export const messagesKey = (threadId: string) => ["messages", threadId] as const;
@@ -136,6 +137,11 @@ export function useChatStream() {
     const offReadChanged = rpc.on("threads.readChanged", () => {
       void queryClient.invalidateQueries({ queryKey: threadsKey });
     });
+    const offReplaced = rpc.on("threads.replaced", ({ from, threadId, draft }) => {
+      const state = useWorkspaceStore.getState();
+      if (draft !== undefined && !state.drafts[threadId]) state.setDraft(threadId, draft);
+      if (state.activeThreadId === from) state.openThread(threadId);
+    });
     const offThreadChanged = rpc.on("threads.changed", ({ threadId }) => {
       flush();
       void recoverMessages(threadId);
@@ -216,6 +222,7 @@ export function useChatStream() {
       void refreshUsage(queryClient, threadId);
       void queryClient.invalidateQueries({ queryKey: threadModelKey(threadId) });
       if (
+        (!userMessage && !message.entryId && message.status === "done") ||
         message.compaction === "done" ||
         (queryClient.getQueryData<HistoryPage>(key)?.messages.length ?? 0) > PAGE_SIZE * 2 ||
         !queryClient.getQueryData<HistoryPage>(key)?.messages.some(({ id }) => id === message.id)
@@ -223,6 +230,10 @@ export function useChatStream() {
         void recoverMessages(threadId);
       }
       if (continues) return;
+      if (!userMessage && !message.entryId && message.status === "done") {
+        clearLocalRun(threadId, message.id);
+        return;
+      }
       if (message.status === "done" || message.status === "failed") {
         useRunNotices.getState().add({
           id: message.id,
@@ -248,6 +259,7 @@ export function useChatStream() {
       flush();
       disposed = true;
       offReadChanged();
+      offReplaced();
       offThreadChanged();
       offStarted();
       offDelta();

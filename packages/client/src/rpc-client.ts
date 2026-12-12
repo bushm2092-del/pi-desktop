@@ -51,7 +51,7 @@ export class RpcClient {
     const validated = methods[method].params.parse(params);
     const id = this.nextId++;
     return new Promise<MethodResult<M>>((resolve, reject) => {
-      const timeout = method === "folders.pick" || method === "threads.export" || method === "threads.compact"
+      const timeout = method === "folders.pick" || method === "threads.export" || method === "threads.compact" || method === "packages.change" || method === "packages.installed"
         ? 310_000 : 60_000;
       const timer = setTimeout(() => this.takePending(id)?.reject(new ApplicationError("requestTimeout", "后端请求超时")), timeout);
       this.pending.set(id, { method, resolve: resolve as (value: unknown) => void, reject, timer });

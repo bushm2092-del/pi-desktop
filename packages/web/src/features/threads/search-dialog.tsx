@@ -4,6 +4,8 @@ import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { CommandMenu, type CommandMenuGroup } from "@pi-desktop/ui/components/command-menu";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@pi-desktop/ui/components/dialog";
 import { Select } from "@pi-desktop/ui/components/select";
+import { useRpc } from "../rpc/rpc-provider";
+import { toast } from "@pi-desktop/ui/components/toast";
 import { useProjects } from "../projects/queries";
 import { useWorkspaceStore } from "../workspace/store";
 import { useThreads, type ListedThread } from "./queries";
@@ -29,6 +31,8 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
   const deferred = useDeferredValue(query.trim().toLowerCase());
   const { data: threads = [], isPending, error } = useThreads();
   const { data: projects = [] } = useProjects();
+  const rpc = useRpc();
+  const resumeFrom = useWorkspaceStore(state => state.resumeFrom);
   const startNewChat = useWorkspaceStore((state) => state.startNewChat);
   const openThread = useWorkspaceStore((state) => state.openThread);
   const set = useWorkspaceStore((state) => state.set);
@@ -78,8 +82,11 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       icon: <SearchChatIcon />,
       detail: thread.projectId ? projectName.get(thread.projectId) : undefined,
       onSelect: () => {
-        openThread(thread.id);
         onClose();
+        if (resumeFrom && thread.id !== resumeFrom && !thread.archived) {
+          void rpc.request("threads.replace", {threadId:resumeFrom, targetId:thread.id})
+            .catch(error => toast.error(errorMessage(error)));
+        } else openThread(thread.id);
       },
     });
     const chats = matchThreads(false).map(chatResult);
@@ -103,7 +110,7 @@ function SearchPanel({ onClose }: { onClose: () => void }) {
       ? project === "all" && period === "all" ? ["actions", "chats", "archived"] : ["chats", "archived"]
       : [tab];
     return all.filter((group) => visible.includes(group.id) && group.items.length);
-  }, [threads, projects, deferred, tab, project, period, startNewChat, openThread, set, onClose, newChatLabel, openFolderLabel, actionsHeading, chatsHeading, archivedHeading]);
+  }, [rpc, resumeFrom, threads, projects, deferred, tab, project, period, startNewChat, openThread, set, onClose, newChatLabel, openFolderLabel, actionsHeading, chatsHeading, archivedHeading]);
 
   return (
     <>
@@ -143,12 +150,12 @@ export function SearchDialog() {
   const open = useWorkspaceStore((state) => state.searchOpen);
   const set = useWorkspaceStore((state) => state.set);
   return (
-    <Dialog open={open} onOpenChange={(next) => set({ searchOpen: next })}>
+    <Dialog open={open} onOpenChange={(next) => set({ searchOpen: next, resumeFrom: undefined })}>
       <DialogContent
         aria-describedby={undefined}
         className="top-[max(16px,calc((100dvh-504px)/2))] w-[min(768px,92vw)] translate-y-0 rounded-2xl bg-(--color-surface)/65 p-1 shadow-2xl ring-[0.5px] ring-(--color-border) backdrop-blur-xl"
       >
-        {open ? <SearchPanel onClose={() => set({ searchOpen: false })} /> : null}
+        {open ? <SearchPanel onClose={() => set({ searchOpen: false, resumeFrom: undefined })} /> : null}
       </DialogContent>
     </Dialog>
   );

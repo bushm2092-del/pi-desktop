@@ -9,8 +9,6 @@ import { SearchInput } from "@pi-desktop/ui/components/search-input";
 import { cn } from "@pi-desktop/ui/lib/utils";
 import { threadModelKey } from "../../composer/models";
 import { useRpc } from "../../rpc/rpc-provider";
-import { threadsKey } from "../../threads/queries";
-import { useWorkspaceStore } from "../../workspace/store";
 import { refreshUsage } from "../conversation-usage";
 import { messagesKey } from "../messages";
 
@@ -66,9 +64,7 @@ export function BranchOptions({
   const select = useMutation({
     mutationFn: async (entryId: string) => {
       if (fork) {
-        const thread = await rpc.request("threads.fork", { threadId, entryId });
-        await cache.invalidateQueries({ queryKey: threadsKey });
-        useWorkspaceStore.getState().openThread(thread.id);
+        await rpc.request("threads.replace", {threadId, forkBefore:entryId});
       } else {
         const result = await rpc.request("threads.navigate", { threadId, entryId });
         if (result.draft !== undefined) onDraft(result.draft);

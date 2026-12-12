@@ -14,9 +14,9 @@ export const effortLabel: Record<ThinkingLevel, MessageDescriptor> = {
   max: msg`Maximum`,
 };
 
-export function useModels() {
+export function useModels(threadId?: string) {
   const rpc = useRpc();
-  return useQuery({ queryKey: ["models"], queryFn: () => rpc.request("models.list", {}) });
+  return useQuery({ queryKey: threadId ? ["models", "catalog", threadId] : ["models"], queryFn: () => rpc.request("models.list", {threadId}) });
 }
 
 export const threadModelKey = (threadId: string) => ["models", "thread", threadId] as const;

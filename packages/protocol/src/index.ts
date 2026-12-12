@@ -1,3 +1,5 @@
+export * from "./packages.js";
+export * from "./extension-ui.js";
 export * from "./application-issue.js";
 export * from "./browser.js";
 export * from "./entities.js";

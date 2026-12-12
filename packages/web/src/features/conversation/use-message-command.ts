@@ -17,14 +17,17 @@ export function useMessageCommand(message: Message, onSuccess?: () => void) {
       if (!message.entryId) throw new Error(t`The message has not been saved yet`);
       const params = { threadId: message.threadId, entryId: message.entryId };
       if (fork) return rpc.request("threads.fork", params);
-      const { thread, assistantMessage } = await rpc.request("chat.regenerate", {
+      const result = await rpc.request("chat.regenerate", {
         ...params,
         text,
       });
+      if (!result) return null;
+      const { thread, assistantMessage } = result;
       trackLocalRun(thread.id, assistantMessage.id);
       return thread;
     },
     onSuccess: async (thread) => {
+      if (!thread) return;
       onSuccess?.();
       await cache.invalidateQueries({ queryKey: threadsKey });
       openThread(thread.id);

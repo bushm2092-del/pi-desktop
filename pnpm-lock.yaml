@@ -27,6 +27,9 @@ catalogs:
     '@earendil-works/pi-coding-agent':
       specifier: 1.10.0
       version: 1.10.0
+    '@earendil-works/pi-tui':
+      specifier: 1.10.0
+      version: 1.10.0
     '@lezer/highlight':
       specifier: ^1.2.5
       version: 1.2.5
@@ -132,6 +135,9 @@ catalogs:
     node-pty:
       specifier: ^1.1.0
       version: 1.1.0
+    parse5:
+      specifier: 8.1.1
+      version: 8.1.1
     playwright:
       specifier: 1.66.0-alpha-2026-11-18
       version: 1.66.0-alpha-2026-11-18
@@ -273,6 +279,9 @@ importers:
       '@earendil-works/pi-coding-agent':
         specifier: 'catalog:'
         version: 1.10.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(@smithy/signature-v4@5.7.5)(google-auth-library@10.9.1)(ws@8.23.0)(zod@4.6.7)
+      '@earendil-works/pi-tui':
+        specifier: 'catalog:'
+        version: 1.10.0
       '@pi-desktop/plugins':
         specifier: workspace:*
         version: link:../plugins
@@ -285,9 +294,15 @@ importers:
       node-pty:
         specifier: 'catalog:'
         version: 1.1.0
+      parse5:
+        specifier: 'catalog:'
+        version: 8.1.1
       proper-lockfile:
         specifier: 4.1.2
         version: 4.1.2
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
     devDependencies:
       '@types/node':
         specifier: 'catalog:'

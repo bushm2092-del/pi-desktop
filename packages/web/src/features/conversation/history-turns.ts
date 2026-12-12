@@ -7,7 +7,7 @@ export function groupTurns(messages: readonly Message[]) {
   const turns: { id: string; entryId?: string; lastAt: number; first: Message; reply?: Message }[] = [];
   for (const message of messages) {
     const last = turns.at(-1);
-    if (!last || message.role === "user" || last.first.role !== "user" || last.reply) {
+    if (!last || message.role !== "assistant" || last.first.role !== "user" || last.reply) {
       turns.push({ id: message.id, entryId: message.entryId, lastAt: message.createdAt, first: message });
     } else {
       last.reply = message;

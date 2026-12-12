@@ -87,7 +87,8 @@ export const messageSchema = z.object({
   id: z.string(),
   entryId: z.string().optional(),
   threadId: z.string(),
-  role: z.enum(["user", "assistant"]),
+  role: z.enum(["user", "assistant", "extension"]),
+  customType: z.string().optional(),
   content: z.string(),
   /** 最后一次模型回复在 content 中开始的位置，以 UTF-16 长度表示。 */
   finalResponseStart: z.number().int().nonnegative().optional(),

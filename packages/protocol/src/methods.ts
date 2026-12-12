@@ -1,3 +1,5 @@
+import { packageMethods } from "./packages.js";
+import { extensionMethods } from "./extension-ui.js";
 import { z } from "zod";
 import { chatQueueModeSchema } from "./chat-lifecycle.js";
 import { chatInputImagesSchema } from "./images.js";
@@ -37,6 +39,8 @@ const chatInput = z.object({
 
 /** 业务方法表：参数和返回值在这里统一声明，客户端和服务端共用。 */
 export const methods = {
+  ...packageMethods,
+  ...extensionMethods,
   "system.initialize": {
     params: z.object({ token: z.string().min(1), nativeFolderToken: z.string().max(128).optional() }),
     result: z.object({ nativeFolders: z.boolean() }),
@@ -112,7 +116,7 @@ export const methods = {
   },
   "threads.messages": { params: z.object({ threadId: z.string() }), result: z.array(messageSchema) },
   "threads.model": { params: z.object({ threadId: z.string() }), result: modelSchema.nullable() },
-  "models.list": { params: empty, result: z.array(modelSchema) },
+  "models.list": { params: z.object({ threadId: z.string().optional() }), result: z.array(modelSchema) },
   "models.default": {
     params: z.object({ projectId: z.string().nullable() }),
     result: defaultModelSchema.nullable(),

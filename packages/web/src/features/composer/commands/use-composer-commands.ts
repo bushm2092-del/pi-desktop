@@ -74,12 +74,14 @@ export function useComposerCommands({
         settings("shortcuts");
         break;
       case "new":
-        state.startNewChat(projectId);
+        if (threadId) await rpc.request("threads.replace", {threadId});
+        else state.startNewChat(projectId);
         break;
       case "resume":
-        state.set({ searchOpen: true });
+        state.set({ searchOpen: true, resumeFrom: threadId });
         break;
       case "reload":
+        if (threadId) await rpc.request("threads.reload", { threadId });
         await Promise.all(
           ["composer-commands", "skills", "mcp", "models", "model-providers"].map((key) =>
             cache.invalidateQueries({ queryKey: [key] }),
@@ -91,7 +93,7 @@ export function useComposerCommands({
           picker.current?.open("model");
           break;
         }
-        const catalog = await rpc.request("models.list", {});
+        const catalog = await rpc.request("models.list", { threadId });
         const needle = args.toLocaleLowerCase();
         const model =
           catalog.find((entry) => `${entry.provider}/${entry.id}`.toLocaleLowerCase() === needle) ??
@@ -116,7 +118,7 @@ export function useComposerCommands({
           break;
         }
         const model = choice.model
-          ? (await rpc.request("models.list", {})).find((entry) => sameModel(choice.model, entry))
+          ? (await rpc.request("models.list", { threadId })).find((entry) => sameModel(choice.model, entry))
           : threadId
             ? await rpc.request("threads.model", { threadId })
             : await rpc.request("models.default", { projectId });
@@ -142,7 +144,7 @@ export function useComposerCommands({
       case "clone": {
         const copy = await rpc.request("threads.clone", { threadId: threadId! });
         await cache.invalidateQueries({ queryKey: threadsKey });
-        if (isCurrent()) state.openThread(copy.id);
+        if (copy && isCurrent()) state.openThread(copy.id);
         break;
       }
       case "compact":

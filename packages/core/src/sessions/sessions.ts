@@ -1,8 +1,9 @@
+import { existsSync, realpathSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { mkdir, realpath, rm, rmdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { SessionManager } from "@earendil-works/pi-coding-agent";
+import type { SessionManager } from "@earendil-works/pi-coding-agent";
 import { splitConversationQuotes, type Message, type Thread } from "@pi-desktop/protocol";
 import { CoreError } from "../errors.js";
 import type { Projects } from "../projects/projects.js";
@@ -27,6 +28,34 @@ export class Sessions {
 
   directory(projectId: string | null) {
     return projectId ? this.projects.require(projectId).path : this.personalDirectory;
+  }
+
+  sessionTarget(path: string) {
+    const rows = this.repository.listThreads();
+    const exact = rows.find(row => row.sessionFile === path);
+    if (!exact && !existsSync(path)) throw new CoreError("NotFound", "会话不存在", "threadNotFound");
+    const file = exact ? path : realpathSync(path);
+    const existing = exact ?? rows.find(row => row.sessionFile === file);
+    if (existing?.archived) throw new CoreError("Conflict", "会话已经归档", "threadArchived");
+    return { file: existing?.sessionFile ?? file, existing };
+  }
+
+  adopt(manager: SessionManager, source: SessionRecord, reason: string) {
+    const sessionFile = manager.getSessionFile();
+    if (!sessionFile) throw new Error("Missing Pi session file");
+    const cwd = manager.getCwd();
+    const projectId = cwd === source.cwd ? source.projectId : this.projects.list().find(p => p.path === cwd)?.id ?? null;
+    const id = randomUUID();
+    const history = sessionHistory(id, manager).messages;
+    const name = manager.getSessionName() || (reason === "fork" ? "分支 · " + source.title : history[0]?.content);
+    return this.repository.insertThread({
+      id, projectId, cwd, sessionFile, title: name ? titleFromText(name) : NEW_THREAD_TITLE,
+      pinned: false, archived: false, updatedAt: Date.now(), preview: activityPreview(history.at(-1)?.content),
+    });
+  }
+
+  projectThreadIds(projectId: string) {
+    return this.repository.listThreads().filter(thread => thread.projectId === projectId).map(thread => thread.id);
   }
 
   async list() {
@@ -152,55 +181,13 @@ export class Sessions {
     return this.repository.markAllRead();
   }
 
-  async clone(id: string) {
-    const original = this.require(id);
-    const manager = readSession(original);
-    const leaf = manager?.getLeafId();
-    const sessionFile = leaf && manager?.createBranchedSession(leaf);
-    if (!sessionFile) throw new CoreError("NotFound", "没有可复制的会话消息", "messageNotFound");
-    try {
-      return toThread(this.repository.insertThread({
-        ...original,
-        id: randomUUID(),
-        title: titleFromText(`副本 · ${original.title}`),
-        pinned: false,
-        archived: false,
-        updatedAt: Date.now(),
-        unreadVersion: undefined,
-        sessionFile,
-      }));
-    } catch (error) {
-      await rm(sessionFile, { force: true });
-      throw error;
-    }
-  }
-
-  fork(id: string, entryId: string, regenerate = false) {
-    const original = this.require(id);
-    const manager = readSession(original);
-    const messages = manager && sessionHistory(id, manager).messages;
-    const index = messages?.findIndex((message) => message.entryId === entryId) ?? -1;
-    if (!manager || !messages || index < 0) throw new CoreError("NotFound", "消息已不存在", "messageNotFound");
-    const target = messages[index];
-    const prompt = target.role === "user" ? target : messages.slice(0, index).reverse().find((message) => message.role === "user");
-    if (regenerate && !prompt) throw new CoreError("Conflict", "找不到这一轮的用户消息", "turnPromptNotFound");
-    const parent = regenerate && prompt?.entryId ? manager.getEntry(prompt.entryId)?.parentId : entryId;
-    const branch = parent ? manager : SessionManager.create(original.cwd, manager.getSessionDir(), {
-          parentSession: original.sessionFile ?? undefined,
-        });
-    const sessionFile = parent ? branch.createBranchedSession(parent) : branch.getSessionFile();
-    const thread = toThread(this.repository.insertThread({
-      ...original,
-      id: randomUUID(),
-      title: titleFromText(`${regenerate ? "重发" : "分支"} · ${original.title}`),
-      pinned: false,
-      archived: false,
-      updatedAt: Date.now(),
-      preview: activityPreview((regenerate ? prompt : target)?.content),
-      unreadVersion: undefined,
-      sessionFile: sessionFile ?? null,
-    }));
-    return { thread, prompt, branch };
+  promptAt(id: string, entryId: string) {
+    const messages = this.messages(id);
+    const index = messages.findIndex(message => message.entryId === entryId);
+    if (index < 0) throw new CoreError("NotFound", "消息已不存在", "messageNotFound");
+    const prompt = messages.slice(0, index + 1).reverse().find(message => message.role === "user");
+    if (!prompt?.entryId) throw new CoreError("Conflict", "找不到这一轮的用户消息", "turnPromptNotFound");
+    return { prompt, entryId: prompt.entryId };
   }
 
   updateRunIndex(

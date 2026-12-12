@@ -50,11 +50,16 @@ export const featureMethods = {
     params: thread.extend({ entryId: z.string().min(1).optional() }),
     result: threadSchema,
   },
+  "threads.replace": {
+    params: thread.extend({targetId:z.string().min(1).optional(), forkBefore:z.string().min(1).optional()})
+      .refine(input => !(input.targetId && input.forkBefore)),
+    result: z.object({cancelled: z.boolean()}),
+  },
   "threads.fork": {
     params: selection,
-    result: threadSchema,
+    result: threadSchema.nullable(),
   },
-  "threads.clone": { params: thread, result: threadSchema },
+  "threads.clone": { params: thread, result: threadSchema.nullable() },
   "threads.tree": {
     params: thread,
     result: z.array(z.object({
@@ -66,6 +71,7 @@ export const featureMethods = {
     })),
   },
   "threads.navigate": { params: selection, result: z.object({ draft: z.string().optional() }) },
+  "threads.reload": { params: thread, result: empty },
   "threads.compact": {
     params: thread.extend({ instructions: z.string().trim().max(10000).optional() }),
     result: z.object({ canceled: z.boolean() }),
@@ -74,7 +80,7 @@ export const featureMethods = {
     params: selection.extend({
       text: z.string().trim().min(1).optional(),
     }),
-    result: z.object({ thread: threadSchema, userMessage: messageSchema, assistantMessage: messageSchema }),
+    result: z.object({ thread: threadSchema, userMessage: messageSchema, assistantMessage: messageSchema }).nullable(),
   },
   "threads.usage": {
     params: thread,
@@ -162,6 +168,19 @@ export const featureMethods = {
       diagnostics: z.array(z.string()),
       projectTrusted: z.boolean(),
     }),
+  },
+  "extensions.activate": { params: thread, result: empty },
+  "extensions.bindings": {
+    params: thread,
+    result: z.object({ shortcuts: z.array(z.string()), completions: z.array(z.string()) }),
+  },
+  "extensions.shortcut": {
+    params: thread.extend({ key: z.string().min(1) }),
+    result: z.object({ handled: z.boolean() }),
+  },
+  "extensions.complete": {
+    params: thread.extend({ name: z.string().min(1), prefix: z.string() }),
+    result: z.array(z.object({ value: z.string(), label: z.string(), description: z.string().optional() })),
   },
   "composer.commands": {
     params: projectResources,

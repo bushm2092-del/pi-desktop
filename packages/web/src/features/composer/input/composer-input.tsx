@@ -1,3 +1,4 @@
+import { extensionKeys } from "./extension-keys";
 import { history, historyKeymap, insertNewline, standardKeymap } from "@codemirror/commands";
 import { Annotation, Compartment, Prec, Transaction } from "@codemirror/state";
 import { drawSelection, EditorView, keymap, placeholder as editorPlaceholder } from "@codemirror/view";
@@ -27,6 +28,7 @@ interface ComposerInputProps {
   activeOption?: string;
   onChange(value: string): void;
   onCursorChange?(cursor?: ComposerCursor): void;
+  onExtensionKey?: (data: string) => Promise<string | null>;
   onKeyDown(event: KeyboardEvent): boolean;
   onPasteImages?(files: File[]): void;
 }
@@ -54,6 +56,10 @@ export function ComposerInput(props: ComposerInputProps) {
 
   useLayoutEffect(() => {
     const mentions = composerMentions();
+    const keys = extensionKeys(
+      () => current.current.onExtensionKey,
+      (event) => current.current.onKeyDown(event),
+    );
     const view = new EditorView({
       parent: host.current!,
       doc: current.current.value,
@@ -61,14 +67,11 @@ export function ComposerInput(props: ComposerInputProps) {
         EditorView.lineWrapping,
         drawSelection(),
         history(),
-        keymap.of([
-          { key: "Enter", run: insertNewline, shift: insertNewline },
-          ...standardKeymap,
-          ...historyKeymap,
-        ]),
+        keymap.of([{ key: "Enter", run: insertNewline, shift: insertNewline }, ...standardKeymap, ...historyKeymap]),
         attributes.of(inputAttributes(current.current)),
         placeholderConfig.of(editorPlaceholder(current.current.placeholder)),
         mentions,
+        keys.track,
         EditorView.clipboardInputFilter.of(composerClipboardText),
         EditorView.clipboardOutputFilter.of(composerClipboardText),
         Prec.highest(
@@ -84,6 +87,8 @@ export function ComposerInput(props: ComposerInputProps) {
             },
             keydown: (event, editor) => {
               if (editor.composing || event.isComposing) return false;
+              if (event.keyCode === 229) return false;
+              if (!current.current.listbox && keys.intercept(event, editor)) return true;
               return current.current.onKeyDown(event);
             },
           }),

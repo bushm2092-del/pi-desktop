@@ -12,6 +12,10 @@ export function advanceLocalRun(threadId: string, messageId: string) {
   if (localRuns.has(threadId)) trackLocalRun(threadId, messageId);
 }
 
+export function clearLocalRun(threadId: string, messageId: string) {
+  if (localRuns.get(threadId) === messageId) localRuns.delete(threadId);
+}
+
 export function notifyLocalRunFinished(
   threadId: string,
   message: Message,

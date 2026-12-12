@@ -23,7 +23,7 @@ export async function listModels() {
   return runtime.getAvailableSnapshot().map(describeModel);
 }
 
-function describeModel(model: PiModel<Api>): Model {
+export function describeModel(model: PiModel<Api>): Model {
   return {
     provider: model.provider,
     id: model.id,

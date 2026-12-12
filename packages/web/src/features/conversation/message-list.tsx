@@ -206,7 +206,15 @@ const TurnMessages = memo(function TurnMessages({
                 className="-my-2"
               />
             ) : null}
-            {message.role === "user" ? (
+            {message.role === "extension" ? (
+              <div className="min-w-0 border-l-2 border-border px-3 text-sm text-secondary" data-entry-id={message.entryId}>
+                <div className="font-medium break-all">{message.customType}</div>
+                <div className="whitespace-pre-wrap break-words">{message.content}</div>
+                {message.images?.map((image, i) => (
+                  <img key={i} src={`data:${image.mimeType};base64,${image.data}`} alt={message.customType ?? ""} className="max-w-full" />
+                ))}
+              </div>
+            ) : message.role === "user" ? (
               <>
                 <div
                   id={turnAnchorId(prefix, message.id)}

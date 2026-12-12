@@ -1,3 +1,6 @@
+import { useState, useEffect } from "react";
+import { useThreadExtension } from "../extensions/extension-host";
+import { useWorkspaceStore } from "../workspace/store";
 import { useLingui } from "@lingui/react/macro";
 import type { ToolActivity } from "@pi-desktop/protocol";
 import { ActivityRow } from "@pi-desktop/ui/components/activity-row";
@@ -24,9 +27,10 @@ export function MessageReasoningRow({
   streaming: boolean;
 }) {
   const { t } = useLingui();
+  const state = useThreadExtension(useWorkspaceStore((s) => s.activeThreadId ?? undefined));
   return (
     <ReasoningRow
-      label={t`Thinking`}
+      label={state?.hiddenThinking ?? t`Thinking`}
       waitingLabel={t`Thinking…`}
       text={activity.text}
       running={streaming && activity.running}
@@ -54,6 +58,11 @@ export function ActivityBatch({
   onPreview?: (path: string, patch?: string) => void;
 }) {
   const { t, i18n } = useLingui();
+  const expanded = useThreadExtension(useWorkspaceStore((s) => s.activeThreadId ?? undefined))?.expanded;
+  const [open, setOpen] = useState(expanded ?? false);
+  useEffect(() => {
+    setOpen(expanded ?? false);
+  }, [expanded]);
   const toolBatches = blocks.filter((item) => item.type === "tools");
   const tools = toolBatches.flatMap((item) => item.tools);
   const reasoningCount = blocks.length - toolBatches.length;
@@ -64,17 +73,14 @@ export function ActivityBatch({
       ? completedActivitySummary(tools.length, reasoningCount, i18n)
       : toolActivitySummary(latestTool, i18n);
   const running =
-    preparing ||
-    (streaming && !complete && (latestTool.status === "preparing" || latestTool.status === "running"));
+    preparing || (streaming && !complete && (latestTool.status === "preparing" || latestTool.status === "running"));
 
   return (
-    <ActivityRow icon={icon} summary={summary} running={running}>
+    <ActivityRow open={open} onOpenChange={setOpen} icon={icon} summary={summary} running={running}>
       <ActivityTimeline label={reasoningCount ? t`Activity` : t`Tool calls`}>
         {blocks.map((block) => {
           if (block.type === "reasoning") {
-            return (
-              <MessageReasoningRow key={block.id} activity={block} streaming={runningReasoning === block} />
-            );
+            return <MessageReasoningRow key={block.id} activity={block} streaming={runningReasoning === block} />;
           }
           return <ToolCallTree key={block.id} tools={block.tools} onPreview={onPreview} />;
         })}

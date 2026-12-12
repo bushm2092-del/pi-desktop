@@ -7,7 +7,6 @@ import {
   ProjectTrustStore,
   SessionManager,
   SettingsManager,
-  type ExtensionFactory,
   type ResourceLoader,
 } from "@earendil-works/pi-coding-agent";
 import type { SessionRecord } from "../repository.js";
@@ -47,11 +46,10 @@ export function sessionSnapshot(record: SessionRecord) {
 export function sessionResources(
   cwd: string,
   settingsManager: SettingsManager,
-  extensionFactories: ExtensionFactory[] = [],
   skillsOverride?: SkillsOverride,
 ) {
   const agentDir = getAgentDir();
-  // Package installation and extension loading are outside the first release.
+  // Read-only queries must not install packages or execute extension factories.
   const resourceSettings = SettingsManager.fromStorage(
     {
       withLock(scope, read) {
@@ -69,7 +67,6 @@ export function sessionResources(
       agentDir,
       settingsManager: resourceSettings,
       noExtensions: true,
-      extensionFactories,
       skillsOverride,
     }),
   };
@@ -80,7 +77,7 @@ export function sessionSettings(cwd: string, allowProject = true) {
   const settings = SettingsManager.create(cwd, agentDir, { projectTrusted: false });
   if (!allowProject) return settings;
   const decision = new ProjectTrustStore(agentDir).get(cwd);
-  const defaultTrust = settings.getGlobalSettings().defaultProjectTrust ?? "always";
+  const defaultTrust = settings.getDefaultProjectTrust();
   settings.setProjectTrusted(decision ?? (defaultTrust === "always"));
   return settings;
 }

@@ -40,9 +40,14 @@ msgstr "[The connection to the backend closed. The terminal has ended.]"
 
 #. placeholder {0}: transportLabels[server.transport]
 #. placeholder {1}: server.tools.length
-#: src/features/settings/integrations/mcp-settings.tsx:256
+#: src/features/settings/integrations/mcp-settings.tsx:260
 msgid "{0} · {1, plural, one {# tool} other {# tools}}"
 msgstr "{0} · {1, plural, one {# tool} other {# tools}}"
+
+#. placeholder {0}: matches.length
+#: src/features/settings/packages/catalog.tsx:115
+msgid "{0} matches loaded"
+msgstr "{0} matches loaded"
 
 #. placeholder {0}: tab.title
 #: src/features/right-panel/terminal/terminal-tab.tsx:29
@@ -101,7 +106,7 @@ msgstr "{tokens} tokens before compaction"
 msgid "{toolCount, plural, one {# tool call} other {# tool calls}}"
 msgstr "{toolCount, plural, one {# tool call} other {# tool calls}}"
 
-#: src/features/composer/composer.tsx:183
+#: src/features/composer/composer.tsx:221
 msgid "A message can reference up to 20 files"
 msgstr "A message can reference up to 20 files"
 
@@ -109,7 +114,7 @@ msgstr "A message can reference up to 20 files"
 msgid "A message can reference up to eight conversation excerpts"
 msgstr "A message can reference up to eight conversation excerpts"
 
-#: src/i18n/error-message.ts:56
+#: src/i18n/error-message.ts:59
 msgid "A sign-in is already in progress for this provider"
 msgstr "A sign-in is already in progress for this provider"
 
@@ -121,7 +126,7 @@ msgstr "A skill with this name already exists"
 msgid "Account"
 msgstr "Account"
 
-#: src/features/threads/search-dialog.tsx:21
+#: src/features/threads/search-dialog.tsx:23
 msgid "Actions"
 msgstr "Actions"
 
@@ -129,7 +134,7 @@ msgstr "Actions"
 msgid "Active"
 msgstr "Active"
 
-#: src/features/conversation/activity-batch.tsx:72
+#: src/features/conversation/activity-batch.tsx:80
 #: src/features/conversation/turn-header.tsx:32
 #: src/features/conversation/turn-header.tsx:59
 msgid "Activity"
@@ -220,6 +225,10 @@ msgstr "Add tab"
 msgid "Add to conversation"
 msgstr "Add to conversation"
 
+#: src/features/settings/packages/package-actions.tsx:24
+msgid "Add to project"
+msgstr "Add to project"
+
 #: src/features/composer/use-draft-images.ts:48
 msgid "Add up to 4 images with a combined size of 512 KB or less"
 msgstr "Add up to 4 images with a combined size of 512 KB or less"
@@ -258,7 +267,7 @@ msgid "Agent resources"
 msgstr "Agent resources"
 
 #: src/features/settings/notification-settings.tsx:66
-#: src/features/threads/search-dialog.tsx:20
+#: src/features/threads/search-dialog.tsx:22
 msgid "All"
 msgstr "All"
 
@@ -267,13 +276,17 @@ msgid "All chats"
 msgstr "All chats"
 
 #: src/features/settings/archived/archived-chats-panel.tsx:26
-#: src/features/threads/search-dialog.tsx:114
+#: src/features/threads/search-dialog.tsx:121
 msgid "All projects"
 msgstr "All projects"
 
 #: src/features/right-panel/changes/changes-panel.tsx:70
 msgid "All turns"
 msgstr ""
+
+#: src/features/settings/packages/catalog.tsx:56
+msgid "All types"
+msgstr "All types"
 
 #: src/features/settings/notification-settings.tsx:36
 msgid "Allow notifications in your browser or system settings"
@@ -288,7 +301,11 @@ msgstr "Allowed"
 msgid "Already used by “{0}”"
 msgstr "Already used by “{0}”"
 
-#: src/i18n/error-message.ts:29
+#: src/features/extensions/editor-choice.tsx:13
+msgid "An extension requires the Pi terminal editor for its custom input features."
+msgstr "An extension requires the Pi terminal editor for its custom input features."
+
+#: src/i18n/error-message.ts:32
 msgid "An MCP server with this name already exists"
 msgstr "An MCP server with this name already exists"
 
@@ -304,11 +321,15 @@ msgstr "Annotation note"
 msgid "Annotations could not be saved on this device."
 msgstr "Annotations could not be saved on this device."
 
-#: src/i18n/error-message.ts:93
+#: src/i18n/error-message.ts:29
+msgid "Another package operation is in progress."
+msgstr "Another package operation is in progress."
+
+#: src/i18n/error-message.ts:96
 msgid "Another relay connection attempt is already in progress"
 msgstr "Another relay connection attempt is already in progress"
 
-#: src/features/threads/search-dialog.tsx:116
+#: src/features/threads/search-dialog.tsx:123
 msgid "Any time"
 msgstr "Any time"
 
@@ -375,8 +396,8 @@ msgstr "Archive chat"
 msgid "Archive the current chat"
 msgstr "Archive the current chat"
 
-#: src/features/threads/search-dialog.tsx:23
-#: src/features/threads/search-dialog.tsx:41
+#: src/features/threads/search-dialog.tsx:25
+#: src/features/threads/search-dialog.tsx:45
 msgid "Archived"
 msgstr "Archived"
 
@@ -389,22 +410,22 @@ msgstr "Archived chats"
 msgid "Archived conversations"
 msgstr "Archived conversations"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:58
+#: src/features/settings/integrations/mcp-connection-fields.tsx:72
 msgid "Arguments"
 msgstr "Arguments"
 
-#: src/features/composer/composer.tsx:73
+#: src/features/composer/composer.tsx:92
 msgid "Ask anything"
 msgstr "Ask anything"
 
 #: src/features/conversation/side-chat/conversation-actions.tsx:47
 #: src/features/conversation/side-chat/selection-actions.tsx:31
-#: src/features/conversation/use-conversation-content.tsx:64
+#: src/features/conversation/use-conversation-content.tsx:71
 msgid "Ask in side chat"
 msgstr "Ask in side chat"
 
 #: src/features/conversation/agent-message.tsx:104
-#: src/features/conversation/session-tree/branch-options.tsx:109
+#: src/features/conversation/session-tree/branch-options.tsx:105
 msgid "Assistant"
 msgstr "Assistant"
 
@@ -417,7 +438,7 @@ msgstr "Attached image {0}"
 msgid "Attached images"
 msgstr "Attached images"
 
-#: src/features/settings/integrations/mcp-settings.tsx:25
+#: src/features/settings/integrations/mcp-settings.tsx:27
 msgid "Authentication required"
 msgstr "Authentication required"
 
@@ -464,7 +485,7 @@ msgstr "Bearer token"
 msgid "Bookmark turn"
 msgstr "Bookmark turn"
 
-#: src/features/composer/commands/catalog.ts:20
+#: src/features/composer/commands/catalog.ts:47
 #: src/features/conversation/session-tree/session-tree-dialog.tsx:24
 msgid "Branch from a previous message"
 msgstr "Branch from a previous message"
@@ -476,10 +497,6 @@ msgstr "Branch to a new chat"
 #: src/features/projects/browse-project-folders.tsx:72
 msgid "Browse folders on the selected device"
 msgstr "Browse folders on the selected device"
-
-#: src/features/settings/plugin-settings.tsx:44
-msgid "Browse packages"
-msgstr "Browse packages"
 
 #: src/features/right-panel/browser/browser-overview-button.tsx:13
 #: src/features/right-panel/browser/browser-tab.tsx:118
@@ -502,7 +519,8 @@ msgstr "Browser login (default)"
 msgid "Browser spaces"
 msgstr "Browser spaces"
 
-#: src/features/settings/plugin-settings.tsx:49
+#: src/features/settings/packages/marketplace.tsx:29
+#: src/features/settings/plugin-settings.tsx:24
 msgid "Built-in capabilities"
 msgstr "Built-in capabilities"
 
@@ -540,6 +558,8 @@ msgstr "Can't display this page here"
 
 #: ../ui/src/components/powerpoint-preview/annotation-note.tsx:28
 #: src/features/conversation/user-message-editor.tsx:64
+#: src/features/extensions/extension-dialog.tsx:104
+#: src/features/extensions/text.ts:8
 #: src/features/projects/create-project-dialog.tsx:170
 #: src/features/projects/edit-project-dialog.tsx:81
 #: src/features/projects/remove-project-dialog.tsx:32
@@ -556,6 +576,7 @@ msgstr "Can't display this page here"
 #: src/features/settings/model-providers/provider-authentication.tsx:215
 #: src/features/settings/model-providers/provider-authentication.tsx:348
 #: src/features/settings/model-providers/remove-provider-dialog.tsx:58
+#: src/features/settings/packages/package-actions.tsx:94
 #: src/features/threads/thread-form-dialog.tsx:63
 msgid "Cancel"
 msgstr "Cancel"
@@ -564,7 +585,7 @@ msgstr "Cancel"
 msgid "Cancelling…"
 msgstr "Cancelling…"
 
-#: src/features/composer/commands/catalog.ts:14
+#: src/features/composer/commands/catalog.ts:41
 msgid "Change reasoning effort"
 msgstr "Change reasoning effort"
 
@@ -588,7 +609,7 @@ msgstr "Changed files"
 msgid "Changes"
 msgstr "Changes"
 
-#: src/features/settings/plugin-settings.tsx:73
+#: src/features/settings/plugin-settings.tsx:48
 msgid "Changes take effect the next time the agent starts a run."
 msgstr "Changes take effect the next time the agent starts a run."
 
@@ -623,10 +644,10 @@ msgstr "Chat not found"
 msgid "Chat sidebar options"
 msgstr "Chat sidebar options"
 
-#: src/features/conversation/conversation-details.tsx:48
-#: src/features/conversation/conversation-details.tsx:48
-#: src/features/conversation/conversation-details.tsx:52
+#: src/features/conversation/conversation-details.tsx:49
+#: src/features/conversation/conversation-details.tsx:49
 #: src/features/conversation/conversation-details.tsx:53
+#: src/features/conversation/conversation-details.tsx:54
 msgid "Chat statistics"
 msgstr "Chat statistics"
 
@@ -643,14 +664,18 @@ msgstr "Chat title"
 msgid "Chat type"
 msgstr "Chat type"
 
-#: src/features/threads/search-dialog.tsx:22
-#: src/features/threads/search-dialog.tsx:40
+#: src/features/threads/search-dialog.tsx:24
+#: src/features/threads/search-dialog.tsx:44
 msgid "Chats"
 msgstr "Chats"
 
 #: src/features/settings/model-providers/radius-search-check.tsx:41
 msgid "Check again"
 msgstr "Check again"
+
+#: src/features/settings/packages/marketplace.tsx:58
+msgid "Check for updates"
+msgstr "Check for updates"
 
 #: src/features/settings/integrations/add-integration-dialog.tsx:76
 msgid "Check the server name and connection fields."
@@ -669,7 +694,7 @@ msgstr "Checking relay connection…"
 msgid "Choose a folder"
 msgstr "Choose a folder"
 
-#: src/features/composer/commands/catalog.ts:13
+#: src/features/composer/commands/catalog.ts:40
 #: src/features/composer/model-picker/index.tsx:42
 #: src/features/composer/model-picker/index.tsx:93
 #: src/features/composer/model-picker/model-list-view.tsx:40
@@ -677,7 +702,7 @@ msgstr "Choose a folder"
 msgid "Choose a model"
 msgstr "Choose a model"
 
-#: src/features/composer/commands/use-composer-commands.ts:103
+#: src/features/composer/commands/use-composer-commands.ts:105
 msgid "Choose a model by its full provider/model ID"
 msgstr "Choose a model by its full provider/model ID"
 
@@ -687,7 +712,7 @@ msgid "Choose a project"
 msgstr "Choose a project"
 
 #: src/features/composer/commands/use-composer-commands.ts:52
-#: src/i18n/error-message.ts:69
+#: src/i18n/error-message.ts:72
 msgid "Choose a project first"
 msgstr "Choose a project first"
 
@@ -695,16 +720,16 @@ msgstr "Choose a project first"
 msgid "Choose a project for the new chat"
 msgstr "Choose a project for the new chat"
 
-#: src/features/composer/completion/use-input-completion.ts:88
+#: src/features/composer/completion/use-input-completion.ts:137
 msgid "Choose a project to reference files"
 msgstr "Choose a project to reference files"
 
-#: src/features/composer/commands/use-composer-commands.ts:125
-#: src/i18n/error-message.ts:61
+#: src/features/composer/commands/use-composer-commands.ts:127
+#: src/i18n/error-message.ts:64
 msgid "Choose a reasoning level supported by the selected model"
 msgstr "Choose a reasoning level supported by the selected model"
 
-#: src/i18n/error-message.ts:33
+#: src/i18n/error-message.ts:36
 msgid "Choose a regular file or folder in the project"
 msgstr "Choose a regular file or folder in the project"
 
@@ -716,7 +741,7 @@ msgstr "Choose a valid PNG, JPEG, WebP, or GIF image"
 msgid "Choose again"
 msgstr "Choose again"
 
-#: src/features/composer/commands/use-composer-commands.ts:175
+#: src/features/composer/commands/use-composer-commands.ts:173
 msgid "Choose HTML, JSONL, or Markdown for export"
 msgstr "Choose HTML, JSONL, or Markdown for export"
 
@@ -768,6 +793,7 @@ msgstr "Clicking an element"
 
 #: ../ui/src/components/alert/alert.tsx:67
 #: ../ui/src/components/dialog/dialog.tsx:48
+#: src/features/extensions/text.ts:12
 #: src/features/remote/pair-phone-dialog.tsx:151
 #: src/features/remote/paired-devices-dialog.tsx:131
 #: src/features/remote/relay-setup-form.tsx:89
@@ -799,6 +825,14 @@ msgstr "Closing browser tab"
 msgid "CodeMode"
 msgstr "CodeMode"
 
+#: src/features/settings/integrations/mcp-settings.tsx:26
+msgid "CodeMode is off"
+msgstr "CodeMode is off"
+
+#: src/features/settings/integrations/mcp-exposure.ts:5
+msgid "CodeMode scripts"
+msgstr "CodeMode scripts"
+
 #: src/features/right-panel/changes/changes-panel.tsx:72
 msgid "Collapse all changes"
 msgstr ""
@@ -815,7 +849,7 @@ msgstr "Collapse side chats"
 msgid "Comfortable"
 msgstr "Comfortable"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:54
+#: src/features/settings/integrations/mcp-connection-fields.tsx:68
 msgid "Command"
 msgstr "Command"
 
@@ -835,7 +869,7 @@ msgstr "Command output"
 msgid "Command Prompt"
 msgstr ""
 
-#: src/features/composer/completion/use-input-completion.ts:100
+#: src/features/composer/completion/use-input-completion.ts:149
 msgid "Commands"
 msgstr "Commands"
 
@@ -843,11 +877,11 @@ msgstr "Commands"
 msgid "Compact"
 msgstr "Compact"
 
-#: src/features/composer/commands/catalog.ts:24
+#: src/features/composer/commands/catalog.ts:52
 msgid "Compact the current context"
 msgstr "Compact the current context"
 
-#: src/features/composer/composer.tsx:256
+#: src/features/composer/composer.tsx:341
 #: src/features/conversation/run-lifecycle-status.tsx:31
 msgid "Compacting context…"
 msgstr "Compacting context…"
@@ -901,6 +935,11 @@ msgstr "Configure through the host environment."
 msgid "Configured providers"
 msgstr "Configured providers"
 
+#: src/features/extensions/extension-dialog.tsx:107
+#: src/features/extensions/text.ts:7
+msgid "Confirm"
+msgstr "Confirm"
+
 #: src/features/remote/remote-host-dialog.tsx:99
 msgid "Confirm the relay address and pair this host."
 msgstr "Confirm the relay address and pair this host."
@@ -922,7 +961,7 @@ msgid "Connect to relay"
 msgstr "Connect to relay"
 
 #: src/features/remote/paired-devices-dialog.tsx:81
-#: src/features/settings/integrations/mcp-settings.tsx:21
+#: src/features/settings/integrations/mcp-settings.tsx:22
 msgid "Connected"
 msgstr "Connected"
 
@@ -934,12 +973,12 @@ msgstr "Connecting to relay…"
 msgid "Connecting to the host from your pairing invitation."
 msgstr "Connecting to the host from your pairing invitation."
 
-#: src/features/settings/integrations/mcp-settings.tsx:144
-#: src/features/settings/integrations/mcp-settings.tsx:222
+#: src/features/settings/integrations/mcp-settings.tsx:146
+#: src/features/settings/integrations/mcp-settings.tsx:225
 msgid "Connecting…"
 msgstr "Connecting…"
 
-#: src/features/settings/integrations/mcp-settings.tsx:22
+#: src/features/settings/integrations/mcp-settings.tsx:23
 msgid "Connection failed"
 msgstr "Connection failed"
 
@@ -955,7 +994,7 @@ msgstr "Context compacted"
 msgid "Context compaction failed."
 msgstr "Context compaction failed."
 
-#: src/features/conversation/conversation-usage.tsx:47
+#: src/features/conversation/conversation-usage.tsx:54
 #: src/features/conversation/usage-details.tsx:31
 msgid "Context usage"
 msgstr "Context usage"
@@ -968,11 +1007,13 @@ msgstr "Context was automatically compacted"
 msgid "Context window"
 msgstr "Context window"
 
+#: src/features/extensions/extension-dialog.tsx:107
+#: src/features/extensions/text.ts:9
 #: src/features/settings/model-providers/provider-authentication.tsx:96
 msgid "Continue"
 msgstr "Continue"
 
-#: src/features/conversation/use-conversation-content.tsx:64
+#: src/features/conversation/use-conversation-content.tsx:71
 msgid "Continue the conversation"
 msgstr "Continue the conversation"
 
@@ -992,7 +1033,7 @@ msgstr "Conversation turns"
 msgid "Copied"
 msgstr "Copied"
 
-#: src/features/composer/composer.tsx:256
+#: src/features/composer/composer.tsx:341
 msgid "Copied to clipboard"
 msgstr "Copied to clipboard"
 
@@ -1038,7 +1079,7 @@ msgstr "Copy path"
 msgid "Copy table"
 msgstr "Copy table"
 
-#: src/features/composer/commands/catalog.ts:28
+#: src/features/composer/commands/catalog.ts:56
 msgid "Copy the last assistant reply"
 msgstr "Copy the last assistant reply"
 
@@ -1051,19 +1092,19 @@ msgstr "Could not change browser control"
 msgid "Could not check Radius. Check your connection and try again."
 msgstr "Could not check Radius. Check your connection and try again."
 
-#: src/i18n/error-message.ts:66
+#: src/i18n/error-message.ts:69
 msgid "Could not compact this chat"
 msgstr "Could not compact this chat"
 
-#: src/i18n/error-message.ts:96
+#: src/i18n/error-message.ts:99
 msgid "Could not complete the local file operation"
 msgstr "Could not complete the local file operation"
 
-#: src/i18n/error-message.ts:94
+#: src/i18n/error-message.ts:97
 msgid "Could not connect to the WebSocket relay"
 msgstr "Could not connect to the WebSocket relay"
 
-#: src/features/settings/integrations/mcp-settings.tsx:198
+#: src/features/settings/integrations/mcp-settings.tsx:200
 msgid "Could not connect. Check Pi's MCP configuration and the server status, then reconnect."
 msgstr "Could not connect. Check Pi's MCP configuration and the server status, then reconnect."
 
@@ -1079,7 +1120,7 @@ msgstr "Could not create the chat working directory. Check conversationWorkspace
 msgid "Could not fetch models."
 msgstr "Could not fetch models."
 
-#: src/i18n/error-message.ts:53
+#: src/i18n/error-message.ts:56
 msgid "Could not fetch models. Check the API address and protocol, or add models manually."
 msgstr "Could not fetch models. Check the API address and protocol, or add models manually."
 
@@ -1091,13 +1132,17 @@ msgstr "Could not find the user message for this turn"
 msgid "Could not generate a reply. Try again."
 msgstr "Could not generate a reply. Try again."
 
-#: src/i18n/error-message.ts:79
+#: src/i18n/error-message.ts:82
 msgid "Could not initialize the backend"
 msgstr "Could not initialize the backend"
 
 #: src/features/right-panel/browser/spaces/live-spaces.tsx:60
 msgid "Could not load browser space sources"
 msgstr "Could not load browser space sources"
+
+#: src/i18n/error-message.ts:27
+msgid "Could not load package data. Check your connection and retry."
+msgstr "Could not load package data. Check your connection and retry."
 
 #: src/features/composer/model-picker/model-list-view.tsx:69
 msgid "Could not load Pi models"
@@ -1123,7 +1168,7 @@ msgstr "Could not open the sign-in page."
 msgid "Could not open this presentation."
 msgstr "Could not open this presentation."
 
-#: src/i18n/error-message.ts:101
+#: src/i18n/error-message.ts:104
 msgid "Could not parse the request"
 msgstr "Could not parse the request"
 
@@ -1135,12 +1180,12 @@ msgstr "Could not reach this address"
 msgid "Could not read the selected images"
 msgstr "Could not read the selected images"
 
-#: src/i18n/error-message.ts:34
+#: src/i18n/error-message.ts:37
 msgid "Could not read this directory"
 msgstr "Could not read this directory"
 
 #. placeholder {0}: errorMessage(query.error)
-#: src/features/settings/integrations/mcp-settings.tsx:55
+#: src/features/settings/integrations/mcp-settings.tsx:57
 msgid "Could not reconnect: {0}"
 msgstr "Could not reconnect: {0}"
 
@@ -1149,7 +1194,7 @@ msgstr "Could not reconnect: {0}"
 msgid "Could not reload skills: {0}"
 msgstr "Could not reload skills: {0}"
 
-#: src/i18n/error-message.ts:58
+#: src/i18n/error-message.ts:61
 msgid "Could not remove the credential from Pi"
 msgstr "Could not remove the credential from Pi"
 
@@ -1161,19 +1206,19 @@ msgstr "Could not remove the stored credential."
 msgid "Could not request notification permission"
 msgstr "Could not request notification permission"
 
-#: src/i18n/error-message.ts:62
+#: src/i18n/error-message.ts:65
 msgid "Could not save Pi's default model or reasoning effort"
 msgstr "Could not save Pi's default model or reasoning effort"
 
-#: src/i18n/error-message.ts:30
+#: src/i18n/error-message.ts:33
 msgid "Could not save Pi's MCP configuration"
 msgstr "Could not save Pi's MCP configuration"
 
-#: src/i18n/error-message.ts:50
+#: src/i18n/error-message.ts:53
 msgid "Could not save Pi's models.json"
 msgstr "Could not save Pi's models.json"
 
-#: src/i18n/error-message.ts:59
+#: src/i18n/error-message.ts:62
 msgid "Could not save the API key in Pi"
 msgstr "Could not save the API key in Pi"
 
@@ -1189,7 +1234,7 @@ msgstr "Could not save the provider."
 msgid "Could not save the skill"
 msgstr "Could not save the skill"
 
-#: src/i18n/error-message.ts:41
+#: src/i18n/error-message.ts:44
 msgid "Could not save this file"
 msgstr "Could not save this file"
 
@@ -1226,7 +1271,7 @@ msgstr "Create project"
 msgid "Credential command in models.json"
 msgstr "Credential command in models.json"
 
-#: src/features/conversation/session-tree/branch-options.tsx:113
+#: src/features/conversation/session-tree/branch-options.tsx:109
 msgid "Current branch"
 msgstr "Current branch"
 
@@ -1289,9 +1334,17 @@ msgstr "Delete provider"
 msgid "Description"
 msgstr "Description"
 
+#: src/features/settings/packages/package-detail.tsx:104
+msgid "Desktop compatibility unverified"
+msgstr "Desktop compatibility unverified"
+
 #: src/features/threads/move-thread-dialog.tsx:46
 msgid "Destination project"
 msgstr "Destination project"
+
+#: src/features/settings/packages/marketplace.tsx:78
+msgid "Details"
+msgstr "Details"
 
 #: src/features/settings/model-providers/auth-text.ts:8
 msgid "Device code login (headless)"
@@ -1301,7 +1354,11 @@ msgstr "Device code login (headless)"
 msgid "Diagnostics"
 msgstr "Diagnostics"
 
-#: src/features/settings/integrations/mcp-settings.tsx:163
+#: src/features/settings/integrations/mcp-exposure.ts:4
+msgid "Direct tools"
+msgstr "Direct tools"
+
+#: src/features/settings/integrations/mcp-settings.tsx:165
 msgid "Disable"
 msgstr "Disable"
 
@@ -1310,14 +1367,14 @@ msgstr "Disable"
 msgid "Disable skill {0}"
 msgstr "Disable skill {0}"
 
-#: src/features/settings/integrations/mcp-settings.tsx:23
+#: src/features/settings/integrations/mcp-settings.tsx:24
 #: src/features/settings/integrations/skill-settings.tsx:165
 #: src/features/settings/integrations/skill-settings.tsx:231
 msgid "Disabled"
 msgstr "Disabled"
 
-#: src/features/settings/integrations/mcp-settings.tsx:144
-#: src/features/settings/integrations/mcp-settings.tsx:222
+#: src/features/settings/integrations/mcp-settings.tsx:146
+#: src/features/settings/integrations/mcp-settings.tsx:225
 msgid "Disabling…"
 msgstr "Disabling…"
 
@@ -1328,6 +1385,14 @@ msgstr "Discard changes"
 #: src/features/right-panel/file-editor/discard-file-dialog.tsx:23
 msgid "Discard unsaved changes?"
 msgstr "Discard unsaved changes?"
+
+#: src/features/settings/packages/marketplace.tsx:24
+msgid "Discover"
+msgstr "Discover"
+
+#: src/features/settings/integrations/mcp-exposure.ts:6
+msgid "Discover on demand"
+msgstr "Discover on demand"
 
 #: src/features/right-panel/powerpoint/presentation-workspace.tsx:47
 msgid "Dismiss"
@@ -1346,6 +1411,10 @@ msgstr "Do not trust"
 msgid "Download"
 msgstr "Download"
 
+#: src/features/settings/packages/package-detail.tsx:25
+msgid "Download history unavailable"
+msgstr "Download history unavailable"
+
 #: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:83
 msgid "Download original presentation"
 msgstr "Download original presentation"
@@ -1362,7 +1431,7 @@ msgstr "Dragging an element"
 msgid "Dropping onto an element"
 msgstr "Dropping onto an element"
 
-#: src/features/composer/commands/catalog.ts:21
+#: src/features/composer/commands/catalog.ts:48
 msgid "Duplicate the current chat"
 msgstr "Duplicate the current chat"
 
@@ -1403,7 +1472,7 @@ msgstr "Edit shortcut: {0}"
 msgid "Edit the display name of this paired host."
 msgstr "Edit the display name of this paired host."
 
-#: src/i18n/error-message.ts:52
+#: src/i18n/error-message.ts:55
 msgid "Edit this provider in Pi"
 msgstr "Edit this provider in Pi"
 
@@ -1431,10 +1500,14 @@ msgstr "Editing"
 msgid "Elapsed: {0}"
 msgstr "Elapsed: {0}"
 
-#: src/features/settings/integrations/mcp-settings.tsx:163
+#: src/features/settings/integrations/mcp-settings.tsx:165
 #: src/features/settings/model-providers/radius-search.tsx:32
 msgid "Enable"
 msgstr "Enable"
+
+#: src/features/settings/integrations/mcp-settings.tsx:196
+msgid "Enable CodeMode in plugin settings to use this server."
+msgstr "Enable CodeMode in plugin settings to use this server."
 
 #: src/features/settings/model-providers/radius-search.tsx:70
 msgid "Enable Radius web search?"
@@ -1482,7 +1555,7 @@ msgstr "Enter a URL"
 msgid "Enter a valid name, description, and instructions for the skill."
 msgstr "Enter a valid name, description, and instructions for the skill."
 
-#: src/i18n/error-message.ts:87
+#: src/i18n/error-message.ts:90
 msgid "Enter a valid pairing code"
 msgstr "Enter a valid pairing code"
 
@@ -1490,7 +1563,7 @@ msgstr "Enter a valid pairing code"
 msgid "Enter a valid URL or select a project to search files."
 msgstr "Enter a valid URL or select a project to search files."
 
-#: src/i18n/error-message.ts:88
+#: src/i18n/error-message.ts:91
 msgid "Enter a WebSocket relay URL without credentials or query parameters"
 msgstr "Enter a WebSocket relay URL without credentials or query parameters"
 
@@ -1498,7 +1571,7 @@ msgstr "Enter a WebSocket relay URL without credentials or query parameters"
 msgid "Enter Amazon Bedrock bearer token"
 msgstr "Enter Amazon Bedrock bearer token"
 
-#: src/i18n/error-message.ts:46
+#: src/i18n/error-message.ts:49
 msgid "Enter an absolute path to a local folder"
 msgstr "Enter an absolute path to a local folder"
 
@@ -1561,7 +1634,7 @@ msgstr "Enter the relay URL and the one-time pairing code."
 msgid "Enter this device code on the provider’s sign-in page."
 msgstr "Enter this device code on the provider’s sign-in page."
 
-#: src/features/composer/composer.tsx:355
+#: src/features/composer/composer.tsx:264
 msgid "Enter to steer · Alt+Enter to queue a follow-up"
 msgstr "Enter to steer · Alt+Enter to queue a follow-up"
 
@@ -1574,7 +1647,7 @@ msgstr "Enter token limits as positive counts, such as 128K or 1M."
 msgid "Environment credentials"
 msgstr "Environment credentials"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+#: src/features/settings/integrations/mcp-connection-fields.tsx:88
 msgid "Environment variables (optional)"
 msgstr "Environment variables (optional)"
 
@@ -1608,20 +1681,28 @@ msgid "Expires at {0}. Use this code once."
 msgstr "Expires at {0}. Use this code once."
 
 #: src/features/composer/commands/command-dialogs.tsx:82
-#: src/features/conversation/conversation-details.tsx:41
+#: src/features/conversation/conversation-details.tsx:42
 msgid "Export"
 msgstr "Export"
 
-#: src/features/composer/commands/catalog.ts:29
+#: src/features/composer/commands/catalog.ts:60
 #: src/features/composer/commands/command-dialogs.tsx:48
-#: src/features/conversation/conversation-details.tsx:31
 #: src/features/conversation/conversation-details.tsx:32
+#: src/features/conversation/conversation-details.tsx:33
 msgid "Export chat"
 msgstr "Export chat"
 
 #: src/features/settings/settings-sections.tsx:99
 msgid "extension browser automation codemode scripts tools"
 msgstr "extension browser automation codemode scripts tools"
+
+#: src/features/composer/completion/use-input-completion.ts:149
+msgid "Extension suggestions"
+msgstr "Extension suggestions"
+
+#: src/features/settings/packages/kinds.ts:5
+msgid "Extensions"
+msgstr "Extensions"
 
 #: src/features/conversation/activity-summary.ts:31
 #: src/features/conversation/tool-row.tsx:48
@@ -1684,7 +1765,7 @@ msgstr ""
 msgid "Filter files in this folder"
 msgstr "Filter files in this folder"
 
-#: src/features/composer/commands/catalog.ts:16
+#: src/features/composer/commands/catalog.ts:43
 msgid "Find and resume a chat"
 msgstr "Find and resume a chat"
 
@@ -1747,17 +1828,22 @@ msgstr "Generating"
 msgid "Generating…"
 msgstr "Generating…"
 
-#: src/i18n/error-message.ts:64
+#: src/i18n/error-message.ts:67
 msgid "Generation ended. Send the message again."
 msgstr "Generation ended. Send the message again."
 
-#: src/features/conversation/run-notifications.ts:35
+#: src/features/conversation/run-notifications.ts:39
 msgid "Generation failed"
 msgstr "Generation failed"
 
 #: src/features/settings/model-providers/auth-text.ts:32
 msgid "GitHub Enterprise URL/domain (blank for github.com)"
 msgstr "GitHub Enterprise URL/domain (blank for github.com)"
+
+#: src/features/settings/packages/marketplace.tsx:79
+#: src/features/settings/packages/package-actions.tsx:58
+msgid "Global"
+msgstr "Global"
 
 #: src/features/files/project-file-picker.tsx:74
 msgid "Go up one level"
@@ -1774,6 +1860,10 @@ msgstr "Google Cloud credentials"
 #: src/features/right-panel/browser/operation-labels.ts:21
 msgid "Handling a dialog"
 msgstr "Handling a dialog"
+
+#: src/features/settings/integrations/mcp-exposure.ts:7
+msgid "Hidden tools"
+msgstr "Hidden tools"
 
 #: src/features/settings/model-providers/provider-key-form.tsx:66
 msgid "Hide API key"
@@ -1809,11 +1899,11 @@ msgstr "host server public relay WebSocket WSS run location"
 msgid "Hovering over an element"
 msgstr "Hovering over an element"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:74
+#: src/features/settings/integrations/mcp-connection-fields.tsx:88
 msgid "HTTP headers (optional)"
 msgstr "HTTP headers (optional)"
 
-#: src/features/conversation/session-tree/branch-options.tsx:111
+#: src/features/conversation/session-tree/branch-options.tsx:107
 #: src/features/settings/model-providers/provider-model-row.tsx:35
 msgid "Image"
 msgstr "Image"
@@ -1834,6 +1924,24 @@ msgstr "Input preview was truncated"
 msgid "Input types"
 msgstr "Input types"
 
+#: src/features/settings/packages/package-actions.tsx:24
+#: src/features/settings/packages/package-actions.tsx:55
+msgid "Install"
+msgstr "Install"
+
+#: src/features/settings/packages/package-actions.tsx:24
+msgid "Install globally"
+msgstr "Install globally"
+
+#: src/features/settings/packages/package-actions.tsx:74
+msgid "Install location"
+msgstr "Install location"
+
+#: src/features/settings/packages/marketplace.tsx:26
+#: src/features/settings/packages/package-actions.tsx:24
+msgid "Installed"
+msgstr "Installed"
+
 #: src/features/settings/integrations/add-integration-dialog.tsx:167
 msgid "Instructions (Markdown)"
 msgstr "Instructions (Markdown)"
@@ -1846,7 +1954,7 @@ msgstr "Integration type"
 msgid "Integrations"
 msgstr "Integrations"
 
-#: src/i18n/error-message.ts:105
+#: src/i18n/error-message.ts:108
 msgid "Internal server error"
 msgstr "Internal server error"
 
@@ -1855,11 +1963,11 @@ msgstr "Internal server error"
 msgid "Interrupted"
 msgstr "Interrupted"
 
-#: src/i18n/error-message.ts:102
+#: src/i18n/error-message.ts:105
 msgid "Invalid request"
 msgstr "Invalid request"
 
-#: src/i18n/error-message.ts:104
+#: src/i18n/error-message.ts:107
 msgid "Invalid request parameters"
 msgstr "Invalid request parameters"
 
@@ -1903,11 +2011,11 @@ msgstr "language English Chinese send with Enter newline keyboard"
 msgid "Large"
 msgstr "Large"
 
-#: src/features/threads/search-dialog.tsx:116
+#: src/features/threads/search-dialog.tsx:123
 msgid "Last 30 days"
 msgstr "Last 30 days"
 
-#: src/features/threads/search-dialog.tsx:116
+#: src/features/threads/search-dialog.tsx:123
 msgid "Last 7 days"
 msgstr "Last 7 days"
 
@@ -1915,15 +2023,15 @@ msgstr "Last 7 days"
 msgid "Last turn"
 msgstr ""
 
-#: src/features/threads/search-dialog.tsx:115
+#: src/features/threads/search-dialog.tsx:122
 msgid "Last updated"
 msgstr "Last updated"
 
-#: src/features/settings/plugin-settings.tsx:63
+#: src/features/settings/plugin-settings.tsx:38
 msgid "Let the agent combine tool calls in a script. When browser automation is also enabled, scripts can use its browser API."
 msgstr "Let the agent combine tool calls in a script. When browser automation is also enabled, scripts can use its browser API."
 
-#: src/features/settings/plugin-settings.tsx:52
+#: src/features/settings/plugin-settings.tsx:27
 msgid "Let the agent use the embedded browser in the local desktop app. This also works without CodeMode."
 msgstr "Let the agent use the embedded browser in the local desktop app. This also works without CodeMode."
 
@@ -1944,13 +2052,17 @@ msgstr "Listed"
 msgid "Load image"
 msgstr "Load image"
 
+#: src/features/settings/packages/catalog.tsx:159
+msgid "Load more"
+msgstr "Load more"
+
 #: src/features/right-panel/browser/spaces/live-spaces.tsx:51
 #: src/features/settings/integrations/integration-ui.tsx:12
 msgid "Loading"
 msgstr "Loading"
 
 #: src/features/sidebar/activity/activity-sidebar.tsx:73
-#: src/features/threads/search-dialog.tsx:132
+#: src/features/threads/search-dialog.tsx:139
 msgid "Loading chats…"
 msgstr "Loading chats…"
 
@@ -1984,9 +2096,10 @@ msgstr "Loading presentation…"
 msgid "Loading providers…"
 msgstr "Loading providers…"
 
-#: src/features/composer/completion/use-input-completion.ts:92
-#: src/features/conversation/conversation-usage.tsx:30
-#: src/features/conversation/session-tree/branch-options.tsx:119
+#: src/features/composer/completion/use-input-completion.ts:141
+#: src/features/conversation/conversation-placeholder.tsx:26
+#: src/features/conversation/conversation-usage.tsx:37
+#: src/features/conversation/session-tree/branch-options.tsx:115
 #: src/features/conversation/side-chat/artifact-preview.tsx:42
 #: src/features/files/project-file-picker.tsx:97
 #: src/features/right-panel/changes/changes-panel.tsx:141
@@ -2001,19 +2114,19 @@ msgstr "Loading…"
 msgid "Low"
 msgstr "Low"
 
-#: src/features/composer/commands/catalog.ts:33
+#: src/features/composer/commands/catalog.ts:67
 msgid "Manage MCP servers"
 msgstr "Manage MCP servers"
 
-#: src/features/composer/commands/catalog.ts:34
+#: src/features/composer/commands/catalog.ts:68
 msgid "Manage Pi project trust"
 msgstr "Manage Pi project trust"
 
-#: src/features/composer/commands/catalog.ts:32
+#: src/features/composer/commands/catalog.ts:66
 msgid "Manage provider credentials"
 msgstr "Manage provider credentials"
 
-#: src/features/composer/commands/catalog.ts:31
+#: src/features/composer/commands/catalog.ts:65
 msgid "Manage provider sign-in"
 msgstr "Manage provider sign-in"
 
@@ -2049,11 +2162,11 @@ msgstr "Maximize panel"
 msgid "Maximum"
 msgstr "Maximum"
 
-#: src/i18n/error-message.ts:28
+#: src/i18n/error-message.ts:31
 msgid "MCP server configuration not found"
 msgstr "MCP server configuration not found"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:69
+#: src/features/settings/integrations/mcp-connection-fields.tsx:83
 msgid "MCP server URL"
 msgstr "MCP server URL"
 
@@ -2072,6 +2185,10 @@ msgstr "Message actions"
 #: src/features/composer/models.ts:9
 msgid "Minimal"
 msgstr "Minimal"
+
+#: src/features/settings/packages/marketplace.tsx:79
+msgid "Missing"
+msgstr "Missing"
 
 #: src/features/remote/pair-phone-dialog.tsx:104
 #: src/features/remote/relay-setup-form.tsx:70
@@ -2114,6 +2231,10 @@ msgstr "More actions"
 msgid "More actions for {0}"
 msgstr "More actions for {0}"
 
+#: src/features/settings/packages/catalog.tsx:69
+msgid "Most downloads"
+msgstr "Most downloads"
+
 #: src/features/threads/move-thread-dialog.tsx:35
 msgid "Move"
 msgstr "Move"
@@ -2130,7 +2251,11 @@ msgstr "Move this chat to a different project in the sidebar. Its working direct
 msgid "Move to project"
 msgstr "Move to project"
 
-#: src/features/composer/commands/catalog.ts:19
+#: src/features/settings/packages/catalog.tsx:71
+msgid "Name"
+msgstr "Name"
+
+#: src/features/composer/commands/catalog.ts:46
 msgid "Navigate the session tree"
 msgstr "Navigate the session tree"
 
@@ -2150,7 +2275,7 @@ msgstr "New browser tab"
 #: src/features/sidebar/mobile-sidebar-footer.tsx:18
 #: src/features/sidebar/section-actions.tsx:70
 #: src/features/sidebar/sidebar-actions.tsx:23
-#: src/features/threads/search-dialog.tsx:37
+#: src/features/threads/search-dialog.tsx:41
 msgid "New chat"
 msgstr "New chat"
 
@@ -2163,8 +2288,12 @@ msgstr "New side chat"
 msgid "New tab"
 msgstr "New tab"
 
+#: src/features/extensions/text.ts:6
+msgid "No"
+msgstr "No"
+
 #: src/features/settings/archived/archived-chats-panel.tsx:68
-#: src/features/threads/search-dialog.tsx:134
+#: src/features/threads/search-dialog.tsx:141
 msgid "No archived chats"
 msgstr "No archived chats"
 
@@ -2203,11 +2332,11 @@ msgstr "No interactive authentication methods available."
 msgid "No line-by-line diff was recorded for this file."
 msgstr ""
 
-#: src/features/composer/completion/use-input-completion.ts:85
+#: src/features/composer/completion/use-input-completion.ts:134
 msgid "No matching commands"
 msgstr "No matching commands"
 
-#: src/features/composer/completion/use-input-completion.ts:94
+#: src/features/composer/completion/use-input-completion.ts:143
 #: src/features/right-panel/changes/changes-panel.tsx:143
 msgid "No matching files"
 msgstr "No matching files"
@@ -2216,11 +2345,11 @@ msgstr "No matching files"
 msgid "No matching files in this folder"
 msgstr "No matching files in this folder"
 
-#: src/features/settings/integrations/mcp-settings.tsx:72
+#: src/features/settings/integrations/mcp-settings.tsx:74
 msgid "No matching MCP servers"
 msgstr "No matching MCP servers"
 
-#: src/features/conversation/session-tree/branch-options.tsx:119
+#: src/features/conversation/session-tree/branch-options.tsx:115
 msgid "No matching messages"
 msgstr "No matching messages"
 
@@ -2228,11 +2357,15 @@ msgstr "No matching messages"
 msgid "No matching models"
 msgstr "No matching models"
 
+#: src/features/settings/packages/catalog.tsx:118
+msgid "No matching packages in the loaded results"
+msgstr "No matching packages in the loaded results"
+
 #: src/features/settings/model-providers/provider-picker.tsx:60
 msgid "No matching providers"
 msgstr "No matching providers"
 
-#: src/features/threads/search-dialog.tsx:135
+#: src/features/threads/search-dialog.tsx:142
 msgid "No matching results"
 msgstr "No matching results"
 
@@ -2252,7 +2385,7 @@ msgstr "No matching skills"
 msgid "No matching workspace files"
 msgstr "No matching workspace files"
 
-#: src/features/settings/integrations/mcp-settings.tsx:64
+#: src/features/settings/integrations/mcp-settings.tsx:66
 msgid "No MCP servers are configured. Add a server to get started."
 msgstr "No MCP servers are configured. Add a server to get started."
 
@@ -2260,13 +2393,17 @@ msgstr "No MCP servers are configured. Add a server to get started."
 msgid "No models are available in this workspace."
 msgstr "No models are available in this workspace."
 
-#: src/i18n/error-message.ts:71
+#: src/i18n/error-message.ts:74
 msgid "No models are available. Configure a model and credentials in Pi."
 msgstr "No models are available. Configure a model and credentials in Pi."
 
 #: src/features/settings/model-providers/custom-provider-form.tsx:109
 msgid "No new models were added."
 msgstr "No new models were added."
+
+#: src/features/settings/packages/marketplace.tsx:68
+msgid "No npm packages installed"
+msgstr "No npm packages installed"
 
 #: src/features/remote/paired-devices-dialog.tsx:65
 msgid "No paired devices yet."
@@ -2285,6 +2422,10 @@ msgstr "No project folders are available on this device. Set projectBrowseRoots 
 msgid "No projects yet"
 msgstr "No projects yet"
 
+#: src/features/settings/packages/package-detail.tsx:115
+msgid "No README available"
+msgstr "No README available"
+
 #: src/features/remote/remote-host-settings.tsx:112
 msgid "No remote hosts yet"
 msgstr "No remote hosts yet"
@@ -2302,9 +2443,13 @@ msgstr "No session"
 msgid "No subfolders"
 msgstr "No subfolders"
 
-#: src/features/settings/integrations/mcp-settings.tsx:238
+#: src/features/settings/integrations/mcp-settings.tsx:241
 msgid "No tools were found."
 msgstr "No tools were found."
+
+#: src/features/settings/packages/marketplace.tsx:68
+msgid "No updates found"
+msgstr "No updates found"
 
 #: src/features/settings/model-providers/provider-ui.tsx:61
 msgid "Not configured"
@@ -2331,6 +2476,18 @@ msgstr "Notification events"
 msgid "Notifications"
 msgstr "Notifications"
 
+#: src/features/settings/packages/package-detail.tsx:30
+msgid "npm downloads · last month"
+msgstr "npm downloads · last month"
+
+#: src/features/settings/packages/marketplace.tsx:66
+msgid "npm packages shared with Pi TUI"
+msgstr "npm packages shared with Pi TUI"
+
+#: src/features/settings/packages/catalog.tsx:114
+msgid "npm results · Pi catalog data unavailable"
+msgstr "npm results · Pi catalog data unavailable"
+
 #: src/features/composer/models.ts:8
 msgid "Off"
 msgstr "Off"
@@ -2339,11 +2496,11 @@ msgstr "Off"
 msgid "Offline"
 msgstr "Offline"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:62
+#: src/features/settings/integrations/mcp-connection-fields.tsx:76
 msgid "One argument per line"
 msgstr "One argument per line"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:78
+#: src/features/settings/integrations/mcp-connection-fields.tsx:92
 msgid "One NAME=value per line"
 msgstr "One NAME=value per line"
 
@@ -2355,11 +2512,11 @@ msgstr "One-time phone pairing QR code"
 msgid "Only complete text files can be copied."
 msgstr "Only complete text files can be copied."
 
-#: src/i18n/error-message.ts:31
+#: src/i18n/error-message.ts:34
 msgid "Only files inside the project can be opened"
 msgstr "Only files inside the project can be opened"
 
-#: src/i18n/error-message.ts:36
+#: src/i18n/error-message.ts:39
 msgid "Only regular files can be previewed"
 msgstr "Only regular files can be previewed"
 
@@ -2395,7 +2552,7 @@ msgid "Open file: {name}"
 msgstr ""
 
 #: src/features/shortcuts/registry.ts:17
-#: src/features/threads/search-dialog.tsx:38
+#: src/features/threads/search-dialog.tsx:42
 msgid "Open folder"
 msgstr "Open folder"
 
@@ -2418,7 +2575,7 @@ msgstr "Open Pi Mobile on your phone and scan the pairing QR code to connect to 
 msgid "Open project file"
 msgstr "Open project file"
 
-#: src/features/composer/commands/catalog.ts:30
+#: src/features/composer/commands/catalog.ts:64
 #: src/features/shortcuts/registry.ts:20
 msgid "Open settings"
 msgstr "Open settings"
@@ -2459,6 +2616,14 @@ msgstr "Output tokens"
 #: src/features/conversation/tool-row.tsx:165
 msgid "Output was truncated"
 msgstr "Output was truncated"
+
+#: src/features/settings/packages/catalog.tsx:53
+msgid "Package type"
+msgstr "Package type"
+
+#: src/features/settings/packages/package-actions.tsx:90
+msgid "Packages can run code on the server and access your files. Only install packages you trust."
+msgstr "Packages can run code on the server and access your files. Only install packages you trust."
 
 #: src/features/remote/pair-phone-dialog.tsx:95
 #: src/features/remote/pair-phone-dialog.tsx:182
@@ -2502,17 +2667,36 @@ msgstr "Paste the code Anthropic shows after you sign in:"
 msgid "Phone pairing requires a WSS relay address."
 msgstr "Phone pairing requires a WSS relay address."
 
+#: src/features/settings/packages/catalog.tsx:111
+msgid "Pi catalog · npm data unavailable"
+msgstr "Pi catalog · npm data unavailable"
+
+#: src/features/settings/packages/catalog.tsx:113
+msgid "Pi catalog and npm · monthly downloads by source"
+msgstr "Pi catalog and npm · monthly downloads by source"
+
+#: src/i18n/error-message.ts:28
+msgid "Pi could not change this package. Check npm access and the package configuration."
+msgstr "Pi could not change this package. Check npm access and the package configuration."
+
 #: src/features/settings/settings-dialog.tsx:96
 msgid "Pi Desktop preferences"
 msgstr "Pi Desktop preferences"
+
+#: src/features/extensions/extension-dialog.tsx:59
+#: src/features/extensions/extension-dialog.tsx:61
+#: src/features/extensions/pi-terminal.tsx:111
+#: src/features/extensions/pi-terminal.tsx:112
+msgid "Pi extension"
+msgstr "Pi extension"
 
 #: src/features/composer/commands/project-trust-dialog.tsx:54
 msgid "Pi loads project configuration and project resources from trusted folders."
 msgstr "Pi loads project configuration and project resources from trusted folders."
 
-#: src/features/settings/plugin-settings.tsx:25
-msgid "Pi Package Catalog"
-msgstr "Pi Package Catalog"
+#: src/features/settings/packages/use-packages.ts:67
+msgid "Pi packages updated. Busy chats will load changes on their next turn."
+msgstr "Pi packages updated. Busy chats will load changes on their next turn."
 
 #: src/features/right-panel/browser/browser-tab.tsx:107
 #: src/features/right-panel/browser/browser-tab.tsx:185
@@ -2523,15 +2707,19 @@ msgstr "Pi pages can't be opened in the embedded browser for security reasons."
 msgid "Pi project trust"
 msgstr "Pi project trust"
 
+#: src/features/extensions/editor-choice.tsx:17
+msgid "Pi terminal editor is active. Desktop mentions are unavailable."
+msgstr "Pi terminal editor is active. Desktop mentions are unavailable."
+
 #: src/features/settings/model-providers/custom-provider-form.tsx:188
 msgid "Pi uses the credential stored in auth.json before this API key."
 msgstr "Pi uses the credential stored in auth.json before this API key."
 
-#: src/i18n/error-message.ts:49
+#: src/i18n/error-message.ts:52
 msgid "Pi's models.json changed. Reopen the provider settings and try again."
 msgstr "Pi's models.json changed. Reopen the provider settings and try again."
 
-#: src/i18n/error-message.ts:48
+#: src/i18n/error-message.ts:51
 msgid "Pi's models.json could not be loaded or edited. Check the file in Pi."
 msgstr "Pi's models.json could not be loaded or edited. Check the file in Pi."
 
@@ -2546,10 +2734,15 @@ msgstr "Pi’s models.json needs attention before custom providers can be edited
 msgid "Pin"
 msgstr "Pin"
 
+#: src/features/settings/packages/marketplace.tsx:80
+msgid "Pinned"
+msgstr "Pinned"
+
 #: src/features/settings/archived/archived-chats-panel.tsx:18
 msgid "Pinned chats"
 msgstr "Pinned chats"
 
+#: src/features/settings/packages/marketplace.tsx:23
 #: src/features/settings/settings-sections.tsx:98
 msgid "Plugins"
 msgstr "Plugins"
@@ -2567,7 +2760,7 @@ msgstr "Preparing {name}"
 msgid "Preparing sign-in…"
 msgstr "Preparing sign-in…"
 
-#: src/features/conversation/activity-batch.tsx:62
+#: src/features/conversation/activity-batch.tsx:71
 #: src/features/conversation/run-lifecycle-status.tsx:35
 msgid "Preparing tool calls…"
 msgstr "Preparing tool calls…"
@@ -2610,12 +2803,12 @@ msgstr "Priorities"
 
 #: src/features/projects/project-select-menu.tsx:33
 #: src/features/settings/archived/archived-chats-panel.tsx:50
-#: src/features/settings/integrations/mcp-settings.tsx:153
-#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/settings/integrations/mcp-settings.tsx:155
+#: src/features/settings/integrations/mcp-settings.tsx:220
 #: src/features/settings/integrations/skill-settings.tsx:176
 #: src/features/settings/integrations/skill-settings.tsx:229
 #: src/features/sidebar/sidebar-panel.tsx:170
-#: src/features/threads/search-dialog.tsx:113
+#: src/features/threads/search-dialog.tsx:120
 msgid "Project"
 msgstr "Project"
 
@@ -2637,7 +2830,7 @@ msgstr "Project device"
 msgid "Project name"
 msgstr "Project name"
 
-#: src/i18n/error-message.ts:44
+#: src/i18n/error-message.ts:47
 msgid "Project not found"
 msgstr "Project not found"
 
@@ -2655,6 +2848,10 @@ msgstr "Project sidebar options"
 msgid "Project: {projectName}"
 msgstr "Project: {projectName}"
 
+#: src/features/settings/packages/kinds.ts:5
+msgid "Prompt templates"
+msgstr "Prompt templates"
+
 #: src/features/settings/model-providers/reasoning-level-editor.tsx:53
 msgid "Provider default"
 msgstr "Provider default"
@@ -2667,7 +2864,7 @@ msgstr "Provider ID"
 msgid "Queued messages"
 msgstr "Queued messages"
 
-#: src/features/threads/search-dialog.tsx:39
+#: src/features/threads/search-dialog.tsx:43
 msgid "Quick actions"
 msgstr "Quick actions"
 
@@ -2723,8 +2920,13 @@ msgstr "Reasoning levels"
 msgid "Recent"
 msgstr "Recent"
 
-#: src/features/settings/integrations/mcp-settings.tsx:67
-#: src/features/settings/integrations/mcp-settings.tsx:247
+#: src/features/settings/packages/catalog.tsx:70
+#: src/features/settings/packages/catalog.tsx:93
+msgid "Recently published"
+msgstr "Recently published"
+
+#: src/features/settings/integrations/mcp-settings.tsx:69
+#: src/features/settings/integrations/mcp-settings.tsx:251
 msgid "Reconnect"
 msgstr "Reconnect"
 
@@ -2732,11 +2934,11 @@ msgstr "Reconnect"
 msgid "Reconnecting · Attempt {reconnectAttempt}"
 msgstr "Reconnecting · Attempt {reconnectAttempt}"
 
-#: src/features/settings/integrations/mcp-settings.tsx:52
+#: src/features/settings/integrations/mcp-settings.tsx:54
 msgid "Reconnecting MCP servers and checking their tools…"
 msgstr "Reconnecting MCP servers and checking their tools…"
 
-#: src/features/settings/integrations/mcp-settings.tsx:247
+#: src/features/settings/integrations/mcp-settings.tsx:251
 msgid "Reconnecting…"
 msgstr "Reconnecting…"
 
@@ -2745,7 +2947,7 @@ msgid "Recorded model calls"
 msgstr "Recorded model calls"
 
 #: src/features/composer/add-menu.tsx:43
-#: src/features/composer/completion/use-input-completion.ts:100
+#: src/features/composer/completion/use-input-completion.ts:149
 #: src/features/files/project-file-picker.tsx:59
 msgid "Reference project files"
 msgstr "Reference project files"
@@ -2773,11 +2975,11 @@ msgstr "Reload"
 msgid "Reload page"
 msgstr "Reload page"
 
-#: src/features/composer/commands/catalog.ts:36
+#: src/features/composer/commands/catalog.ts:70
 msgid "Reload Pi resources"
 msgstr "Reload Pi resources"
 
-#: src/features/conversation/conversation-usage.tsx:67
+#: src/features/conversation/conversation-usage.tsx:74
 msgid "Remaining"
 msgstr "Remaining"
 
@@ -2856,7 +3058,7 @@ msgstr "Removing…"
 msgid "Rename"
 msgstr "Rename"
 
-#: src/features/composer/commands/catalog.ts:17
+#: src/features/composer/commands/catalog.ts:44
 #: src/features/threads/rename-thread-dialog.tsx:27
 msgid "Rename chat"
 msgstr "Rename chat"
@@ -2869,9 +3071,13 @@ msgstr "Reorder model {position} with the arrow keys"
 msgid "Replace key"
 msgstr "Replace key"
 
-#: src/features/conversation/run-notifications.ts:35
+#: src/features/conversation/run-notifications.ts:39
 msgid "Reply complete"
 msgstr "Reply complete"
+
+#: src/features/settings/packages/package-detail.tsx:101
+msgid "Repository"
+msgstr "Repository"
 
 #: src/features/shell/app-shell.tsx:151
 msgid "Resize sidebar"
@@ -2911,6 +3117,8 @@ msgid "Result type"
 msgstr "Result type"
 
 #: src/features/composer/model-picker/model-list-view.tsx:71
+#: src/features/conversation/conversation-placeholder.tsx:17
+#: src/features/extensions/text.ts:10
 #: src/features/projects/browse-project-folders.tsx:95
 #: src/features/remote/pair-phone-dialog.tsx:166
 #: src/features/remote/paired-devices-dialog.tsx:129
@@ -2919,6 +3127,9 @@ msgstr "Result type"
 #: src/features/settings/model-providers/add-provider-form.tsx:130
 #: src/features/settings/model-providers/model-provider-settings.tsx:133
 #: src/features/settings/model-providers/radius-search.tsx:30
+#: src/features/settings/packages/catalog.tsx:80
+#: src/features/settings/packages/marketplace.tsx:34
+#: src/features/settings/packages/package-detail.tsx:84
 #: src/features/sidebar/activity/activity-sidebar.tsx:70
 msgid "Retry"
 msgstr "Retry"
@@ -2960,6 +3171,7 @@ msgstr "Running a script"
 msgid "Running a script on the page"
 msgstr "Running a script on the page"
 
+#: src/features/extensions/text.ts:11
 #: src/features/projects/edit-project-dialog.tsx:84
 #: src/features/remote/remote-host-dialog.tsx:164
 #: src/features/right-panel/file-editor/file-toolbar.tsx:101
@@ -3012,8 +3224,8 @@ msgstr "Scroll to bottom"
 
 #: src/features/shortcuts/registry.ts:18
 #: src/features/sidebar/sidebar-header.tsx:70
-#: src/features/threads/search-dialog.tsx:110
-#: src/features/threads/search-dialog.tsx:120
+#: src/features/threads/search-dialog.tsx:117
+#: src/features/threads/search-dialog.tsx:127
 msgid "Search"
 msgstr "Search"
 
@@ -3026,7 +3238,7 @@ msgstr "Search archived chats"
 msgid "Search chats"
 msgstr "Search chats"
 
-#: src/features/threads/search-dialog.tsx:111
+#: src/features/threads/search-dialog.tsx:118
 msgid "Search chats and actions"
 msgstr "Search chats and actions"
 
@@ -3038,8 +3250,8 @@ msgstr "Search files or enter a URL"
 msgid "Search MCP servers"
 msgstr "Search MCP servers"
 
-#: src/features/conversation/session-tree/branch-options.tsx:87
-#: src/features/conversation/session-tree/branch-options.tsx:88
+#: src/features/conversation/session-tree/branch-options.tsx:83
+#: src/features/conversation/session-tree/branch-options.tsx:84
 msgid "Search messages"
 msgstr "Search messages"
 
@@ -3052,7 +3264,11 @@ msgstr "Search models"
 msgid "Search or enter a URL"
 msgstr "Search or enter a URL"
 
-#: src/features/threads/search-dialog.tsx:121
+#: src/features/settings/packages/catalog.tsx:37
+msgid "Search packages, authors or descriptions"
+msgstr "Search packages, authors or descriptions"
+
+#: src/features/threads/search-dialog.tsx:128
 msgid "Search Pi"
 msgstr "Search Pi"
 
@@ -3137,7 +3353,7 @@ msgstr "Selected text actions"
 msgid "Selecting an option"
 msgstr "Selecting an option"
 
-#: src/features/composer/composer.tsx:370
+#: src/features/composer/composer.tsx:465
 #: src/features/conversation/user-message-editor.tsx:65
 msgid "Send"
 msgstr "Send"
@@ -3155,7 +3371,7 @@ msgstr "Server ID"
 msgid "Server name"
 msgstr "Server name"
 
-#: src/features/settings/integrations/mcp-settings.tsx:76
+#: src/features/settings/integrations/mcp-settings.tsx:78
 msgid "Servers"
 msgstr "Servers"
 
@@ -3180,7 +3396,6 @@ msgstr "Set a new title for this chat"
 msgid "Set API key"
 msgstr "Set API key"
 
-#: src/features/settings/integrations/mcp-settings.tsx:194
 #: src/features/settings/settings-button.tsx:10
 #: src/features/settings/settings-dialog.tsx:95
 #: src/features/settings/settings-navigation.tsx:33
@@ -3224,7 +3439,7 @@ msgstr "Show all chats"
 msgid "Show API key"
 msgstr "Show API key"
 
-#: src/features/composer/commands/catalog.ts:18
+#: src/features/composer/commands/catalog.ts:45
 msgid "Show chat information"
 msgstr "Show chat information"
 
@@ -3248,7 +3463,7 @@ msgstr "Show in file manager"
 msgid "Show in Finder"
 msgstr "Show in Finder"
 
-#: src/features/composer/commands/catalog.ts:35
+#: src/features/composer/commands/catalog.ts:69
 msgid "Show keyboard shortcuts"
 msgstr "Show keyboard shortcuts"
 
@@ -3367,6 +3582,7 @@ msgid "Skill name"
 msgstr "Skill name"
 
 #: src/features/settings/integrations/integrations-panel.tsx:52
+#: src/features/settings/packages/kinds.ts:5
 msgid "Skills"
 msgstr "Skills"
 
@@ -3379,13 +3595,17 @@ msgstr "Slide {0}"
 msgid "Small"
 msgstr "Small"
 
-#: src/features/settings/integrations/mcp-settings.tsx:59
+#: src/features/settings/integrations/mcp-settings.tsx:61
 msgid "Some Pi MCP configuration could not be read. Check it in the Pi CLI and reconnect. Existing servers are still available."
 msgstr "Some Pi MCP configuration could not be read. Check it in the Pi CLI and reconnect. Existing servers are still available."
 
 #: src/features/right-panel/files/files-panel.tsx:199
 msgid "Some results are omitted. Try a more specific search."
 msgstr "Some results are omitted. Try a more specific search."
+
+#: src/features/settings/packages/catalog.tsx:66
+msgid "Sort packages"
+msgstr "Sort packages"
 
 #: src/features/settings/integrations/skill-settings.tsx:228
 msgid "Source"
@@ -3404,7 +3624,7 @@ msgstr "Source folder"
 msgid "Space overview"
 msgstr "Space overview"
 
-#: src/features/composer/commands/catalog.ts:15
+#: src/features/composer/commands/catalog.ts:42
 #: src/features/shortcuts/registry.ts:16
 msgid "Start a new chat"
 msgstr "Start a new chat"
@@ -3421,7 +3641,7 @@ msgstr "Status"
 msgid "Steering"
 msgstr "Steering"
 
-#: src/features/composer/composer.tsx:354
+#: src/features/composer/composer.tsx:263
 msgid "Stop generating"
 msgstr "Stop generating"
 
@@ -3476,63 +3696,63 @@ msgstr "Terminal limit reached. Close a terminal before opening another."
 msgid "Text"
 msgstr "Text"
 
-#: src/i18n/error-message.ts:85
+#: src/i18n/error-message.ts:88
 msgid "The backend request timed out"
 msgstr "The backend request timed out"
 
-#: src/i18n/error-message.ts:86
+#: src/i18n/error-message.ts:89
 msgid "The backend returned an invalid response"
 msgstr "The backend returned an invalid response"
 
-#: src/i18n/error-message.ts:70
+#: src/i18n/error-message.ts:73
 msgid "The chat moved to another project. Select the file references again."
 msgstr "The chat moved to another project. Select the file references again."
 
-#: src/i18n/error-message.ts:74
+#: src/i18n/error-message.ts:77
 msgid "The connection credentials are invalid. Reopen Pi Desktop."
 msgstr "The connection credentials are invalid. Reopen Pi Desktop."
 
-#: src/i18n/error-message.ts:106
+#: src/i18n/error-message.ts:109
 msgid "The connection is not authorized"
 msgstr "The connection is not authorized"
 
-#: src/i18n/error-message.ts:83
+#: src/i18n/error-message.ts:86
 msgid "The connection to the local backend timed out"
 msgstr "The connection to the local backend timed out"
 
-#: src/i18n/error-message.ts:80
+#: src/i18n/error-message.ts:83
 msgid "The connection to the local backend was lost"
 msgstr "The connection to the local backend was lost"
 
-#: src/i18n/error-message.ts:84
+#: src/i18n/error-message.ts:87
 msgid "The connection to the remote host timed out"
 msgstr "The connection to the remote host timed out"
 
-#: src/i18n/error-message.ts:81
+#: src/i18n/error-message.ts:84
 msgid "The connection to the remote host was lost"
 msgstr "The connection to the remote host was lost"
 
-#: src/i18n/error-message.ts:77
+#: src/i18n/error-message.ts:80
 msgid "The connection was closed"
 msgstr "The connection was closed"
 
-#: src/i18n/error-message.ts:97
+#: src/i18n/error-message.ts:100
 msgid "The desktop window did not respond"
 msgstr "The desktop window did not respond"
 
-#: src/i18n/error-message.ts:54
+#: src/i18n/error-message.ts:57
 msgid "The endpoint rejected the model list request. Check the API key."
 msgstr "The endpoint rejected the model list request. Check the API key."
 
-#: src/i18n/error-message.ts:32
+#: src/i18n/error-message.ts:35
 msgid "The file does not exist or cannot be accessed"
 msgstr "The file does not exist or cannot be accessed"
 
-#: src/i18n/error-message.ts:35
+#: src/i18n/error-message.ts:38
 msgid "The file does not exist or cannot be read"
 msgstr "The file does not exist or cannot be read"
 
-#: src/i18n/error-message.ts:47
+#: src/i18n/error-message.ts:50
 msgid "The folder does not exist or cannot be accessed"
 msgstr "The folder does not exist or cannot be accessed"
 
@@ -3556,20 +3776,20 @@ msgstr "The message has not been saved yet"
 msgid "The message no longer exists"
 msgstr "The message no longer exists"
 
-#: src/features/composer/composer.tsx:118
-#: src/features/composer/composer.tsx:360
+#: src/features/composer/composer.tsx:145
+#: src/features/composer/composer.tsx:271
 msgid "The operation failed. Try again."
 msgstr "The operation failed. Try again."
 
-#: src/i18n/error-message.ts:65
+#: src/i18n/error-message.ts:68
 msgid "The original message has nothing to resend"
 msgstr "The original message has nothing to resend"
 
-#: src/i18n/error-message.ts:78
+#: src/i18n/error-message.ts:81
 msgid "The page has no local backend connection configured"
 msgstr "The page has no local backend connection configured"
 
-#: src/i18n/error-message.ts:95
+#: src/i18n/error-message.ts:98
 msgid "The pairing connection was closed"
 msgstr "The pairing connection was closed"
 
@@ -3577,23 +3797,23 @@ msgstr "The pairing connection was closed"
 msgid "The pairing QR code has expired."
 msgstr "The pairing QR code has expired."
 
-#: src/i18n/error-message.ts:91
+#: src/i18n/error-message.ts:94
 msgid "The pairing response was invalid"
 msgstr "The pairing response was invalid"
 
-#: src/i18n/error-message.ts:63
+#: src/i18n/error-message.ts:66
 msgid "The previous reply is still generating"
 msgstr "The previous reply is still generating"
 
-#: src/i18n/error-message.ts:90
+#: src/i18n/error-message.ts:93
 msgid "The relay connection timed out"
 msgstr "The relay connection timed out"
 
-#: src/i18n/error-message.ts:92
+#: src/i18n/error-message.ts:95
 msgid "The relay rejected the connection from this computer."
 msgstr "The relay rejected the connection from this computer."
 
-#: src/i18n/error-message.ts:76
+#: src/i18n/error-message.ts:79
 msgid "The request is too large. Shorten the text or remove some images."
 msgstr "The request is too large. Shorten the text or remove some images."
 
@@ -3605,11 +3825,11 @@ msgstr "The response reached the output limit."
 msgid "The run location will switch back to this computer."
 msgstr "The run location will switch back to this computer."
 
-#: src/i18n/error-message.ts:60
+#: src/i18n/error-message.ts:63
 msgid "The selected model is unavailable. Check Pi's model and authentication settings."
 msgstr "The selected model is unavailable. Check Pi's model and authentication settings."
 
-#: src/i18n/error-message.ts:57
+#: src/i18n/error-message.ts:60
 msgid "The sign-in step has changed"
 msgstr "The sign-in step has changed"
 
@@ -3633,6 +3853,10 @@ msgstr "Theme"
 msgid "theme light dark system text size density"
 msgstr "theme light dark system text size density"
 
+#: src/features/settings/packages/kinds.ts:5
+msgid "Themes"
+msgstr "Themes"
+
 #: src/i18n/error-message.ts:17
 msgid "There are no messages to export"
 msgstr "There are no messages to export"
@@ -3645,7 +3869,7 @@ msgstr "There are no skills in the user or current project Skills directories ye
 msgid "There are no skills in the user Skills directory yet."
 msgstr "There are no skills in the user Skills directory yet."
 
-#: src/features/composer/commands/use-composer-commands.ts:161
+#: src/features/composer/commands/use-composer-commands.ts:163
 msgid "There is no assistant reply to copy"
 msgstr "There is no assistant reply to copy"
 
@@ -3653,24 +3877,33 @@ msgstr "There is no assistant reply to copy"
 msgid "These devices can connect to this computer."
 msgstr "These devices can connect to this computer."
 
-#: src/features/conversation/activity-batch.tsx:29
+#: src/features/conversation/activity-batch.tsx:33
 msgid "Thinking"
 msgstr "Thinking"
 
-#: src/features/conversation/activity-batch.tsx:30
+#: src/features/conversation/activity-batch.tsx:34
 msgid "Thinking…"
 msgstr "Thinking…"
 
-#: src/i18n/error-message.ts:75
+#: src/i18n/error-message.ts:78
 msgid "This action requires a local desktop window"
 msgstr "This action requires a local desktop window"
 
-#: src/features/conversation/use-conversation-content.tsx:55
-#: src/i18n/error-message.ts:67
+#: src/features/settings/packages/package-actions.tsx:87
+msgid "This changes global Pi packages for both Pi Desktop and Pi TUI on the server."
+msgstr "This changes global Pi packages for both Pi Desktop and Pi TUI on the server."
+
+#. placeholder {0}: m.project?.name
+#: src/features/settings/packages/package-actions.tsx:86
+msgid "This changes Pi packages for project {0} and affects Pi TUI in this project."
+msgstr "This changes Pi packages for project {0} and affects Pi TUI in this project."
+
+#: src/features/conversation/use-conversation-content.tsx:62
+#: src/i18n/error-message.ts:70
 msgid "This chat is archived"
 msgstr "This chat is archived"
 
-#: src/i18n/error-message.ts:73
+#: src/i18n/error-message.ts:76
 msgid "This chat's project has changed"
 msgstr "This chat's project has changed"
 
@@ -3686,7 +3919,7 @@ msgstr "This clears unsent drafts, pending images, file references, and local no
 msgid "This computer"
 msgstr "This computer"
 
-#: src/i18n/error-message.ts:82
+#: src/i18n/error-message.ts:85
 msgid "This device is no longer paired. Pair it again to connect."
 msgstr "This device is no longer paired. Pair it again to connect."
 
@@ -3694,15 +3927,15 @@ msgstr "This device is no longer paired. Pair it again to connect."
 msgid "This device will disconnect and will need to pair again."
 msgstr "This device will disconnect and will need to pair again."
 
-#: src/i18n/error-message.ts:40
+#: src/i18n/error-message.ts:43
 msgid "This file changed on disk. Copy your edits before reloading the file."
 msgstr "This file changed on disk. Copy your edits before reloading the file."
 
-#: src/i18n/error-message.ts:42
+#: src/i18n/error-message.ts:45
 msgid "This file does not support text editing"
 msgstr "This file does not support text editing"
 
-#: src/i18n/error-message.ts:37
+#: src/i18n/error-message.ts:40
 msgid "This file does not support text preview"
 msgstr "This file does not support text preview"
 
@@ -3710,7 +3943,7 @@ msgstr "This file does not support text preview"
 msgid "This file is empty"
 msgstr "This file is empty"
 
-#: src/i18n/error-message.ts:43
+#: src/i18n/error-message.ts:46
 msgid "This file is too large to edit here"
 msgstr "This file is too large to edit here"
 
@@ -3718,7 +3951,7 @@ msgstr "This file is too large to edit here"
 msgid "This file is too long to preview in full."
 msgstr "This file is too long to preview in full."
 
-#: src/i18n/error-message.ts:45
+#: src/i18n/error-message.ts:48
 msgid "This folder is already a project"
 msgstr "This folder is already a project"
 
@@ -3730,11 +3963,11 @@ msgstr "This folder is trusted"
 msgid "This folder is untrusted"
 msgstr "This folder is untrusted"
 
-#: src/i18n/error-message.ts:39
+#: src/i18n/error-message.ts:42
 msgid "This image is too large to preview"
 msgstr "This image is too large to preview"
 
-#: src/i18n/error-message.ts:72
+#: src/i18n/error-message.ts:75
 msgid "This model does not support images. Choose another model to send them."
 msgstr "This model does not support images. Choose another model to send them."
 
@@ -3746,27 +3979,31 @@ msgstr "This presentation changed. Annotations from earlier versions were not mo
 msgid "This presentation has no slides."
 msgstr "This presentation has no slides."
 
-#: src/i18n/error-message.ts:38
+#: src/i18n/error-message.ts:41
 msgid "This presentation is too large to preview"
 msgstr "This presentation is too large to preview"
+
+#: src/features/settings/packages/marketplace.tsx:40
+msgid "This project is untrusted. Only global packages are available."
+msgstr "This project is untrusted. Only global packages are available."
 
 #: src/features/settings/integrations/integrations-panel.tsx:37
 msgid "This project is untrusted. Only user integrations are available."
 msgstr "This project is untrusted. Only user integrations are available."
 
-#: src/i18n/error-message.ts:51
+#: src/i18n/error-message.ts:54
 msgid "This provider ID already exists"
 msgstr "This provider ID already exists"
 
-#: src/features/settings/integrations/mcp-settings.tsx:238
+#: src/features/settings/integrations/mcp-settings.tsx:242
 msgid "This server is disabled and will not connect."
 msgstr "This server is disabled and will not connect."
 
-#: src/features/settings/integrations/mcp-settings.tsx:196
+#: src/features/settings/integrations/mcp-settings.tsx:198
 msgid "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
 msgstr "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
 
-#: src/i18n/error-message.ts:55
+#: src/i18n/error-message.ts:58
 msgid "This sign-in method is unavailable"
 msgstr "This sign-in method is unavailable"
 
@@ -3774,7 +4011,7 @@ msgstr "This sign-in method is unavailable"
 msgid "This site blocks embedding through X-Frame-Options or Content Security Policy."
 msgstr "This site blocks embedding through X-Frame-Options or Content Security Policy."
 
-#: src/i18n/error-message.ts:68
+#: src/i18n/error-message.ts:71
 msgid "This skill is disabled. Enable it in Settings to use it."
 msgstr "This skill is disabled. Enable it in Settings to use it."
 
@@ -3787,16 +4024,20 @@ msgstr "Today"
 msgid "Toggle sidebar"
 msgstr "Toggle sidebar"
 
-#: src/features/conversation/activity-batch.tsx:72
+#: src/features/conversation/activity-batch.tsx:80
 msgid "Tool calls"
 msgstr "Tool calls"
+
+#: src/features/settings/integrations/mcp-connection-fields.tsx:54
+msgid "Tool exposure"
+msgstr "Tool exposure"
 
 #: src/features/conversation/tool-input-preview.tsx:11
 msgid "Tool input"
 msgstr "Tool input"
 
 #. placeholder {0}: server.tools.length
-#: src/features/settings/integrations/mcp-settings.tsx:227
+#: src/features/settings/integrations/mcp-settings.tsx:230
 msgid "Tools ({0})"
 msgstr "Tools ({0})"
 
@@ -3804,7 +4045,7 @@ msgstr "Tools ({0})"
 msgid "Total tokens"
 msgstr "Total tokens"
 
-#: src/features/settings/integrations/mcp-connection-fields.tsx:39
+#: src/features/settings/integrations/mcp-connection-fields.tsx:41
 msgid "Transport"
 msgstr "Transport"
 
@@ -3812,7 +4053,7 @@ msgstr "Transport"
 msgid "Trust folder"
 msgstr "Trust folder"
 
-#: src/i18n/error-message.ts:27
+#: src/i18n/error-message.ts:30
 msgid "Trust this project to add resources to it"
 msgstr "Trust this project to add resources to it"
 
@@ -3825,7 +4066,7 @@ msgstr "Turn {previewTurn}"
 msgid "Turn {turn}"
 msgstr "Turn {turn}"
 
-#: src/features/conversation/turn-navigation/conversation-turn-navigator.tsx:32
+#: src/features/conversation/turn-navigation/conversation-turn-navigator.tsx:31
 msgid "Turn bookmark could not be saved on this device."
 msgstr "Turn bookmark could not be saved on this device."
 
@@ -3866,6 +4107,11 @@ msgstr "Unarchive: {0}"
 msgid "Uncached input"
 msgstr "Uncached input"
 
+#: src/features/settings/packages/package-actions.tsx:47
+#: src/features/settings/packages/package-actions.tsx:55
+msgid "Uninstall"
+msgstr "Uninstall"
+
 #: src/features/right-panel/terminal/use-terminal.ts:83
 msgid "Unknown"
 msgstr "Unknown"
@@ -3876,7 +4122,7 @@ msgid "Unknown chat"
 msgstr "Unknown chat"
 
 #: src/features/right-panel/terminal/use-terminal.ts:72
-#: src/i18n/error-message.ts:117
+#: src/i18n/error-message.ts:120
 msgid "Unknown error"
 msgstr "Unknown error"
 
@@ -3884,7 +4130,7 @@ msgstr "Unknown error"
 msgid "Unknown project"
 msgstr "Unknown project"
 
-#: src/i18n/error-message.ts:103
+#: src/i18n/error-message.ts:106
 msgid "Unknown request method"
 msgstr "Unknown request method"
 
@@ -3904,7 +4150,6 @@ msgstr "Unread"
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
-#: src/features/settings/integrations/mcp-settings.tsx:24
 #: ../ui/src/components/markdown/unverified-image.tsx:30
 msgid "Unverified image"
 msgstr "Unverified image"
@@ -3913,6 +4158,11 @@ msgstr "Unverified image"
 msgid "Up"
 msgstr "Up"
 
+#: src/features/settings/packages/package-actions.tsx:39
+#: src/features/settings/packages/package-actions.tsx:55
+msgid "Update"
+msgstr "Update"
+
 #: src/features/remote/pair-phone-dialog.tsx:88
 msgid "Update the relay to enable phone pairing from settings."
 msgstr "Update the relay to enable phone pairing from settings."
@@ -3920,6 +4170,10 @@ msgstr "Update the relay to enable phone pairing from settings."
 #: src/features/remote/paired-devices-dialog.tsx:63
 msgid "Update the relay to manage paired devices."
 msgstr "Update the relay to manage paired devices."
+
+#: src/features/settings/packages/marketplace.tsx:61
+msgid "Updates"
+msgstr "Updates"
 
 #: src/features/settings/integrations/skill-settings.tsx:168
 msgid "Updating…"
@@ -3936,6 +4190,10 @@ msgstr "Usage"
 #: src/features/settings/model-providers/add-provider-form.tsx:50
 msgid "Use an API key"
 msgstr "Use an API key"
+
+#: src/features/extensions/editor-choice.tsx:25
+msgid "Use desktop editor"
+msgstr "Use desktop editor"
 
 #: src/features/settings/model-providers/custom-provider-form.tsx:227
 msgid "Use each model’s protocol"
@@ -3957,21 +4215,25 @@ msgstr "Use lowercase letters, numbers, and single hyphens."
 msgid "Use Pi on this computer to sign in with this method."
 msgstr "Use Pi on this computer to sign in with this method."
 
+#: src/features/extensions/editor-choice.tsx:25
+msgid "Use Pi terminal editor"
+msgstr "Use Pi terminal editor"
+
 #: src/features/shortcuts/shortcuts-panel.tsx:29
 msgid "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
 msgstr "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
 
-#: src/i18n/error-message.ts:89
+#: src/i18n/error-message.ts:92
 msgid "Use wss:// for a public relay. Local testing can use ws://."
 msgstr "Use wss:// for a public relay. Local testing can use ws://."
 
-#: src/features/conversation/conversation-usage.tsx:61
+#: src/features/conversation/conversation-usage.tsx:68
 msgid "Used / limit"
 msgstr "Used / limit"
 
-#: src/features/conversation/session-tree/branch-options.tsx:109
-#: src/features/settings/integrations/mcp-settings.tsx:153
-#: src/features/settings/integrations/mcp-settings.tsx:218
+#: src/features/conversation/session-tree/branch-options.tsx:105
+#: src/features/settings/integrations/mcp-settings.tsx:155
+#: src/features/settings/integrations/mcp-settings.tsx:220
 #: src/features/settings/integrations/skill-settings.tsx:176
 #: src/features/settings/integrations/skill-settings.tsx:229
 msgid "User"
@@ -4003,7 +4265,7 @@ msgstr "View changes in split view"
 
 #. placeholder {0}: server.name
 #. placeholder {0}: skill.name
-#: src/features/settings/integrations/mcp-settings.tsx:208
+#: src/features/settings/integrations/mcp-settings.tsx:210
 #: src/features/settings/integrations/skill-settings.tsx:147
 msgid "View details for {0}"
 msgstr "View details for {0}"
@@ -4070,13 +4332,18 @@ msgstr "When should Pi use this skill?"
 #: src/features/settings/archived/archived-chats-panel.tsx:27
 #: src/features/settings/archived/use-archived-groups.ts:32
 #: src/features/threads/move-thread-dialog.tsx:52
-#: src/features/threads/search-dialog.tsx:114
+#: src/features/threads/search-dialog.tsx:121
 msgid "Without a project"
 msgstr "Without a project"
 
 #: src/features/composer/composer-utility-rail.tsx:108
 msgid "Work outside a project"
 msgstr "Work outside a project"
+
+#: src/features/settings/packages/marketplace.tsx:45
+#: src/features/settings/packages/package-actions.tsx:100
+msgid "Working…"
+msgstr "Working…"
 
 #: src/features/right-panel/file-editor/file-workspace.tsx:150
 msgid "Workspace files"
@@ -4091,6 +4358,10 @@ msgstr "Writing"
 #: src/features/conversation/tool-row.tsx:112
 msgid "Wrote"
 msgstr "Wrote"
+
+#: src/features/extensions/text.ts:5
+msgid "Yes"
+msgstr "Yes"
 
 #: src/features/conversation/format-time.ts:16
 #: src/features/sidebar/activity/activity-sidebar.tsx:81
@@ -4121,24 +4392,3 @@ msgstr "Your edits to {0} will be lost."
 #: src/features/settings/model-providers/radius-search-check.tsx:20
 msgid "Your organization has web search turned off. An owner or admin can enable it in Radius."
 msgstr "Your organization has web search turned off. An owner or admin can enable it in Radius."
-
-msgid "Direct tools"
-msgstr "Direct tools"
-
-msgid "CodeMode scripts"
-msgstr "CodeMode scripts"
-
-msgid "Discover on demand"
-msgstr "Discover on demand"
-
-msgid "Hidden tools"
-msgstr "Hidden tools"
-
-msgid "Tool exposure"
-msgstr "Tool exposure"
-
-msgid "CodeMode is off"
-msgstr "CodeMode is off"
-
-msgid "Enable CodeMode in plugin settings to use this server."
-msgstr "Enable CodeMode in plugin settings to use this server."
