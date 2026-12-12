@@ -61,6 +61,7 @@ const searchAliases: Partial<Record<string, string>> = {
   ChevronRightIcon: "箭头 展开",
   CloseIcon: "关闭 删除 取消",
   ComputerIcon: "电脑 设备",
+  ConversationQuoteIcon: "会话引用",
   CopyIcon: "复制",
   CopiedIcon: "复制 完成",
   ExpandIcon: "展开 最大化",

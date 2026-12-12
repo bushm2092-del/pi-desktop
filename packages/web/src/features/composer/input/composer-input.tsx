@@ -1,3 +1,4 @@
+import { useQuoteWidgets } from "./quote-widget";
 import { extensionKeys } from "./extension-keys";
 import { history, historyKeymap, insertNewline, standardKeymap } from "@codemirror/commands";
 import { Annotation, Compartment, Prec, Transaction } from "@codemirror/state";
@@ -46,6 +47,7 @@ function inputAttributes({ id, placeholder, listbox, activeOption, onCursorChang
 
 export function ComposerInput(props: ComposerInputProps) {
   const { id, input, value, placeholder, listbox, activeOption } = props;
+  const { mount, portals } = useQuoteWidgets();
   const host = useRef<HTMLDivElement>(null);
   const current = useRef(props);
   const attributes = useRef(new Compartment()).current;
@@ -55,7 +57,7 @@ export function ComposerInput(props: ComposerInputProps) {
   }, [props]);
 
   useLayoutEffect(() => {
-    const mentions = composerMentions();
+    const mentions = composerMentions(mount);
     const keys = extensionKeys(
       () => current.current.onExtensionKey,
       (event) => current.current.onKeyDown(event),
@@ -112,7 +114,7 @@ export function ComposerInput(props: ComposerInputProps) {
       input.current = null;
       view.destroy();
     };
-  }, [input, attributes, placeholderConfig]);
+  }, [input, attributes, placeholderConfig, mount]);
 
   useLayoutEffect(() => {
     input.current?.dispatch({ effects: attributes.reconfigure(inputAttributes(current.current)) });
@@ -135,6 +137,7 @@ export function ComposerInput(props: ComposerInputProps) {
   return (
     <div className={`${styles.input} text-size-chat`}>
       <div ref={host} />
+      {Array.from(portals.values())}
     </div>
   );
 }

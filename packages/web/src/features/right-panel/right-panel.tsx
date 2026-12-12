@@ -142,7 +142,7 @@ export function RightPanel({
           case "browser":
             return <BrowserTab tab={tab} />;
           case "side-chat":
-            return active && threadId ? <SideChatPane threadId={tab.threadId} owner={threadId} /> : null;
+            return active ? <SideChatPane key={tab.threadId} threadId={tab.threadId} owner={threadId} /> : null;
         }
       }}
     >

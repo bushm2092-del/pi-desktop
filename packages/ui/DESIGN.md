@@ -172,6 +172,7 @@ components:
 - 胶囊形（`full`）只用于输入框搜索框、标签、Composer 工具按钮。
 - 图标：线性、1.5px 描边、默认 16px，颜色继承文字色。状态图标用 `StatusIcon`，文件夹、箭头等通用图标统一来自 `ui/components/icons`，同一概念只用同一个图标（例如文件夹永远是 `FolderIcon`）。
 - 斜杠命令菜单中，`/tree` 使用圆角层级图 `SessionHierarchyIcon`，`/fork` 使用弧形分流箭头 `SessionForkIcon`。
+- 输入框和已发送消息的行内会话引用统一使用 16px 的 `ConversationQuoteIcon`，圆角框内两行文字表示原文片段，描边继承引用文字颜色。
 - 会话导出和演示文稿分享使用同一枚 16px 的 `ShareIcon`，与标题栏面板图标保持相同的圆角和线宽。
 - 文件类型图标统一由应用的 `FileTypeIcon` 提供。React 文件（`.jsx` / `.tsx`）与 TypeScript、CSS 使用相同的圆角底板尺寸；原子图案用 CSS 图标的蓝色，底板用 16% 不透明度的 TypeScript 蓝色。侧栏、标签页、文件选择和行内引用共用同一图案。
 

@@ -274,6 +274,28 @@ export function CopiedIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+export function ConversationQuoteIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={iconClass}
+      focusable="false"
+      height="16"
+      viewBox="0 0 16 16"
+      width="16"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M5 2.5h6Q14 2.5 14 5.5v5Q14 13.5 11 13.5H5Q2 13.5 2 10.5v-5Q2 2.5 5 2.5Z M5 6.5h6M5 9.5h3.75" />
+    </svg>
+  );
+}
+
 export function SkillIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg

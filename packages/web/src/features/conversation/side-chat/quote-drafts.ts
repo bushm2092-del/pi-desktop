@@ -1,37 +1,41 @@
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
-import { maxConversationQuotes, splitConversationQuotes, type ConversationQuote } from "@pi-desktop/protocol";
+import { replaceInput } from "../../composer/input/replace-input";
+import { EditorView } from "@codemirror/view";
+import { maxConversationQuotes, type ConversationQuote } from "@pi-desktop/protocol";
+import { useComposerOptions } from "../../composer/composer-options";
+import {
+  editorMentions,
+  quoteToken,
+  readComposerDocument,
+  savedComposerDocument,
+} from "../../composer/input/composer-document";
 import { useWorkspaceStore } from "../../workspace/store";
 
-export const emptyQuotes: ConversationQuote[] = [];
+export function composerView(threadId: string) {
+  const input = document.querySelector<HTMLElement>(
+    `[data-thread-composer="${CSS.escape(threadId)}"] .cm-content`,
+  );
+  return input && EditorView.findFromDOM(input);
+}
 
-export const useQuoteDrafts = create(persist<{
-  drafts: Record<string, ConversationQuote[]>;
-  add(threadId: string, quote: ConversationQuote): boolean;
-  remove(threadId: string, quotes: readonly ConversationQuote[]): void;
-}>((set, get) => ({
-  drafts: {},
-  add(threadId, quote) {
-    const current = get().drafts[threadId] ?? emptyQuotes;
-    if (current.some(({ threadId, entryId, text }) =>
-      threadId === quote.threadId && entryId === quote.entryId && text === quote.text)) return true;
-    if (current.length >= maxConversationQuotes) return false;
-    set(({ drafts }) => ({ drafts: { ...drafts, [threadId]: [...current, quote] } }));
-    return true;
-  },
-  remove(threadId, quotes) {
-    set(({ drafts }) => {
-      const next = { ...drafts };
-      const kept = (drafts[threadId] ?? emptyQuotes).filter((item) => !quotes.includes(item));
-      if (kept.length) next[threadId] = kept;
-      else delete next[threadId];
-      return { drafts: next };
-    });
-  },
-}), { name: "pi-conversation-quote-drafts" }));
+export function initializeSideQuote(threadId: string, projectId: string | null, quote: ConversationQuote) {
+  const { references } = readComposerDocument(quoteToken(quote));
+  useComposerOptions.getState().setReferences(JSON.stringify([threadId, projectId]), references);
+}
 
-export function restoreConversationDraft(threadId: string, source: string) {
-  const { text, quotes } = splitConversationQuotes(source);
-  useQuoteDrafts.setState(({ drafts }) => ({ drafts: { ...drafts, [threadId]: quotes } }));
+export function addQuote(quote: ConversationQuote, destination: string) {
+  const view = composerView(destination);
+  if (!view) return "unavailable";
+  const tokens = editorMentions(view.state.doc.toString());
+  if (tokens.filter((token) => token.kind === "quote").length >= maxConversationQuotes) return "full";
+  const { from, to } = view.state.selection.main;
+  const insert = quoteToken(quote);
+  window.getSelection()?.removeAllRanges();
+  replaceInput(view, from, to, insert);
+  view.focus();
+}
+
+export function restoreConversationDraft(threadId: string, projectId: string | null, source: string) {
+  const { text, references } = readComposerDocument(savedComposerDocument(source));
+  useComposerOptions.getState().setReferences(JSON.stringify([threadId, projectId]), references);
   useWorkspaceStore.getState().setDraft(threadId, text);
 }

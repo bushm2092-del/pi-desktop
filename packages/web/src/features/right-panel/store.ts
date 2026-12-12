@@ -88,7 +88,7 @@ interface RightPanelState {
 
   toggle: () => void;
   openNewTab: () => void;
-  openSideChat: (owner: string, threadId: string) => void;
+  openSideChat: (owner: PanelOwner, threadId: string, fromTab?: string) => void;
   openTab: (
     kind: PanelTabKind,
     options?: { threadId?: string; projectId?: string | null; url?: string; fromTab?: string },
@@ -101,7 +101,7 @@ interface RightPanelState {
   openBrowserTab: (threadId: string, tabId: string, url: string, spaceId: string, userInitiated: boolean) => void;
   showBrowserTab: (threadId: string, tabId: string) => boolean;
   showBrowserPanel: (threadId: string) => void;
-  openFile: (file: Omit<FileTab, "kind" | "id" | "title" | "dirty">, fromTab?: string, owner?: string) => void;
+  openFile: (file: Omit<FileTab, "kind" | "id" | "title" | "dirty">, fromTab?: string, owner?: PanelOwner) => void;
   setFileDirty: (id: string, dirty: boolean) => void;
   openFiles: (scope: Pick<FilesTab, "projectId" | "threadId">, fromTab?: string) => void;
   openChanges: (scope: Pick<ChangesTab, "projectId" | "threadId">, fromTab?: string) => void;
@@ -251,7 +251,16 @@ export const useRightPanelStore = create<RightPanelState>((set, get) => {
       get().setOpen(!panel?.open);
     },
     openNewTab: () => updatePanel(currentOwner(), (panel) => showTab(panel, createLauncherTab())),
-    openSideChat: (owner, threadId) => {
+    openSideChat: (owner, threadId, fromTab) => {
+      if (fromTab) {
+        updateTabPanel(fromTab, (panel, index) => {
+          if (panel.tabs[index].kind !== "launcher") return panel;
+          const tabs = panel.tabs.slice();
+          tabs[index] = { kind: "side-chat", id: fromTab, title: "", threadId };
+          return { ...panel, tabs };
+        });
+        return;
+      }
       if (owner === currentOwner()) useWorkspaceStore.getState().set({ browserWorkspace: null });
       updatePanel(owner, (panel) => {
         const existing = panel.tabs.find((tab) => tab.kind === "side-chat" && tab.threadId === threadId);
@@ -334,7 +343,7 @@ export const useRightPanelStore = create<RightPanelState>((set, get) => {
         ? { ...panel, open: true }
         : showTab(panel, createLauncherTab())),
     openFile: (file, fromTab, owner) =>
-      updatePanel(owner ?? ownerForThread(file.threadId), (panel) => {
+      updatePanel(owner === undefined ? ownerForThread(file.threadId) : owner, (panel) => {
         const existing = panel.tabs.find(
           (tab) =>
             tab.kind === "file" &&

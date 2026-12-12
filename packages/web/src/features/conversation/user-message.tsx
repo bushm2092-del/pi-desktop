@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { formatConversationQuotes, splitConversationQuotes, type Message } from "@pi-desktop/protocol";
+import type { Message } from "@pi-desktop/protocol";
 import { IconButton } from "@pi-desktop/ui/components/icon-button";
 import { CopiedIcon, CopyIcon, PencilIcon } from "@pi-desktop/ui/components/icons";
 import { UserMessageBubble } from "@pi-desktop/ui/components/user-message-bubble";
@@ -8,7 +8,7 @@ import { useState } from "react";
 import { Tooltip } from "@pi-desktop/ui/components/tooltip";
 import { errorMessage } from "@/i18n/error-message";
 import { ChatImagePreview } from "@/components/chat-image";
-import { PromptReferenceContent } from "@/components/prompt-reference-content";
+import { savedComposerDocument, composerClipboardText } from "../composer/input/composer-document";
 import { formatMessageTime } from "./format-time";
 import { MessageCommandMenu } from "./message-command-menu";
 import { useMessageCommand } from "./use-message-command";
@@ -37,17 +37,17 @@ export function UserMessage({
   )) : null;
   const error = command.error ? errorMessage(command.error) : undefined;
   const entryId = message.entryId;
-  const { text, quotes } = splitConversationQuotes(message.content);
+
 
   if (editing) {
     return (
       <UserMessageEditor
-        initialText={text}
+        initialText={message.content}
         images={images}
         pending={command.isPending}
         disabled={disabled}
         error={error}
-        onSend={(text) => command.mutate({ text: formatConversationQuotes(text, quotes) })}
+        onSend={(text) => command.mutate({ text })}
         onCancel={() => {
           command.reset();
           setEditing(false);
@@ -73,7 +73,7 @@ export function UserMessage({
             size="xs"
             radius="full"
             aria-label={copied ? t`Copied` : t`Copy`}
-            onClick={() => copy(text)}
+            onClick={() => copy(composerClipboardText(savedComposerDocument(message.content)))}
           >
             {copied ? <CopiedIcon /> : <CopyIcon />}
           </IconButton>
@@ -95,8 +95,7 @@ export function UserMessage({
       }
       time={formatMessageTime(message.createdAt, i18n)}
     >
-      {quotes.length > 0 && <div className="mb-2"><QuoteReferences quotes={quotes} /></div>}
-      <PromptReferenceContent text={text} />
+      <QuoteReferences content={message.content} />
     </UserMessageBubble>
   );
 }

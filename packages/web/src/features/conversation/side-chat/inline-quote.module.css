@@ -1,0 +1,45 @@
+.quote {
+  display: inline-flex;
+  vertical-align: baseline;
+  align-items: center;
+  --quote-padding: calc(1.5 * var(--spacing));
+  width: fit-content;
+  max-width: calc(100% - 0.2em);
+  margin-inline: 0.1em;
+  padding-inline: var(--quote-padding);
+  border-radius: var(--radius-md);
+  color: var(--color-text-composer-reference);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  transition: background-color 120ms ease;
+}
+
+.quote:is(:hover, :focus-within) {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  /* Bound the intrinsic width before the message bubble sizes itself. */
+  max-width: calc(18em - 2 * var(--quote-padding));
+  gap: var(--spacing);
+  cursor: pointer;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.source > svg {
+  flex: none;
+  width: var(--control-icon-size-sm);
+  height: var(--control-icon-size-sm);
+}
+
+.source > span {
+  align-self: baseline;
+}
+
+.source:focus-visible {
+  outline: 1px solid var(--color-ring);
+  border-radius: var(--radius-sm);
+}

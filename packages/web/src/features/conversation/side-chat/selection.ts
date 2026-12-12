@@ -3,6 +3,7 @@ import { maxConversationQuoteLength } from "@pi-desktop/protocol";
 
 export interface ConversationSelection {
   text: string;
+  role: "user" | "assistant" | "mixed";
   entryId?: string;
   left: number;
   top: number;
@@ -14,19 +15,39 @@ export function readConversationSelection(root: HTMLElement | null): Conversatio
   const range = selection.getRangeAt(0);
   const text = selection.toString().trim();
   const messageAt = (node: Node) =>
-    (node instanceof Element ? node : node.parentElement)?.closest<HTMLElement>("[data-conversation-selection-message]");
-  const message = messageAt(range.startContainer);
-  if (!text || text.length > maxConversationQuoteLength || !message ||
-      !root.contains(message) || !messageAt(range.endContainer) || !root.contains(range.endContainer)) return null;
-  const first = [...range.getClientRects()].find((rect) => rect.width > 0 && rect.height > 0);
-  if (!first) return null;
+    (node instanceof Element ? node : node.parentElement)?.closest<HTMLElement>(
+      "[data-conversation-selection-message]",
+    );
+  const start = messageAt(range.startContainer);
+  const message = messageAt(range.endContainer);
+  if (
+    !text ||
+    text.length > maxConversationQuoteLength ||
+    !message ||
+    !root.contains(message) ||
+    !start ||
+    !root.contains(range.startContainer)
+  )
+    return null;
+  const role = start === message ? message.dataset.conversationSelectionMessage : "mixed";
+  if (role !== "user" && role !== "assistant" && role !== "mixed") return null;
   const viewport = root.getBoundingClientRect();
-  if (first.bottom <= viewport.top || first.top >= viewport.bottom) return null;
+  const first = [...range.getClientRects()].find(
+    (rect) =>
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.bottom > viewport.top &&
+      rect.top < viewport.bottom &&
+      rect.right > viewport.left &&
+      rect.left < viewport.right,
+  );
+  if (!first) return null;
   return {
     text,
+    role,
     entryId: message.dataset.entryId || undefined,
-    left: (first.left + first.right) / 2,
-    top: first.top,
+    left: (Math.max(first.left, viewport.left) + Math.min(first.right, viewport.right)) / 2,
+    top: Math.max(first.top, viewport.top),
   };
 }
 

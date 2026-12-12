@@ -1,3 +1,4 @@
+import { afterBranchPoint } from "./side-chat/branch-history";
 import { useLingui } from "@lingui/react/macro";
 import { useMemo, useState } from "react";
 import { Composer } from "../composer/composer";
@@ -12,7 +13,10 @@ import { useWorkspaceStore } from "../workspace/store";
 import { SessionTreeDialog } from "./session-tree/session-tree-dialog";
 import { restoreConversationDraft } from "./side-chat/quote-drafts";
 
-export function useConversationContent({ threadId, panelOwner }: { threadId: string; panelOwner?: string }) {
+export function useConversationContent({ threadId, panelOwner }: {
+  threadId: string;
+  panelOwner?: string | null;
+}) {
   const { t } = useLingui();
   const [treeEntryId, setTreeEntryId] = useState<string>();
   const { data: history, isSuccess, isFetching, error, refetch } = useMessages(threadId);
@@ -21,8 +25,12 @@ export function useConversationContent({ threadId, panelOwner }: { threadId: str
   const enqueue = useEnqueueMessage();
   const stop = useStopChat();
   const { data: threads } = useThreads();
-  const sideChats = useMemo(() => threads?.filter((child) => child.parentThreadId === threadId && !child.archived), [threads, threadId]);
   const thread = threads?.find((thread) => thread.id === threadId);
+  const sourceId = panelOwner !== undefined ? thread?.sourceEntryId : undefined;
+  const branch = useMemo(() => sourceId && history ? afterBranchPoint(history, sourceId) : undefined, [history, sourceId]);
+  const source = threads?.find(item => item.id === thread?.parentThreadId);
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? history : branch ?? history;
   const projectId = thread?.projectId ?? null;
   const modalOpen = useWorkspaceStore((state) => state.settingsOpen || state.searchOpen);
   const running = isRunning(messages) || !!thread?.running;
@@ -31,18 +39,23 @@ export function useConversationContent({ threadId, panelOwner }: { threadId: str
   useActiveThreadRead(threadId, canRead ? thread?.unreadVersion : undefined);
 
   return {
-    body: history ? (
+    body: visible ? (
         <>
           <MessageList
             key={threadId}
-            earlier={history.earlier}
+            historyToggle={branch && sourceId ? {
+              source: source?.title || t`Chat`,
+              expanded,
+              toggle: () => setExpanded((value) => !value),
+              entryId: sourceId,
+            } : undefined}
+            earlier={visible.earlier}
             threadId={threadId}
             projectId={projectId}
-            messages={history.messages}
+            messages={visible.messages}
             running={running}
             thread={thread}
             panelOwner={panelOwner}
-            sideChats={sideChats}
             onOpenTree={thread && !thread.archived ? setTreeEntryId : undefined}
           />
           {thread && treeEntryId && (
@@ -50,7 +63,7 @@ export function useConversationContent({ threadId, panelOwner }: { threadId: str
               thread={thread}
               initialEntryId={treeEntryId}
               onClose={() => setTreeEntryId(undefined)}
-              onDraft={(value) => restoreConversationDraft(threadId, value)}
+              onDraft={(value) => restoreConversationDraft(threadId, projectId, value)}
             />
           )}
         </>
@@ -68,7 +81,7 @@ export function useConversationContent({ threadId, panelOwner }: { threadId: str
           leadingAction={messages?.length ? <ContextUsage key={threadId} threadId={threadId} /> : null}
           threadId={threadId}
           projectId={projectId}
-          placeholder={panelOwner ? t`Ask in side chat` : t`Continue the conversation`}
+          placeholder={panelOwner !== undefined ? t`Ask in side chat` : t`Continue the conversation`}
           running={running}
           queuedMessages={lastMessage?.status === "streaming" ? lastMessage.lifecycle?.queued?.messages : undefined}
           onSubmit={async (text, images, { model, effort }, { mode, references }) => {

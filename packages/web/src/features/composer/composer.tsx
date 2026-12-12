@@ -6,20 +6,18 @@ import { ExtensionWidgets } from "../extensions/extension-host";
 import { errorMessage } from "@/i18n/error-message";
 import { useLingui } from "@lingui/react/macro";
 import { type ReactNode, useId, useRef, useState } from "react";
-import { isolateHistory } from "@codemirror/commands";
+import { replaceInput } from "./input/replace-input";
 import type { EditorView } from "@codemirror/view";
 import { ArrowUp, Square } from "lucide-react";
 import {
   defaultWorkspacePreferences,
-  formatConversationQuotes,
   type ChatImage,
   type ComposerModelChoice,
   type MethodParams,
   type PromptMention,
   type QueuedMessage,
 } from "@pi-desktop/protocol";
-import { emptyQuotes, restoreConversationDraft, useQuoteDrafts } from "../conversation/side-chat/quote-drafts";
-import { QuoteReferences } from "../conversation/side-chat/quote-references";
+import { restoreConversationDraft } from "../conversation/side-chat/quote-drafts";
 import { AddMenu } from "./add-menu";
 import { ComposerAttachments } from "./composer-attachments";
 import { ComposerQueue } from "./composer-queue";
@@ -39,7 +37,7 @@ import { parseSlashCommand, type InputToken } from "./completion/input-token";
 import { useInputCompletion } from "./completion/use-input-completion";
 import { ComposerInput, isComposerSendKey } from "./input/composer-input";
 import {
-  composerClipboardText,
+  serializeComposer,
   encodeMention,
   readComposerDocument,
   writeComposerDocument,
@@ -91,7 +89,6 @@ export function Composer({
   const inputId = useId();
   const placeholder = customPlaceholder ?? t`Ask anything`;
   const draft = useWorkspaceStore((state) => state.drafts[draftKey] ?? "");
-  const quotes = useQuoteDrafts((state) => state.drafts[draftKey]) ?? emptyQuotes;
   const setDraft = useWorkspaceStore((state) => state.setDraft);
   const input = useRef<EditorView>(null);
   const modelPicker = useRef<ModelPickerHandle>(null);
@@ -104,12 +101,12 @@ export function Composer({
   const revision = useRemoteHosts((state) => state.revision);
   const editorKey = JSON.stringify([referenceKey, revision]);
   const references = useComposerOptions((state) => state.references[referenceKey]) ?? noReferences;
-  const filePaths = new Set(references.filter(({ kind }) => kind !== "skill").map(({ path }) => path));
+  const filePaths = new Set(references.filter(({ kind }) => (kind ?? "file") === "file").map(({ path }) => path));
   const setReferences = useComposerOptions((state) => state.setReferences);
   const sendWithEnter = usePreferences().data?.sendWithEnter ?? defaultWorkspacePreferences.sendWithEnter;
   const attachments = useDraftImages(draftKey);
   const value = writeComposerDocument(draft, references);
-  const text = composerClipboardText(value).trim();
+  const text = serializeComposer(value).trim();
   const thread = useThreads().data?.find((item) => item.id === threadId);
   const hasFileScope = projectId !== null || threadId !== undefined;
   const defaults = useModelDefaults(projectId);
@@ -160,7 +157,7 @@ export function Composer({
       const images = attachments.images.map(({ mimeType, data }) => ({ mimeType, data }));
       const choice = modelChoiceFor(useWorkspaceStore.getState(), draftKey);
       const accepted = await onSubmit(
-        formatConversationQuotes(submitted, quotes),
+        submitted,
         images.length ? images : undefined,
         choice,
         {
@@ -169,7 +166,6 @@ export function Composer({
         },
       );
       if (accepted === false || useRemoteHosts.getState().revision !== revision) return;
-      if (quotes.length) useQuoteDrafts.getState().remove(draftKey, quotes);
       const current = useComposerOptions.getState().references[referenceKey];
       if (current === references) setReferences(referenceKey, []);
       if (images.length) attachments.remove(attachments.images.map(({ id }) => id));
@@ -206,22 +202,12 @@ export function Composer({
     }
   }
 
-  function replaceInput(from: number, to: number, insert: string, caret = insert.length) {
-    input.current?.dispatch({
-      changes: { from, to, insert },
-      selection: { anchor: from + caret },
-      scrollIntoView: true,
-      annotations: isolateHistory.of("full"),
-      userEvent: "input.complete",
-    });
-  }
-
   function insertReference(mention: PromptMention, from: number, to: number) {
     if (mention.kind === "file" && filePaths.size >= 20 && !filePaths.has(mention.target)) {
       setError(t`A message can reference up to 20 files`);
       return false;
     }
-    replaceInput(from, to, encodeMention(mention));
+    replaceInput(input.current, from, to, encodeMention(mention));
     return true;
   }
 
@@ -231,7 +217,7 @@ export function Composer({
     const tail = editor.state.doc.sliceString(token.end);
     if (item.kind === "command") {
       if (item.argumentValue !== undefined) {
-        replaceInput(token.start, token.end, item.argumentValue);
+        replaceInput(input.current, token.start, token.end, item.argumentValue);
         editor.focus();
         return;
       }
@@ -246,7 +232,7 @@ export function Composer({
       }
       const hasSpace = /^\s/u.test(tail);
       const inserted = `/${item.name}${hasSpace ? "" : " "}`;
-      replaceInput(token.start, token.end, inserted, inserted.length + Number(hasSpace));
+      replaceInput(input.current, token.start, token.end, inserted, inserted.length + Number(hasSpace));
     } else {
       const path = item.directory ? `${item.relativePath}/` : item.relativePath;
       insertReference({ kind: "file", target: path }, token.start, token.end);
@@ -276,17 +262,7 @@ export function Composer({
         <Square size={14} fill="currentColor" strokeWidth={0} aria-hidden="true" />
       </button>
     ) : null;
-  const extras = (
-    <>
-      {" "}
-      {quotes.length > 0 && (
-        <div className="max-h-40 overflow-y-auto px-3 pt-3 pb-1">
-          <QuoteReferences quotes={quotes} onRemove={(quote) => useQuoteDrafts.getState().remove(draftKey, [quote])} />
-        </div>
-      )}
-      <ComposerAttachments images={attachments.images} onRemove={(id) => attachments.remove([id])} />
-    </>
-  );
+  const extras = <ComposerAttachments images={attachments.images} onRemove={(id) => attachments.remove([id])} />;
   return (
     <div className="relative" data-thread-composer={threadId}>
       {commands.dialog === "trust" && projectId !== null && (
@@ -297,7 +273,7 @@ export function Composer({
           thread={thread}
           kind={commands.dialog}
           onClose={commands.closeDialog}
-          onDraft={(value) => restoreConversationDraft(draftKey, value)}
+          onDraft={(value) => restoreConversationDraft(draftKey, projectId, value)}
         />
       )}
       {!terminal && completion.open && (

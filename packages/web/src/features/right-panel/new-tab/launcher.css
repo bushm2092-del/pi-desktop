@@ -124,7 +124,7 @@
 
 .right-panel-launcher-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 
@@ -134,7 +134,13 @@
   text-align: center;
 }
 
-@container (width < 24rem) {
+@container (width < 31rem) {
+  .right-panel-launcher-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (width < 20rem) {
   .right-panel-launcher-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -192,6 +198,6 @@
 
 @container (min-width: 28rem) {
   .right-panel-launcher-card-content {
-    padding-inline: 24px;
+    padding-inline: 12px;
   }
 }

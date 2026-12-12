@@ -1,5 +1,7 @@
+import { SideChatHeader, type HistoryToggle } from "./side-chat/side-chat-header";
+import { useQuoteNavigation } from "./side-chat/quote-navigation";
 import { useLingui } from "@lingui/react";
-import { Fragment, memo, useId, useMemo } from "react";
+import { Fragment, memo, useId, useLayoutEffect, useMemo, useRef } from "react";
 import type { Message, Thread } from "@pi-desktop/protocol";
 import { AssistantMessage } from "./assistant-message";
 import { CompactionNotice } from "./compaction-notice";
@@ -14,7 +16,6 @@ import { useMessageScroll } from "./use-message-scroll";
 import { ConversationTurnNavigator } from "./turn-navigation/conversation-turn-navigator";
 import { conversationTurnItems, turnAnchorId } from "./turn-navigation/turn-items";
 import { ConversationActions } from "./side-chat/conversation-actions";
-import { SideChatArtifactPreview } from "./side-chat/artifact-preview";
 
 /** 消息流：新内容到达时，如果用户本来就在底部附近就保持贴底。 */
 export function MessageList({
@@ -26,7 +27,7 @@ export function MessageList({
   onOpenTree,
   thread,
   panelOwner,
-  sideChats = [],
+  historyToggle,
 }: {
   threadId: string;
   messages: readonly Message[];
@@ -35,12 +36,22 @@ export function MessageList({
   running: boolean;
   onOpenTree?: (entryId: string) => void;
   thread?: Thread;
-  panelOwner?: string;
-  sideChats?: readonly Thread[];
+  panelOwner?: string | null;
+  historyToggle?: HistoryToggle;
 }) {
   const prefix = useId();
   const tail = useMemo(() => groupTurns(messages), [messages]);
-  const rows = useMemo(() => [...earlier, ...tail], [earlier, tail]);
+  const boundary = historyToggle?.entryId;
+  const expanded = historyToggle?.expanded;
+  const { rows, divider } = useMemo(() => {
+    const turns = [...earlier, ...tail];
+    if (!boundary) return { rows: turns, divider: -1 };
+    const divider = expanded ? turns.findIndex((turn) =>
+      turn.entryId === boundary || ("first" in turn ? turn.reply?.entryId : turn.replyEntryId) === boundary
+    ) + 1 : 0;
+    const marker = { id: "history-divider", entryId: undefined, lastAt: turns[divider - 1]?.lastAt, divider: true };
+    return { rows: [...turns.slice(0, divider), marker, ...turns.slice(divider)], divider };
+  }, [earlier, tail, boundary, expanded]);
   const items = useMemo(
     () => [
       ...earlier.map(({ id, prompt, response }) => ({
@@ -56,19 +67,18 @@ export function MessageList({
   const { viewport, virtualizer, atBottom, scrollToBottom, activeId, jumpTo } = useMessageScroll(
     threadId,
     rows,
-    !!panelOwner,
+    panelOwner !== undefined,
   );
+  const previousExpanded = useRef(expanded);
+  useLayoutEffect(() => {
+    if (previousExpanded.current !== undefined && previousExpanded.current !== expanded && divider >= 0) {
+      virtualizer.scrollToIndex(divider, { align: expanded ? "center" : "start" });
+    }
+    previousExpanded.current = expanded;
+  }, [divider, expanded, virtualizer]);
+  useQuoteNavigation(threadId, viewport, rows, jumpTo);
   const latest = messages.findLast(({ role }) => role === "assistant")?.id;
   const streaming = messages.at(-1)?.status === "streaming";
-  const orphans = useMemo(() => {
-    if (!sideChats.length) return [];
-    const ids = new Set([
-      ...earlier.flatMap((turn) => [turn.entryId, turn.replyEntryId]),
-      ...messages.map((m) => m.entryId),
-    ]);
-    return sideChats.filter((child) => !child.sourceEntryId || !ids.has(child.sourceEntryId));
-  }, [earlier, messages, sideChats]);
-
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       <ConversationActions thread={thread} panelOwner={panelOwner} viewport={viewport}>
@@ -89,8 +99,6 @@ export function MessageList({
                 streaming,
                 onOpenTree,
                 latest,
-                sideChats,
-                owner: panelOwner ?? threadId,
                 previous: rows[index - 1]?.lastAt,
                 last: index === rows.length - 1,
               };
@@ -102,21 +110,19 @@ export function MessageList({
                   className="absolute inset-x-0 flex flex-col gap-6 px-(--thread-body-inline-padding,var(--padding-toolbar))"
                   style={{ top: start }}
                 >
-                  {"first" in row ? (
+                  {"divider" in row ? (
+                    historyToggle && <SideChatHeader {...historyToggle} />
+                  ) : "first" in row ? (
                     <TurnMessages {...props} first={row.first} reply={row.reply} />
                   ) : (
                     <EarlierTurn
                       {...props}
                       threadId={threadId}
                       earlier={earlier}
-                      index={index}
+                      index={divider >= 0 && index > divider ? index - 1 : index}
                       height={size}
                     />
                   )}
-                  {props.last &&
-                    orphans.map((child) => (
-                      <SideChatArtifactPreview key={child.id} thread={child} owner={props.owner} />
-                    ))}
                 </div>
               );
             })}
@@ -145,8 +151,6 @@ type TurnProps = {
   streaming: boolean;
   onOpenTree?: (entryId: string) => void;
   latest?: string;
-  sideChats: readonly Thread[];
-  owner: string;
   previous?: number;
   last: boolean;
 };
@@ -184,8 +188,6 @@ const TurnMessages = memo(function TurnMessages({
   projectId,
   streaming,
   onOpenTree,
-  sideChats,
-  owner,
 }: TurnProps & { first: Message; reply?: Message }) {
   const messages = reply ? [first, reply] : [first];
   const { i18n } = useLingui();
@@ -219,7 +221,7 @@ const TurnMessages = memo(function TurnMessages({
                 <div
                   id={turnAnchorId(prefix, message.id)}
                   className="min-w-0"
-                  data-conversation-selection-message=""
+                  data-conversation-selection-message={message.role}
                   data-entry-id={message.entryId}
                 >
                   <UserMessage message={message} disabled={streaming} onOpenTree={onOpenTree} />
@@ -232,7 +234,7 @@ const TurnMessages = memo(function TurnMessages({
               <>
                 <div
                   className="min-w-0"
-                  data-conversation-selection-message=""
+                  data-conversation-selection-message={message.role}
                   data-entry-id={message.entryId}
                 >
                   <AssistantMessage
@@ -248,10 +250,6 @@ const TurnMessages = memo(function TurnMessages({
                 {standaloneCompaction ? <CompactionNotice compaction={standaloneCompaction} /> : null}
               </>
             )}
-            {message.entryId &&
-              sideChats
-                .filter((child) => child.sourceEntryId === message.entryId)
-                .map((child) => <SideChatArtifactPreview key={child.id} thread={child} owner={owner} />)}
           </Fragment>
         );
       })}

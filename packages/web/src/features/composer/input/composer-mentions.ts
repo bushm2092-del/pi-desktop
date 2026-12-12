@@ -1,3 +1,4 @@
+import { QuoteWidget, type useQuoteWidgets } from "./quote-widget";
 import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StateField, type SelectionRange } from "@codemirror/state";
@@ -30,7 +31,7 @@ class MentionWidget extends WidgetType {
   }
 }
 
-export function composerMentions() {
+export function composerMentions(mount: ReturnType<typeof useQuoteWidgets>["mount"]) {
   function decorations(
     value: string,
     { head, empty }: SelectionRange,
@@ -46,7 +47,10 @@ export function composerMentions() {
     const skill = visibleSkills.find(({ from }) => /^\s*$/u.test(value.slice(0, from)));
     const ranges = [...encoded, ...visibleSkills].map(({ kind, target, from, to }) =>
       Decoration.replace({
-        widget: new MentionWidget(referenceAppearance({ kind, target })),
+        widget:
+          kind === "quote"
+            ? new QuoteWidget(target, mount)
+            : new MentionWidget(referenceAppearance({ kind, target })),
       }).range(from, to),
     );
     return { ranges: Decoration.set(ranges, true), skill, editingSkill };

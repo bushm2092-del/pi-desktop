@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import type { Thread } from "@pi-desktop/protocol";
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@pi-desktop/ui/components/context-menu";
-import { CopyIcon, SessionTreeIcon } from "@pi-desktop/ui/components/icons";
+import { CopyIcon } from "@pi-desktop/ui/components/icons";
 import { useCopyToClipboard } from "@pi-desktop/ui/lib/use-copy-to-clipboard";
 import { useState, type ReactElement, type RefObject } from "react";
 import { SelectionActions } from "./selection-actions";
@@ -15,7 +15,7 @@ export function ConversationActions({
   children,
 }: {
   thread?: Thread;
-  panelOwner?: string;
+  panelOwner?: string | null;
   viewport: RefObject<HTMLDivElement | null>;
   children: ReactElement;
 }) {
@@ -43,7 +43,7 @@ export function ConversationActions({
               <ContextMenuItem onSelect={() => sideChat.add(contextSelection)}>{t`Add to conversation`}</ContextMenuItem>
             </>
           )}
-          <ContextMenuItem icon={<SessionTreeIcon />} disabled={sideChat.pending} onSelect={() => sideChat.create(contextSelection ?? undefined)}>
+          <ContextMenuItem disabled={sideChat.pending} onSelect={() => sideChat.create(contextSelection ?? undefined)}>
             {contextSelection ? t`Ask in side chat` : t`New side chat`}
           </ContextMenuItem>
         </ContextMenuContent>

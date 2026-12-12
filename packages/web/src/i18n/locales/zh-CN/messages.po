@@ -2100,7 +2100,6 @@ msgstr "正在加载供应商…"
 #: src/features/conversation/conversation-placeholder.tsx:26
 #: src/features/conversation/conversation-usage.tsx:37
 #: src/features/conversation/session-tree/branch-options.tsx:115
-#: src/features/conversation/side-chat/artifact-preview.tsx:42
 #: src/features/files/project-file-picker.tsx:97
 #: src/features/right-panel/changes/changes-panel.tsx:141
 #: src/features/right-panel/files/file-tree.tsx:105
@@ -2580,10 +2579,6 @@ msgstr "打开项目文件"
 msgid "Open settings"
 msgstr "打开设置"
 
-#: src/features/conversation/side-chat/artifact-preview.tsx:63
-msgid "Open side chat"
-msgstr "打开侧边聊天"
-
 #: src/features/settings/model-providers/provider-authentication.tsx:116
 msgid "Open sign-in page"
 msgstr "打开登录页面"
@@ -2792,10 +2787,6 @@ msgstr "防止电脑自动睡眠 保持唤醒 屏幕常亮 电源模式"
 #: src/features/right-panel/file-editor/file-toolbar.tsx:83
 msgid "Preview"
 msgstr "预览"
-
-#: src/features/conversation/side-chat/artifact-preview.tsx:34
-msgid "Preview side chat: {title}"
-msgstr "预览侧边聊天：{title}"
 
 #: src/features/sidebar/activity/activity-sidebar.tsx:77
 msgid "Priorities"
@@ -3007,10 +2998,6 @@ msgstr "移除"
 #: src/features/remote/remote-host-settings.tsx:101
 msgid "Remove {0}"
 msgstr "移除 {0}"
-
-#: src/features/conversation/side-chat/quote-references.tsx:25
-msgid "Remove conversation reference"
-msgstr "移除会话引用"
 
 #: src/features/remote/paired-devices-dialog.tsx:118
 msgid "Remove device"
@@ -3499,16 +3486,10 @@ msgstr "Pi Desktop 在后台时显示系统通知"
 msgid "Show tabs"
 msgstr "显示标签页"
 
-#: src/features/conversation/side-chat/artifact-preview.tsx:20
 #: src/features/conversation/side-chat/side-chat-pane.tsx:16
 #: src/features/right-panel/tabs/tab-item.tsx:59
 msgid "Side chat"
 msgstr "侧边聊天"
-
-#: src/features/conversation/side-chat/artifact-preview.tsx:34
-#: src/features/conversation/side-chat/artifact-preview.tsx:38
-msgid "Side chat preview"
-msgstr "侧边聊天预览"
 
 #: src/features/right-panel/panel-frame.tsx:61
 msgid "Side panel"
@@ -4392,3 +4373,24 @@ msgstr "对「{0}」的编辑将丢失。"
 #: src/features/settings/model-providers/radius-search-check.tsx:20
 msgid "Your organization has web search turned off. An owner or admin can enable it in Radius."
 msgstr "当前组织尚未开启网页搜索。组织所有者或管理员可以前往 Radius 开启。"
+
+msgid "History from {source}"
+msgstr "历史消息 · {source}"
+
+msgid "The active editor does not support inline references"
+msgstr "当前编辑器不支持行内引用"
+
+msgid "Pin {label}"
+msgstr "固定{label}"
+
+msgid "Unpin {label}"
+msgstr "取消固定{label}"
+
+msgid "Reset to defaults"
+msgstr "重置为默认设置"
+
+msgid "View inherited context"
+msgstr "查看继承的上下文"
+
+msgid "Hide inherited context"
+msgstr "收起继承的上下文"

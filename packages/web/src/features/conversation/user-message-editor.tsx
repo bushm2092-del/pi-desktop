@@ -4,7 +4,7 @@ import { Button } from "@pi-desktop/ui/components/button";
 import type { EditorView } from "@codemirror/view";
 import { defaultWorkspacePreferences } from "@pi-desktop/protocol";
 import { ComposerInput, isComposerSendKey } from "../composer/input/composer-input";
-import { composerClipboardText, savedComposerDocument } from "../composer/input/composer-document";
+import { serializeComposer, savedComposerDocument } from "../composer/input/composer-document";
 import { usePreferences } from "../settings/preferences";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
@@ -24,7 +24,7 @@ export function UserMessageEditor({
   const { t } = useLingui();
   const input = useRef<EditorView>(null);
   const [value, setValue] = useState(() => savedComposerDocument(initialText));
-  const text = composerClipboardText(value);
+  const text = serializeComposer(value);
   const sendWithEnter = usePreferences().data?.sendWithEnter ?? defaultWorkspacePreferences.sendWithEnter;
   useLayoutEffect(() => {
     const editor = input.current!;

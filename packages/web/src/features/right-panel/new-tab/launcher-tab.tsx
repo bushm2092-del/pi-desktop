@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { ProjectFilePicker } from "../../files/project-file-picker";
 import { splitProjectFileSearch, useProjectFiles } from "../../files/project-file-search";
 import { useWorkspaceStore } from "../../workspace/store";
-import { useThreads } from "../../threads/queries";
+import { toast } from "@pi-desktop/ui/components/toast";
+import { errorMessage } from "@/i18n/error-message";
+import { useCreateThread, useThreads } from "../../threads/queries";
 import { normalizeAddress } from "../browser/address";
 import { useRightPanelStore } from "../store";
 import { useTerminalProjectId } from "../use-terminal-project";
@@ -37,6 +39,7 @@ function ProjectLauncher({
   filesAvailable: boolean;
 }) {
   const { t } = useLingui();
+  const createChat = useCreateThread();
   const [pickerSearch, setPickerSearch] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [invalid, setInvalid] = useState(false);
@@ -114,6 +117,14 @@ function ProjectLauncher({
             onSubmit={submitSearch}
           />
         }
+        chatPending={createChat.isPending}
+        onChat={() => {
+          searchRequest.current += 1;
+          createChat.mutate(projectId, {
+            onSuccess: (thread) => useRightPanelStore.getState().openSideChat(threadId ?? null, thread.id, id),
+            onError: (error) => toast.error(errorMessage(error)),
+          });
+        }}
         onLaunch={(kind) => openTab(kind, { projectId, threadId, fromTab: id })}
         onBrowseFiles={() => {
           searchRequest.current += 1;

@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
+import { ConversationQuoteIcon } from "@pi-desktop/ui/components/icons";
 import { useDragReorder, type DropPosition } from "@pi-desktop/ui/lib/use-drag-reorder";
 import { cn } from "@pi-desktop/ui/lib/utils";
 import { FileDiff } from "lucide-react";
-import { SessionTreeIcon } from "@pi-desktop/ui/components/icons";
 import { useState } from "react";
 import { FileTypeIcon } from "../files/dsh/FileTypeIcon";
 import { BrowserIcon, CloseIcon, FilesIcon, PlusIcon, TerminalIcon } from "../icons";
@@ -36,6 +36,8 @@ function BrowserFavicon({ src }: { src: string | null }) {
 
 function TabIcon({ tab }: { tab: PanelTab }) {
   switch (tab.kind) {
+    case "side-chat":
+      return <ConversationQuoteIcon />;
     case "launcher":
       return <PlusIcon />;
     case "terminal":
@@ -48,8 +50,6 @@ function TabIcon({ tab }: { tab: PanelTab }) {
       return <FileDiff size={16} strokeWidth={1.5} aria-hidden="true" />;
     case "browser":
       return <BrowserFavicon src={tab.favicon} />;
-    case "side-chat":
-      return <SessionTreeIcon />;
   }
 }
 
