@@ -1,4 +1,4 @@
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, realpathSync, unlinkSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { mkdir, realpath, rm, rmdir } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -114,21 +114,34 @@ export class Sessions {
   createSideChat(threadId: string, entryId?: string) {
     const parent = this.require(threadId);
     if (parent.archived) throw new CoreError("Conflict", "会话已经归档", "threadArchived");
-    if (entryId && readSession(parent)?.getEntry(entryId)?.type !== "message") {
+    // Branch a separate manager so the parent's active leaf and in-flight run stay untouched.
+    const manager = readSession(parent);
+    const target = entryId ? manager?.getEntry(entryId) : manager?.getBranch().reverse().find(
+      entry => entry.type === "message" && (entry.message.role === "user" || entry.message.role === "assistant"),
+    );
+    if (!manager || target?.type !== "message" ||
+        (target.message.role !== "user" && target.message.role !== "assistant")) {
       throw new CoreError("NotFound", "消息已不存在", "messageNotFound");
     }
-    return toThread(this.repository.insertThread({
-      id: randomUUID(),
-      parentThreadId: parent.id,
-      sourceEntryId: entryId,
-      projectId: parent.projectId,
-      cwd: parent.cwd,
-      title: NEW_THREAD_TITLE,
-      pinned: false,
-      archived: false,
-      updatedAt: Date.now(),
-      sessionFile: null,
-    }));
+    const sessionFile = manager.createBranchedSession(entryId ?? manager.getLeafId()!);
+    if (!sessionFile) throw new Error("Missing Pi branch file");
+    try {
+      return toThread(this.repository.insertThread({
+        id: randomUUID(),
+        parentThreadId: parent.id,
+        sourceEntryId: target.id,
+        projectId: parent.projectId,
+        cwd: parent.cwd,
+        title: NEW_THREAD_TITLE,
+        pinned: false,
+        archived: false,
+        updatedAt: Date.now(),
+        sessionFile,
+      }));
+    } catch (error) {
+      unlinkSync(sessionFile);
+      throw error;
+    }
   }
 
   private async createWorkspace(id: string) {
