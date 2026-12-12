@@ -3,6 +3,7 @@ import { Select as SelectPrimitive } from "radix-ui";
 import { cn } from "../../lib/utils";
 import { CheckIcon, ChevronRightIcon } from "../icons/icons";
 import { formControlClassName, type FormControlProps } from "../input/input";
+import { dropdownElevation } from "../menu/dropdown-elevation";
 
 interface SelectOption {
   value: string;
@@ -86,7 +87,7 @@ export function Select({
           align="start"
           sideOffset={4}
           collisionPadding={8}
-          className="no-drag z-50 flex max-h-[min(320px,var(--radix-select-content-available-height))] min-w-(--radix-select-trigger-width) flex-col overflow-hidden rounded-xl border border-default bg-(--color-surface-elevated-secondary) text-default"
+          className={`no-drag z-50 flex max-h-[min(320px,var(--radix-select-content-available-height))] min-w-(--radix-select-trigger-width) flex-col overflow-hidden rounded-xl bg-(--color-surface-elevated-secondary) text-default ${dropdownElevation}`}
         >
           <SelectPrimitive.ScrollUpButton className={scrollButton}>
             <ChevronRightIcon aria-hidden="true" className="size-4 -rotate-90" />

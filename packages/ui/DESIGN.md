@@ -160,7 +160,7 @@ components:
 ## Elevation & Depth
 
 - 默认状态：无阴影，靠 `border-default` 区分。
-- 悬浮层（菜单、补全列表）：`--shadow-dropdown-overlay` + 细描边，背景不透明。
+- 悬浮层（Menu、Select 下拉面板、补全列表）：`--shadow-dropdown-overlay` + 细描边，背景不透明。Menu 和 Select 共用 `dropdownElevation`，不再叠加实线边框。
 - 弹窗、Toast：`shadow-xl`，背景不透明；弹窗外层有半透明遮罩。
 - 滚动边缘用遮罩渐变 `vertical-scroll-fade-mask`（上下各 16px 渐隐），不要叠白色渐变层。
 - 不使用毛玻璃（`backdrop-blur`）、彩色阴影和大面积渐变。

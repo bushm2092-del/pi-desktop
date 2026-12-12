@@ -4,14 +4,14 @@ import { controlRadiusClassNames, type ControlRadius, type ControlSize } from ".
 import { cn } from "../../lib/utils";
 import { CheckIcon, ChevronRightIcon } from "../icons/icons";
 import { iconClass } from "../../lib/icon-class";
-import "./menu-tokens.css";
+import { dropdownElevation } from "./dropdown-elevation";
 
 const Menu = MenuPrimitive.Root;
 const MenuTrigger = MenuPrimitive.Trigger;
 const MenuSub = MenuPrimitive.Sub;
 
 const menuSurfaceClass =
-  "no-drag z-50 m-px flex min-w-[var(--app-menu-min-width,220px)] max-w-[min(320px,calc(100dvw-16px))] select-none flex-col overflow-y-auto rounded-2xl bg-(--color-surface-elevated-secondary) p-[var(--app-menu-gutter,var(--spacing))] text-default shadow-(--shadow-dropdown-overlay) ring-(--color-border-overlay) ring-(length:--dropdown-overlay-ring-width)";
+  `no-drag z-50 m-px flex min-w-[var(--app-menu-min-width,220px)] max-w-[min(320px,calc(100dvw-16px))] select-none flex-col overflow-y-auto rounded-2xl bg-(--color-surface-elevated-secondary) p-[var(--app-menu-gutter,var(--spacing))] text-default ${dropdownElevation}`;
 
 const menuItemClass =
   "no-drag group flex min-h-(--app-menu-item-height,0px) shrink-0 cursor-interaction items-center justify-center rounded-xl p-[var(--app-menu-item-padding,var(--padding-row-y)_var(--padding-row-x))] text-sm text-default outline-none data-[disabled]:cursor-default data-[disabled]:opacity-50 data-[highlighted]:bg-secondary-ghost-hover data-[state=open]:bg-secondary-ghost-hover aria-[current=true]:bg-(--color-background-secondary-ghost-hover)";
