@@ -34,6 +34,7 @@
     "test:browser": "pnpm build:server && pnpm build:web && pnpm --filter @pi-desktop/desktop build && pnpm --filter @pi-desktop/desktop test:browser"
   },
   "devDependencies": {
+    "@earendil-works/pi-coding-agent": "catalog:",
     "prettier": "catalog:"
   },
   "engines": {
