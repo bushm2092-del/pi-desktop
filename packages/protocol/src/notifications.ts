@@ -12,6 +12,7 @@ export const notifications = {
   "threads.readChanged": z.object({}),
   "extensions.registered": z.object({ threadId: z.string() }),
   "threads.replaced": z.object({ from: z.string(), threadId: z.string(), draft: z.string().optional() }),
+  "threads.boardChanged": z.object({}),
   "threads.changed": z.object({ threadId: z.string() }),
   "models.changed": z.object({}),
   "chat.started": z.object({

@@ -11,6 +11,9 @@ import { modelProviderMethods } from "./model-providers.js";
 import { featureMethods } from "./features.js";
 import { projectFolderMethods, projectFolderSchema } from "./project-folders.js";
 import {
+  boardColumnSchema,
+  boardTargetSchema,
+  reviewConfigSchema,
   messageSchema,
   modelSchema,
   modelSelectionSchema,
@@ -84,7 +87,29 @@ export const methods = {
     ]),
     result: empty,
   },
-  "threads.create": { params: z.object({ projectId: z.string().nullable() }), result: threadSchema },
+  "threads.create": {
+    params: z.object({ projectId: z.string().nullable(), boardColumn: boardColumnSchema.optional(), review: reviewConfigSchema.optional() })
+      .refine(p => !p.review || !!p.boardColumn),
+    result: threadSchema,
+  },
+  "threads.review": {
+    params: z.object({
+      id: z.string().min(1),
+      revision: z.string().nullable(),
+      action: z.discriminatedUnion("kind", [
+        z.object({ kind: z.literal("configure"), config: reviewConfigSchema }),
+        z.object({ kind: z.literal("run") }),
+        z.object({ kind: z.literal("stop") }),
+        z.object({ kind: z.literal("approve") }),
+        z.object({ kind: z.literal("return"), text: z.string().trim().min(1).max(4000) }),
+      ]),
+    }),
+    result: empty,
+  },
+  "threads.placeOnBoard": {
+    params: z.object({ id: z.string().min(1), target: boardTargetSchema.nullable() }),
+    result: empty,
+  },
   "threads.update": {
     params: z.object({
       id: z.string(),

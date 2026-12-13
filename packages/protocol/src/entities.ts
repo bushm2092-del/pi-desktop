@@ -12,8 +12,50 @@ export const projectSchema = z.object({
   partition: z.string().nullable(),
 });
 
+export const boardColumnSchema = z.enum(["todo", "doing", "review", "done", "paused"]);
+export type BoardColumn = z.infer<typeof boardColumnSchema>;
+export const boardTargetSchema = z.object({
+  column: boardColumnSchema,
+  anchor: z.object({ id: z.string().min(1), position: z.enum(["before", "after"]) }).optional(),
+});
+export type BoardTarget = z.infer<typeof boardTargetSchema>;
+
+export const modelSelectionSchema = z.object({
+  provider: z.string().min(1),
+  id: z.string().min(1),
+});
+export const reviewConfigSchema = z.object({
+  mode: z.enum(["manual", "human", "assist", "auto"]),
+  criteria: z.string().trim().max(4000).optional(),
+  model: modelSelectionSchema.optional(),
+});
+export type ReviewConfig = z.infer<typeof reviewConfigSchema>;
+
+export const verdictSchema = z.object({
+  decision: z.enum(["approved", "request_changes", "needs_input", "needs_approval", "inconclusive"]),
+  summary: z.string().trim().min(1).max(2000),
+  evidence: z.string().trim().max(2000),
+  correction: z.string().trim().max(2000),
+  risk: z.enum(["low", "high", "unknown"]),
+}).strict();
+
+export const taskReviewSchema = reviewConfigSchema.extend({
+  revision: z.string(),
+  phase: z.enum(["idle", "reviewing", "waiting", "repairing", "approved", "interrupted", "limit"]),
+  attempts: z.number().int().nonnegative(),
+  problem: z.enum(["timeout", "invalid", "size", "failed"]).optional(),
+  history: z.array(verdictSchema.extend({
+    at: z.number(),
+    model: modelSelectionSchema.optional(),
+    entryId: z.string().optional(),
+  })).max(10),
+});
+export type TaskReview = z.infer<typeof taskReviewSchema>;
+
 export const threadSchema = z.object({
   id: z.string(),
+  review: taskReviewSchema.optional(),
+  board: z.object({ column: boardColumnSchema, position: z.number().int().nonnegative() }).optional(),
   parentThreadId: z.string().optional(),
   sourceEntryId: z.string().optional(),
   /** 所属项目，`null` 表示不在项目中的普通聊天。 */
@@ -111,10 +153,6 @@ export const messageSchema = z.object({
 });
 
 export const thinkingLevelSchema = z.enum(["off", "minimal", "low", "medium", "high", "xhigh", "max"]);
-export const modelSelectionSchema = z.object({
-  provider: z.string().min(1),
-  id: z.string().min(1),
-});
 export const modelSchema = modelSelectionSchema.extend({
   name: z.string(),
   thinkingLevels: z.array(thinkingLevelSchema),

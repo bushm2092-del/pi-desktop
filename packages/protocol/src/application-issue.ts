@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const applicationIssueSchema = z.enum([
   "threadNotFound",
+  "boardPlacementChanged",
   "conversationWorkspaceUnavailable",
   "messageNotFound",
   "turnPromptNotFound",

@@ -1,12 +1,20 @@
 import { z } from "zod";
-import { modelSelectionSchema, thinkingLevelSchema } from "./entities.js";
+import { boardColumnSchema, modelSelectionSchema, reviewConfigSchema, thinkingLevelSchema } from "./entities.js";
 
 export const appLocaleSchema = z.enum(["en", "zh-CN"]);
 export const localePreferenceSchema = z.union([z.literal("system"), appLocaleSchema]);
 export type AppLocale = z.infer<typeof appLocaleSchema>;
 export type LocalePreference = z.infer<typeof localePreferenceSchema>;
 
+const taskDefaultsSchema = z.object({
+  projectId: z.string().min(1).nullable(),
+  column: boardColumnSchema,
+  review: reviewConfigSchema.pick({ mode: true, model: true }),
+});
+export type TaskDefaults = z.infer<typeof taskDefaultsSchema>;
+
 export const workspacePreferencesSchema = z.object({
+  taskDefaults: taskDefaultsSchema.optional(),
   locale: localePreferenceSchema.default("system"),
   theme: z.enum(["system", "light", "dark"]),
   sendWithEnter: z.boolean(),
