@@ -64,6 +64,7 @@ export async function startServer(options: ServerOptions) {
   );
   const skills = new Skills(new SqliteSkillPolicy(database));
   const chat = new Chat(sessions, {
+    boardChanged: () => sockets.notify("threads.boardChanged", {}),
     started: (event) => sockets.notify("chat.started", event),
     delta: (event) => sockets.notify("chat.delta", event),
     reasoning: (event) => sockets.notify("chat.reasoning", event),
@@ -95,6 +96,7 @@ export async function startServer(options: ServerOptions) {
       preferences,
       token,
       () => sockets.notify("threads.readChanged", {}),
+      () => sockets.notify("threads.boardChanged", {}),
       (threadId) => sockets.notify("threads.changed", { threadId }),
       (threadId) => sockets.notify("extensions.registered", { threadId }),
       (peer, from, threadId, draft) => sockets.notifyPeer(peer, "threads.replaced", { from, threadId, draft }),

@@ -116,7 +116,10 @@ test(
     assert.equal((await peer.request("settings.update", { theme: "invalid" })).error.code, -32602);
     assert.equal((await peer.request("settings.update", { locale: "fr" })).error.code, -32602);
     assert.equal((await peer.request("settings.update", { codeModeEnabled: "true" })).error.code, -32602);
+    const taskDefaults = { projectId: null, column: "doing", review: { mode: "auto", model: fixtureModel } };
+    assert.equal((await peer.request("settings.update", { taskDefaults: { ...taskDefaults, column: "invalid" } })).error.code, -32602);
     const customPreferences = {
+      taskDefaults,
       theme: "dark",
       locale: "zh-CN",
       browserAutomationEnabled: false,
@@ -556,11 +559,32 @@ test(
     const failed = await peer.waitFrame(({ method }) => method === "chat.finished", failureOffset);
     assert.equal(failed.params.message.status, "failed");
 
+    // The board only changes placement metadata on the original session.
+    const originalThread = await threadActivity();
+    assert.equal(originalThread.board, undefined);
+    const task = await call("threads.create", { projectId: project.id, boardColumn: "todo" });
+    assert.deepEqual(task.board, { column: "todo", position: 0 });
+    const place = (id, target) => call("threads.placeOnBoard", { id, target });
+    const before = (await call("threads.list")).map(t => t.id);
+    await place(threadId, { column: "doing" });
+    await place(threadId, { column: "todo", anchor: { id: task.id, position: "before" } });
+    assert.deepEqual((await threadActivity()).board, { column: "todo", position: 0 });
+    await place(threadId, { column: "todo", anchor: { id: task.id, position: "after" } });
+    assert.deepEqual((await threadActivity()).board, { column: "todo", position: 1 });
+    assert.deepEqual((await call("threads.list")).map(t => t.id), before);
+    assert.equal((await peer.request("threads.placeOnBoard", {id:threadId, target:{column:"other"}})).error.code, -32602);
+    assert.ok((await peer.request("threads.placeOnBoard", {
+      id:threadId, target:{column:"done",anchor:{id:task.id,position:"after"}}
+    })).error);
     await peer.close();
     await server.close();
     server = await startServer({ port: 0, webRoot, databasePath, personalDirectory: home });
     peer = await connect(server.url);
     await call("system.initialize", { token });
+    assert.deepEqual((await threadActivity()).board, { column: "todo", position: 1 });
+    await place(threadId, null);
+    assert.deepEqual(await threadActivity(), originalThread);
+    await call("threads.delete", {id:task.id});
     const history = await call("threads.messages", { threadId });
     assert.deepEqual(await call("workspace.get"), savedView);
     assert.deepEqual(await call("settings.get"), { ...preferences, sendWithEnter: false });

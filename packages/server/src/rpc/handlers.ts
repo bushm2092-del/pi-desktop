@@ -54,6 +54,7 @@ export function createHandlers(
   preferences: SqlitePreferences,
   token: string,
   notifyReadChanged: () => void,
+  notifyBoardChanged: () => void,
   notifyThreadChanged: (threadId: string) => void,
   registered: (threadId: string) => void,
   replaced: (peer: string, from: string, threadId: string, draft?: string) => void,
@@ -227,19 +228,39 @@ export function createHandlers(
       if (changed) afterReply(notifyReadChanged);
       return {};
     },
-    "threads.create": ({ projectId }) => sessions.create(projectId),
+    "threads.create": async ({ projectId, boardColumn, review }, { afterReply }) => {
+      const thread = await sessions.create(projectId, boardColumn, review);
+      if (boardColumn) afterReply(notifyBoardChanged);
+      return thread;
+    },
+    "threads.review": async (params, { connection }) => {
+      await chat.reviews.act(params, hostFor(connection));
+      return {};
+    },
+    "threads.placeOnBoard": ({ id, target }, { afterReply }) => {
+      const before = sessions.require(id).board?.column;
+      sessions.placeOnBoard(id, target);
+      if (before !== target?.column) chat.reviews.cancel(id);
+      afterReply(notifyBoardChanged);
+      return {};
+    },
     "threads.createSideChat": ({ threadId, entryId }, { afterReply }) => {
       const thread = sessions.createSideChat(threadId, entryId);
       afterReply(() => notifyThreadChanged(threadId));
       return thread;
     },
-    "threads.update": ({ id, ...patch }) => {
+    "threads.update": async ({ id, ...patch }, { afterReply }) => {
       if (patch.title) chat.runtimes.rename(id, patch.title);
-      if (patch.archived) return chat.release([id], () => sessions.update(id, patch));
-      return sessions.update(id, patch);
+      const thread = patch.archived
+        ? await chat.release([id], () => sessions.update(id, patch))
+        : sessions.update(id, patch);
+      if (thread.board) afterReply(notifyBoardChanged);
+      return thread;
     },
-    "threads.delete": async ({ id }) => {
+    "threads.delete": async ({ id }, { afterReply }) => {
+      const { board } = sessions.require(id);
       await chat.release([id], () => sessions.delete(id));
+      if (board) afterReply(notifyBoardChanged);
       return {};
     },
     "threads.history": (params) => chat.history(params),
@@ -278,15 +299,18 @@ export function createHandlers(
       await writeFile(path, await exportSession(record, format));
       return { filename, canceled: false };
     },
-    "threads.move": ({ threadId, projectId }) => {
-      return chat.release([threadId], () => sessions.move(threadId, projectId));
+    "threads.move": async ({ threadId, projectId }, { afterReply }) => {
+      const thread = await chat.release([threadId], () => sessions.move(threadId, projectId));
+      if (thread.board) afterReply(notifyBoardChanged);
+      return thread;
     },
     "threads.reorder": ({ ids }) => {
       sessions.reorder(ids);
       return {};
     },
-    "threads.archiveMany": async ({ ids }) => {
+    "threads.archiveMany": async ({ ids }, { afterReply }) => {
       await chat.release(ids, () => sessions.archiveMany(ids));
+      afterReply(notifyBoardChanged);
       return {};
     },
     "files.list": ({ projectId, threadId, path }) => listProjectFiles(directoryFor(projectId, threadId), path),
