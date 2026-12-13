@@ -35,6 +35,12 @@ const migrations = [
     ALTER TABLE threads ADD COLUMN source_entry_id TEXT;
     CREATE INDEX threads_by_parent ON threads(parent_thread_id);
   `,
+  `
+    ALTER TABLE threads ADD COLUMN board_column TEXT;
+    ALTER TABLE threads ADD COLUMN board_position INTEGER;
+    CREATE INDEX threads_by_board ON threads(board_column, board_position) WHERE board_column IS NOT NULL;
+  `,
+  "ALTER TABLE threads ADD COLUMN task_review TEXT",
 ];
 
 export function migrate(db: DatabaseSync) {

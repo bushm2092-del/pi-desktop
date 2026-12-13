@@ -1,4 +1,4 @@
-import type { Project, Thread } from "@pi-desktop/protocol";
+import type { BoardColumn, BoardTarget, Project, Thread } from "@pi-desktop/protocol";
 
 export interface SessionRecord extends Thread {
   cwd: string;
@@ -31,9 +31,10 @@ export interface ProjectRepository {
 export interface SessionRepository {
   listThreads(): SessionRecord[];
   getThread(id: string): SessionRecord | undefined;
-  insertThread(record: SessionRecord): SessionRecord;
+  insertThread(record: SessionRecord, boardColumn?: BoardColumn): SessionRecord;
   updateThread(id: string, patch: ThreadPatch): SessionRecord;
   indexSessions(sessions: readonly SessionRecord[]): void;
+  placeOnBoard(id: string, target: BoardTarget | null, review?: Thread["review"]): void;
   reorderThreads(ids: readonly string[]): void;
   archiveThreads(ids: readonly string[]): void;
   markRead(threadId: string, version: number): boolean;

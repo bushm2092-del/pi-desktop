@@ -4,7 +4,7 @@ import { mkdir, realpath, rm, rmdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { SessionManager } from "@earendil-works/pi-coding-agent";
-import { splitConversationQuotes, type Message, type Thread } from "@pi-desktop/protocol";
+import { splitConversationQuotes, type ReviewConfig, type TaskReview, type BoardColumn, type BoardTarget, type Message, type Thread } from "@pi-desktop/protocol";
 import { CoreError } from "../errors.js";
 import type { Projects } from "../projects/projects.js";
 import type { SessionRecord, SessionRepository, ThreadPatch } from "../repository.js";
@@ -13,9 +13,9 @@ import { NEW_THREAD_TITLE, sessionHistory, titleFromText } from "./history.js";
 import { activityPreview } from "./activity-preview.js";
 
 function toThread({
-  id, projectId, title, pinned, archived, updatedAt, preview, unreadVersion, parentThreadId, sourceEntryId,
+  id, projectId, title, pinned, archived, updatedAt, preview, unreadVersion, parentThreadId, sourceEntryId, board, review,
 }: SessionRecord): Thread {
-  return { id, projectId, title, pinned, archived, updatedAt, preview, unreadVersion, parentThreadId, sourceEntryId };
+  return { id, projectId, title, pinned, archived, updatedAt, preview, unreadVersion, parentThreadId, sourceEntryId, board, review };
 }
 
 export class Sessions {
@@ -89,7 +89,20 @@ export class Sessions {
     return this.repository.listThreads().map(toThread);
   }
 
-  async create(projectId: string | null) {
+  placeOnBoard(id: string, target: BoardTarget | null, review?: TaskReview) {
+    const thread = this.require(id);
+    if (target && thread.archived) throw new CoreError("Conflict", "会话已归档", "boardPlacementChanged");
+    if (target?.anchor) {
+      const anchor = this.require(target.anchor.id);
+      if (anchor.id === id || anchor.archived || anchor.board?.column !== target.column)
+        throw new CoreError("Conflict", "会话位置已变更", "boardPlacementChanged");
+    }
+    this.repository.placeOnBoard(id, target, review ?? (thread.review && thread.board?.column !== target?.column
+      ? { ...thread.review, revision: randomUUID(), phase: "idle", attempts: 0 }
+      : thread.review));
+  }
+
+  async create(projectId: string | null, boardColumn?: BoardColumn, config?: ReviewConfig) {
     const id = randomUUID();
     const cwd = projectId === null ? await this.createWorkspace(id) : this.directory(projectId);
     try {
@@ -100,10 +113,13 @@ export class Sessions {
           cwd,
           sessionFile: null,
           title: NEW_THREAD_TITLE,
+          review: config && config.mode !== "manual" ? {
+            ...config, revision: randomUUID(), phase: "idle", attempts: 0, history: [],
+          } : undefined,
           pinned: false,
           archived: false,
           updatedAt: Date.now(),
-        }),
+        }, boardColumn),
       );
     } catch (error) {
       if (projectId === null) await rmdir(cwd).catch(() => undefined);

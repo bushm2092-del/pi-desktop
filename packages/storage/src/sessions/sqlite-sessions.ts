@@ -1,7 +1,11 @@
+import { taskReviewSchema, type BoardColumn, type BoardTarget, type TaskReview } from "@pi-desktop/protocol";
 import type { DatabaseSync } from "node:sqlite";
 import type { SessionRecord, SessionRepository, ThreadPatch } from "@pi-desktop/core";
 
-type SessionRow = Omit<SessionRecord, "pinned" | "archived" | "preview" | "unreadVersion" | "parentThreadId" | "sourceEntryId"> & {
+type SessionRow = Omit<SessionRecord, "review" | "board" | "pinned" | "archived" | "preview" | "unreadVersion" | "parentThreadId" | "sourceEntryId"> & {
+  taskReview: string | null;
+  boardColumn: BoardColumn | null;
+  boardPosition: number | null;
   pinned: number;
   archived: number;
   preview: string | null;
@@ -11,14 +15,17 @@ type SessionRow = Omit<SessionRecord, "pinned" | "archived" | "preview" | "unrea
 };
 const columns = `id, project_id AS projectId, title, pinned, archived, updated_at AS updatedAt, cwd,
   session_file AS sessionFile, preview, parent_thread_id AS parentThreadId, source_entry_id AS sourceEntryId,
+  task_review AS taskReview, board_column AS boardColumn, board_position AS boardPosition,
   CASE WHEN reply_version > read_version THEN reply_version END AS unreadVersion`;
 const visibleThread = `project_id IS NULL OR EXISTS (
   SELECT 1 FROM projects WHERE projects.id = threads.project_id AND visible = 1
 )`;
 
-function toSession({ pinned, archived, preview, unreadVersion, parentThreadId, sourceEntryId, ...row }: SessionRow): SessionRecord {
+function toSession({ taskReview, boardColumn, boardPosition, pinned, archived, preview, unreadVersion, parentThreadId, sourceEntryId, ...row }: SessionRow): SessionRecord {
   return {
     ...row,
+    review: taskReview ? taskReviewSchema.parse(JSON.parse(taskReview)) : undefined,
+    board: boardColumn && boardPosition !== null ? { column: boardColumn, position: boardPosition } : undefined,
     pinned: Boolean(pinned),
     archived: Boolean(archived),
     preview: preview ?? undefined,
@@ -29,7 +36,12 @@ function toSession({ pinned, archived, preview, unreadVersion, parentThreadId, s
 }
 
 export class SqliteSessions implements SessionRepository {
-  constructor(private readonly db: DatabaseSync) {}
+  constructor(private readonly db: DatabaseSync) {
+    // Never replay a potentially delivered correction after a process restart.
+    db.exec(`UPDATE threads SET task_review = json_set(task_review, '$.phase', 'interrupted',
+      '$.revision', lower(hex(randomblob(16)))) WHERE task_review IS NOT NULL
+      AND json_extract(task_review, '$.phase') IN ('reviewing', 'repairing')`);
+  }
 
   listThreads() {
     const rows = this.db
@@ -56,15 +68,18 @@ export class SqliteSessions implements SessionRepository {
     return row && toSession(row);
   }
 
-  insertThread(record: SessionRecord) {
-    this.db
+  insertThread(record: SessionRecord, boardColumn?: BoardColumn) {
+    const row = this.db
       .prepare(
         `
-      INSERT INTO threads (id, project_id, title, updated_at, cwd, session_file, preview, parent_thread_id, source_entry_id)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO threads (id, project_id, title, updated_at, cwd, session_file, preview, parent_thread_id, source_entry_id, task_review, board_column, board_position)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, $column, CASE WHEN $column IS NOT NULL THEN
+        (SELECT COALESCE(MAX(board_position), -1) + 1 FROM threads WHERE board_column = $column) END)
+      RETURNING ${columns}
     `,
       )
-      .run(
+      .get(
+        { $column: boardColumn ?? null },
         record.id,
         record.projectId,
         record.title,
@@ -74,8 +89,9 @@ export class SqliteSessions implements SessionRepository {
         record.preview ?? null,
         record.parentThreadId ?? null,
         record.sourceEntryId ?? null,
-      );
-    return record;
+        record.review ? JSON.stringify(record.review) : null,
+      ) as SessionRow;
+    return toSession(row);
   }
 
   updateThread(id: string, patch: ThreadPatch) {
@@ -128,6 +144,34 @@ export class SqliteSessions implements SessionRepository {
 
   deleteThread(id: string) {
     this.db.prepare("DELETE FROM threads WHERE id = ?").run(id);
+  }
+
+  placeOnBoard(id: string, target: BoardTarget | null, review?: TaskReview) {
+    if (!target) {
+      this.db.prepare("UPDATE threads SET task_review = NULL, board_column = NULL, board_position = NULL WHERE id = ?").run(id);
+      return;
+    }
+    this.db.exec("BEGIN IMMEDIATE");
+    try {
+      const { column, anchor } = target;
+      this.db.prepare("UPDATE threads SET task_review = ? WHERE id = ?").run(review ? JSON.stringify(review) : null, id);
+      if (!anchor && this.db.prepare("SELECT 1 FROM threads WHERE id = ? AND board_column = ?").get(id, column)) {
+        this.db.exec("COMMIT");
+        return;
+      }
+      const rows = this.db.prepare(
+        "SELECT id FROM threads WHERE board_column = ? AND id != ? ORDER BY board_position, id"
+      ).all(column, id);
+      const index = anchor ? rows.findIndex(row => row.id === anchor.id) : rows.length;
+      if (index < 0) throw new Error("Missing board position");
+      rows.splice(index + Number(anchor?.position === "after"), 0, { id });
+      const move = this.db.prepare("UPDATE threads SET board_column = ?, board_position = ? WHERE id = ?");
+      rows.forEach((row, position) => move.run(column, position, row.id));
+      this.db.exec("COMMIT");
+    } catch (error) {
+      this.db.exec("ROLLBACK");
+      throw error;
+    }
   }
 
   reorderThreads(ids: readonly string[]) {
