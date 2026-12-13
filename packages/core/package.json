@@ -26,6 +26,7 @@
     "node-pty": "catalog:",
     "parse5": "catalog:",
     "proper-lockfile": "4.1.2",
+    "typebox": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
