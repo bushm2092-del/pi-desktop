@@ -98,17 +98,17 @@ export function Select({
                 key={option.value}
                 value={option.value}
                 disabled={option.disabled}
-                className="flex min-h-8 cursor-interaction items-center gap-2 rounded-lg px-2 py-1 text-sm outline-none select-none data-[disabled]:cursor-default data-[disabled]:opacity-50 data-[highlighted]:bg-secondary-ghost-hover"
+                className="flex h-(--radix-select-trigger-height) cursor-interaction items-center gap-2 rounded-lg px-2 text-sm outline-none select-none data-[disabled]:cursor-default data-[disabled]:opacity-50 data-[highlighted]:bg-secondary-ghost-hover"
               >
                 <span className="min-w-0 flex-1 truncate">
                   <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
                 </span>
                 <span
-                  className="flex size-4 shrink-0 items-center justify-center text-secondary"
+                  className="flex size-[calc(var(--radix-select-trigger-height)/2)] shrink-0 items-center justify-center text-secondary"
                   aria-hidden="true"
                 >
-                  <SelectPrimitive.ItemIndicator>
-                    <CheckIcon className="size-4" />
+                  <SelectPrimitive.ItemIndicator asChild>
+                    <CheckIcon className="size-full" />
                   </SelectPrimitive.ItemIndicator>
                 </span>
               </SelectPrimitive.Item>

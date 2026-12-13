@@ -185,7 +185,7 @@ components:
 | 按钮 | `Button`（`variant: ghost | transparent | outline | solid | soft`，`color: secondary | primary | danger | …`，`size`）；仅图标用 `IconButton`（必须带 `aria-label`） |
 | Composer 工具栏按钮 | `ComposerButton` |
 | 输入框 | `Input`（带图标用 `startSlot / endSlot`）、`SearchInput` |
-| 下拉选择 | `Select`（带图标用 `icon`），不要用 Popover 自己拼 |
+| 下拉选择 | `Select`（带图标用 `icon`），选项与触发器等高，对号及其占位为行高的一半，不要用 Popover 自己拼 |
 | 分段选择 | `Segmented`，页签用 `Tabs` |
 | 弹窗 | `Dialog` + `DialogHeader / DialogBody / DialogFooter` |
 | 下拉菜单 / 右键菜单 | 下拉用 `Menu`；右键用 `ContextMenu`，复用同一套菜单面板、行样式和令牌；输入建议用 `MenuList` / `MenuOption` |
