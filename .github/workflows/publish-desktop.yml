@@ -1,0 +1,59 @@
+name: Publish Desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Package Desktop run ID for a commit on main
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify build provenance
+        id: build
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID")
+          jq -e '.path == ".github/workflows/package-desktop.yml" and .event == "push" and .conclusion == "success"' <<< "$run"
+          sha=$(jq -r .head_sha <<< "$run")
+          git merge-base --is-ancestor "$sha" HEAD
+          version=$(git show "$sha:packages/desktop/package.json" | jq -r .version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          pattern: pi-desktop-*
+          path: installers
+          merge-multiple: true
+          skip-decompress: true
+      - name: Publish verified desktop installers
+        working-directory: installers
+        env:
+          VERSION: ${{ steps.build.outputs.version }}
+          SHA: ${{ steps.build.outputs.sha }}
+        run: |
+          files=(pi-desktop-"$VERSION"-{mac-{arm64,x64}.dmg,win-{arm64,x64}.exe,linux-{arm64,x86_64}.AppImage})
+          for file in "${files[@]}"; do test -s "$file"; done
+          sha256sum "${files[@]}" > SHA256SUMS
+          gh release create "v$VERSION" "${files[@]}" SHA256SUMS --target "$SHA" \
+            --title "Pi Desktop $VERSION" --generate-notes \
+            --notes 'Desktop installers for macOS, Windows and Linux. Choose arm64 for Apple Silicon or other ARM64 devices and x64 (Linux: x86_64) for Intel or AMD. macOS builds are ad-hoc signed and not notarized; Windows installers are unsigned.'

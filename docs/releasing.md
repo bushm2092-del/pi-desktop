@@ -66,6 +66,8 @@ Android 在本地未提供签名资料时使用调试证书。要构建发行版
 | `PI_IOS_CERTIFICATE_PASSWORD` | `.p12` 文件密码 |
 | `PI_IOS_PROFILE_BASE64` | 对应同一证书和 `com.pidesktop.mobile` 的 App Store Connect `.mobileprovision` 文件的 Base64 |
 
+仅发布桌面端时，不要手动推送版本标签。先确认 **Package Desktop** 的 push 构建已成功，且对应提交已合入 `main`。在 **Actions → Publish Desktop → Run workflow** 选择 `main`，输入该次构建 URL 中 `/actions/runs/` 后的数字 ID。工作流校验提交和构建来源，复用六个桌面安装包，在构建提交上创建 `v<版本>` Release 并附上 `SHA256SUMS`。发布后同步更新两份 README 的版本及下载链接。
+
 可先手动运行 **Actions → Package Mobile** 验证签名和打包，下载两个构建产物。正式发布时，从已提交的版本创建与 `packages/desktop/package.json` 的 `version` 匹配的 `v<版本>` 标签并推送。移动端的版本和构建号由 `packages/mobile/app.json` 管理。桌面安装包、Android ARM64 APK 和 iOS IPA 构建成功后会附到同一个 GitHub Release。
 
 iOS IPA 使用 App Store Connect 签名，下载后可提交到 App Store Connect，再通过 TestFlight 或 App Store 分发。GitHub Release 的 IPA 是签名产物下载入口。
