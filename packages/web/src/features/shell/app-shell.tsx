@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ResizeHandle } from "@/components/resize-handle";
 import { ConversationPage } from "../conversation/conversation-page";
+import { SessionBoard } from "../session-board/session-board";
 import { HomePage } from "../home/home-page";
 import { useWorkspaceStore } from "../workspace/store";
 import { RightPanel } from "../right-panel/right-panel";
@@ -26,6 +27,7 @@ export function AppShell() {
   const devicePixelRatio = useDevicePixelRatio();
   const workspaceReady = useWorkspaceView();
   useThreadNavigation(workspaceReady);
+  const boardOpen = useWorkspaceStore(state => state.boardOpen);
   const activeThreadId = useWorkspaceStore((state) => state.activeThreadId);
   const {
     frame,
@@ -169,6 +171,8 @@ export function AppShell() {
               <div className={rightExpanded || (compact && rightOpen) ? "hidden" : "contents"}>
                 {!workspaceReady ? (
                   <MainSurface body={null} composer={null} />
+                ) : boardOpen ? (
+                  <SessionBoard />
                 ) : activeThreadId ? (
                   <ConversationPage key={activeThreadId} threadId={activeThreadId} />
                 ) : (

@@ -34,7 +34,7 @@ export function DeleteChatDialog({ thread, onClose }: { thread: Thread | null; o
               <Button>{t`Cancel`}</Button>
             </DialogClose>
             <Button
-              variant="solid"
+              variant="soft"
               color="danger"
               disabled={remove.isPending}
               onClick={() => thread && remove.mutate(thread.id, { onSuccess: onClose })}

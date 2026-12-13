@@ -7,10 +7,13 @@ import { BackIcon, ForwardIcon, PanelToggleIcon } from "@/components/icons";
 import { useWorkspaceStore } from "../workspace/store";
 import { BrowserOverviewButton } from "../right-panel/browser/browser-overview-button";
 import { PanelControls } from "../right-panel/tabs/panel-controls";
+import { BOARD } from "../workspace/navigation";
+import { Button } from "@pi-desktop/ui/components/button";
 import { ConversationDetails } from "../conversation/conversation-details";
 import { ThreadTitle } from "./thread-title";
 
-const titlebarDivider = "has-[:is([data-app-shell-main-titlebar],[data-browser-overview-header])]:divider-hairline-block-end";
+const titlebarDivider =
+  "has-[:is([data-app-shell-main-titlebar],[data-browser-overview-header])]:divider-hairline-block-end";
 
 export function Titlebar({
   compact,
@@ -30,6 +33,8 @@ export function Titlebar({
   const { t } = useLingui();
   const threadId = useWorkspaceStore((state) => state.activeThreadId);
   const toggleSidebar = useWorkspaceStore((state) => state.toggleSidebar);
+  const boardOpen = useWorkspaceStore((state) => state.boardOpen);
+  const fromBoard = useWorkspaceStore((state) => state.backHistory.at(-1) === BOARD);
   const canGoBack = useWorkspaceStore((state) => state.backHistory.length > 0);
   const canGoForward = useWorkspaceStore((state) => state.forwardHistory.length > 0);
   const goBack = useWorkspaceStore((state) => state.goBack);
@@ -84,7 +89,18 @@ export function Titlebar({
           sidebarOpen && titlebarDivider,
         )}
       >
-        {!browserWorkspaceOpen && <ThreadTitle compact={compact} />}
+        {!browserWorkspaceOpen && fromBoard && threadId && (
+          <Button size="sm" className="no-drag ms-2 shrink-0" onClick={goBack}>
+            <BackIcon />
+            {t`Tasks`}
+          </Button>
+        )}
+        {!browserWorkspaceOpen &&
+          (boardOpen ? (
+            <span className="ps-4 text-sm font-medium">{t`Tasks`}</span>
+          ) : (
+            <ThreadTitle compact={compact} />
+          ))}
         {(!rightOpen || (!compact && !browserWorkspaceOpen && threadId)) && (
           <div
             className="no-drag ms-auto flex shrink-0 items-center gap-toolbar-action pe-2"
@@ -92,7 +108,7 @@ export function Titlebar({
           >
             {!browserWorkspaceOpen && threadId && <ConversationDetails key={threadId} threadId={threadId} />}
             {compact && <BrowserOverviewButton />}
-            {!rightOpen && <PanelControls showMaximize={false} />}
+            {!boardOpen && !rightOpen && <PanelControls showMaximize={false} />}
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { Button } from "@pi-desktop/ui/components/button";
+import { BoardButton } from "../session-board/board-button";
 import { NewChatIcon } from "@/components/icons";
 import { BrowserIcon } from "../right-panel/icons";
 import { useRightPanelStore } from "../right-panel/store";
@@ -22,6 +23,7 @@ export function SidebarActions() {
         <NewChatIcon className="shrink-0" aria-hidden="true" />
         {t`New chat`}
       </Button>
+      <BoardButton />
       <Button
         size="md"
         iconSize="sm"

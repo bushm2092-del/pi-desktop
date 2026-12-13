@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { Button } from "@pi-desktop/ui/components/button";
+import { BoardButton } from "../session-board/board-button";
 import { NewChatIcon } from "@/components/icons";
 import { SettingsButton } from "../settings/settings-button";
 import { useWorkspaceStore } from "../workspace/store";
@@ -17,6 +18,7 @@ export function MobileSidebarFooter() {
         <NewChatIcon className="size-5 shrink-0" aria-hidden="true" />
         {t`New chat`}
       </Button>
+      <BoardButton />
       <SettingsButton />
     </div>
   );
