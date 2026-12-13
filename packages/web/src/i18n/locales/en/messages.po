@@ -106,21 +106,29 @@ msgstr "{tokens} tokens before compaction"
 msgid "{toolCount, plural, one {# tool call} other {# tool calls}}"
 msgstr "{toolCount, plural, one {# tool call} other {# tool calls}}"
 
-#: src/features/composer/composer.tsx:221
+#: src/features/composer/composer.tsx:207
 msgid "A message can reference up to 20 files"
 msgstr "A message can reference up to 20 files"
 
-#: src/features/conversation/side-chat/use-side-chat.ts:44
+#: src/features/conversation/side-chat/use-side-chat.ts:46
 msgid "A message can reference up to eight conversation excerpts"
 msgstr "A message can reference up to eight conversation excerpts"
 
-#: src/i18n/error-message.ts:59
+#: src/i18n/error-message.ts:60
 msgid "A sign-in is already in progress for this provider"
 msgstr "A sign-in is already in progress for this provider"
 
-#: src/i18n/error-message.ts:24
+#: src/i18n/error-message.ts:25
 msgid "A skill with this name already exists"
 msgstr "A skill with this name already exists"
+
+#: src/features/session-board/review-fields.tsx:45
+msgid "Acceptance criteria"
+msgstr "Acceptance criteria"
+
+#: src/features/session-board/review-fields.tsx:46
+msgid "Acceptance criteria (optional)"
+msgstr "Acceptance criteria (optional)"
 
 #: src/features/settings/model-providers/provider-authentication.tsx:202
 msgid "Account"
@@ -220,6 +228,14 @@ msgstr "Add skill"
 msgid "Add tab"
 msgstr "Add tab"
 
+#: src/features/session-board/board-lane.tsx:70
+msgid "Add task"
+msgstr "Add task"
+
+#: src/features/session-board/board-lane.tsx:66
+msgid "Add task to {label}"
+msgstr "Add task to {label}"
+
 #: src/features/conversation/side-chat/conversation-actions.tsx:43
 #: src/features/conversation/side-chat/selection-actions.tsx:29
 msgid "Add to conversation"
@@ -228,6 +244,10 @@ msgstr "Add to conversation"
 #: src/features/settings/packages/package-actions.tsx:24
 msgid "Add to project"
 msgstr "Add to project"
+
+#: src/features/session-board/membership.tsx:18
+msgid "Add to tasks"
+msgstr "Add to tasks"
 
 #: src/features/composer/use-draft-images.ts:48
 msgid "Add up to 4 images with a combined size of 512 KB or less"
@@ -266,6 +286,14 @@ msgstr "Agent is working"
 msgid "Agent resources"
 msgstr "Agent resources"
 
+#: src/features/session-board/review-fields.tsx:12
+msgid "AI recommendation"
+msgstr "AI recommendation"
+
+#: src/features/session-board/review-dialog.tsx:32
+msgid "AI reviewing…"
+msgstr "AI reviewing…"
+
 #: src/features/settings/notification-settings.tsx:66
 #: src/features/threads/search-dialog.tsx:22
 msgid "All"
@@ -275,6 +303,7 @@ msgstr "All"
 msgid "All chats"
 msgstr "All chats"
 
+#: src/features/session-board/session-board.tsx:55
 #: src/features/settings/archived/archived-chats-panel.tsx:26
 #: src/features/threads/search-dialog.tsx:121
 msgid "All projects"
@@ -305,7 +334,7 @@ msgstr "Already used by “{0}”"
 msgid "An extension requires the Pi terminal editor for its custom input features."
 msgstr "An extension requires the Pi terminal editor for its custom input features."
 
-#: src/i18n/error-message.ts:32
+#: src/i18n/error-message.ts:33
 msgid "An MCP server with this name already exists"
 msgstr "An MCP server with this name already exists"
 
@@ -321,11 +350,11 @@ msgstr "Annotation note"
 msgid "Annotations could not be saved on this device."
 msgstr "Annotations could not be saved on this device."
 
-#: src/i18n/error-message.ts:29
+#: src/i18n/error-message.ts:30
 msgid "Another package operation is in progress."
 msgstr "Another package operation is in progress."
 
-#: src/i18n/error-message.ts:96
+#: src/i18n/error-message.ts:97
 msgid "Another relay connection attempt is already in progress"
 msgstr "Another relay connection attempt is already in progress"
 
@@ -378,8 +407,20 @@ msgstr "Appearance"
 msgid "Application Default Credentials"
 msgstr "Application Default Credentials"
 
+#: src/features/session-board/review-dialog.tsx:18
+msgid "Approval required"
+msgstr "Approval required"
+
+#: src/features/session-board/review-dialog.tsx:155
+msgid "Approve"
+msgstr "Approve"
+
+#: src/features/session-board/review-dialog.tsx:33
+msgid "Approved"
+msgstr "Approved"
+
 #: src/features/sidebar/thread-quick-actions.tsx:19
-#: src/features/threads/thread-actions-menu.tsx:145
+#: src/features/threads/thread-actions-menu.tsx:150
 msgid "Archive"
 msgstr "Archive"
 
@@ -414,13 +455,13 @@ msgstr "Archived conversations"
 msgid "Arguments"
 msgstr "Arguments"
 
-#: src/features/composer/composer.tsx:92
+#: src/features/composer/composer.tsx:90
 msgid "Ask anything"
 msgstr "Ask anything"
 
 #: src/features/conversation/side-chat/conversation-actions.tsx:47
 #: src/features/conversation/side-chat/selection-actions.tsx:31
-#: src/features/conversation/use-conversation-content.tsx:71
+#: src/features/conversation/use-conversation-content.tsx:84
 msgid "Ask in side chat"
 msgstr "Ask in side chat"
 
@@ -446,9 +487,21 @@ msgstr "Authentication required"
 msgid "Automatic"
 msgstr "Automatic"
 
+#: src/features/session-board/review-fields.tsx:13
+msgid "Automatic AI review"
+msgstr "Automatic AI review"
+
+#: src/features/session-board/review-dialog.tsx:40
+msgid "Automatic fixes stopped"
+msgstr "Automatic fixes stopped"
+
 #: src/features/settings/integrations/skill-settings.tsx:232
 msgid "Automatic model invocation"
 msgstr "Automatic model invocation"
+
+#: src/features/session-board/review-dialog.tsx:37
+msgid "Awaiting human review"
+msgstr "Awaiting human review"
 
 #: src/features/settings/model-providers/auth-text.ts:34
 msgid "AWS credentials or bearer token"
@@ -461,7 +514,7 @@ msgstr "AWS profile"
 #: src/features/projects/browse-project-folders.tsx:122
 #: src/features/right-panel/browser/browser-toolbar.tsx:44
 #: src/features/settings/model-providers/add-provider-form.tsx:91
-#: src/features/shell/titlebar.tsx:69
+#: src/features/shell/titlebar.tsx:74
 msgid "Back"
 msgstr "Back"
 
@@ -501,9 +554,9 @@ msgstr "Browse folders on the selected device"
 #: src/features/right-panel/browser/browser-overview-button.tsx:13
 #: src/features/right-panel/browser/browser-tab.tsx:118
 #: src/features/right-panel/browser/browser-tab.tsx:172
-#: src/features/right-panel/new-tab/launcher.tsx:36
+#: src/features/right-panel/new-tab/launcher.tsx:38
 #: src/features/right-panel/tabs/tab-item.tsx:59
-#: src/features/sidebar/sidebar-actions.tsx:35
+#: src/features/sidebar/sidebar-actions.tsx:37
 msgid "Browser"
 msgstr "Browser"
 
@@ -604,21 +657,31 @@ msgstr "Changed files"
 
 #: src/features/right-panel/changes/changes-panel.tsx:75
 #: src/features/right-panel/file-editor/file-toolbar.tsx:86
-#: src/features/right-panel/new-tab/launcher.tsx:47
+#: src/features/right-panel/new-tab/launcher.tsx:42
 #: src/features/right-panel/tabs/tab-item.tsx:59
 msgid "Changes"
 msgstr "Changes"
+
+#: src/features/session-board/review-dialog.tsx:17
+msgid "Changes needed"
+msgstr "Changes needed"
 
 #: src/features/settings/plugin-settings.tsx:48
 msgid "Changes take effect the next time the agent starts a run."
 msgstr "Changes take effect the next time the agent starts a run."
 
-#: src/features/conversation/side-chat/use-side-chat.ts:33
+#: src/features/session-board/review-dialog.tsx:119
+#: src/features/session-board/review-dialog.tsx:120
+msgid "Changes to make"
+msgstr "Changes to make"
+
+#: src/features/conversation/side-chat/use-side-chat.ts:39
+#: src/features/conversation/use-conversation-content.tsx:47
 msgid "Chat"
 msgstr "Chat"
 
 #. placeholder {0}: thread.title
-#: src/features/threads/thread-actions-menu.tsx:38
+#: src/features/threads/thread-actions-menu.tsx:41
 msgid "Chat actions: {0}"
 msgstr "Chat actions: {0}"
 
@@ -630,13 +693,13 @@ msgstr "Chat activity"
 msgid "Chat information"
 msgstr "Chat information"
 
-#: src/features/shell/app-shell.tsx:129
-#: src/features/shell/titlebar.tsx:67
+#: src/features/shell/app-shell.tsx:131
+#: src/features/shell/titlebar.tsx:72
 #: src/features/sidebar/sidebar-panel.tsx:115
 msgid "Chat navigation"
 msgstr "Chat navigation"
 
-#: src/i18n/error-message.ts:13
+#: src/i18n/error-message.ts:14
 msgid "Chat not found"
 msgstr "Chat not found"
 
@@ -712,7 +775,7 @@ msgid "Choose a project"
 msgstr "Choose a project"
 
 #: src/features/composer/commands/use-composer-commands.ts:52
-#: src/i18n/error-message.ts:72
+#: src/i18n/error-message.ts:73
 msgid "Choose a project first"
 msgstr "Choose a project first"
 
@@ -725,11 +788,11 @@ msgid "Choose a project to reference files"
 msgstr "Choose a project to reference files"
 
 #: src/features/composer/commands/use-composer-commands.ts:127
-#: src/i18n/error-message.ts:64
+#: src/i18n/error-message.ts:65
 msgid "Choose a reasoning level supported by the selected model"
 msgstr "Choose a reasoning level supported by the selected model"
 
-#: src/i18n/error-message.ts:36
+#: src/i18n/error-message.ts:37
 msgid "Choose a regular file or folder in the project"
 msgstr "Choose a regular file or folder in the project"
 
@@ -797,6 +860,8 @@ msgstr "Clicking an element"
 #: src/features/remote/pair-phone-dialog.tsx:151
 #: src/features/remote/paired-devices-dialog.tsx:131
 #: src/features/remote/relay-setup-form.tsx:89
+#: src/features/session-board/new-task-dialog.tsx:51
+#: src/features/session-board/review-dialog.tsx:72
 #: src/features/settings/integrations/skill-settings.tsx:241
 msgid "Close"
 msgstr "Close"
@@ -841,7 +906,7 @@ msgstr ""
 msgid "Collapse all projects"
 msgstr "Collapse all projects"
 
-#: src/features/sidebar/thread-rows.tsx:62
+#: src/features/sidebar/thread-rows.tsx:63
 msgid "Collapse side chats"
 msgstr "Collapse side chats"
 
@@ -881,7 +946,7 @@ msgstr "Compact"
 msgid "Compact the current context"
 msgstr "Compact the current context"
 
-#: src/features/composer/composer.tsx:341
+#: src/features/composer/composer.tsx:317
 #: src/features/conversation/run-lifecycle-status.tsx:31
 msgid "Compacting context…"
 msgstr "Compacting context…"
@@ -1013,13 +1078,9 @@ msgstr "Context window"
 msgid "Continue"
 msgstr "Continue"
 
-#: src/features/conversation/use-conversation-content.tsx:71
+#: src/features/conversation/use-conversation-content.tsx:84
 msgid "Continue the conversation"
 msgstr "Continue the conversation"
-
-#: src/features/conversation/side-chat/quote-references.tsx:16
-msgid "Conversation references"
-msgstr "Conversation references"
 
 #: ../ui/src/components/turn-navigator/turn-navigator.tsx:119
 msgid "Conversation turns"
@@ -1033,7 +1094,7 @@ msgstr "Conversation turns"
 msgid "Copied"
 msgstr "Copied"
 
-#: src/features/composer/composer.tsx:341
+#: src/features/composer/composer.tsx:317
 msgid "Copied to clipboard"
 msgstr "Copied to clipboard"
 
@@ -1092,15 +1153,15 @@ msgstr "Could not change browser control"
 msgid "Could not check Radius. Check your connection and try again."
 msgstr "Could not check Radius. Check your connection and try again."
 
-#: src/i18n/error-message.ts:69
+#: src/i18n/error-message.ts:70
 msgid "Could not compact this chat"
 msgstr "Could not compact this chat"
 
-#: src/i18n/error-message.ts:99
+#: src/i18n/error-message.ts:100
 msgid "Could not complete the local file operation"
 msgstr "Could not complete the local file operation"
 
-#: src/i18n/error-message.ts:97
+#: src/i18n/error-message.ts:98
 msgid "Could not connect to the WebSocket relay"
 msgstr "Could not connect to the WebSocket relay"
 
@@ -1112,7 +1173,7 @@ msgstr "Could not connect. Check Pi's MCP configuration and the server status, t
 msgid "Could not copy the device code."
 msgstr "Could not copy the device code."
 
-#: src/i18n/error-message.ts:14
+#: src/i18n/error-message.ts:15
 msgid "Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config."
 msgstr "Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config."
 
@@ -1120,11 +1181,11 @@ msgstr "Could not create the chat working directory. Check conversationWorkspace
 msgid "Could not fetch models."
 msgstr "Could not fetch models."
 
-#: src/i18n/error-message.ts:56
+#: src/i18n/error-message.ts:57
 msgid "Could not fetch models. Check the API address and protocol, or add models manually."
 msgstr "Could not fetch models. Check the API address and protocol, or add models manually."
 
-#: src/i18n/error-message.ts:16
+#: src/i18n/error-message.ts:17
 msgid "Could not find the user message for this turn"
 msgstr "Could not find the user message for this turn"
 
@@ -1132,7 +1193,7 @@ msgstr "Could not find the user message for this turn"
 msgid "Could not generate a reply. Try again."
 msgstr "Could not generate a reply. Try again."
 
-#: src/i18n/error-message.ts:82
+#: src/i18n/error-message.ts:83
 msgid "Could not initialize the backend"
 msgstr "Could not initialize the backend"
 
@@ -1140,7 +1201,7 @@ msgstr "Could not initialize the backend"
 msgid "Could not load browser space sources"
 msgstr "Could not load browser space sources"
 
-#: src/i18n/error-message.ts:27
+#: src/i18n/error-message.ts:28
 msgid "Could not load package data. Check your connection and retry."
 msgstr "Could not load package data. Check your connection and retry."
 
@@ -1168,11 +1229,11 @@ msgstr "Could not open the sign-in page."
 msgid "Could not open this presentation."
 msgstr "Could not open this presentation."
 
-#: src/i18n/error-message.ts:104
+#: src/i18n/error-message.ts:105
 msgid "Could not parse the request"
 msgstr "Could not parse the request"
 
-#: src/i18n/error-message.ts:18
+#: src/i18n/error-message.ts:19
 msgid "Could not reach this address"
 msgstr "Could not reach this address"
 
@@ -1180,7 +1241,7 @@ msgstr "Could not reach this address"
 msgid "Could not read the selected images"
 msgstr "Could not read the selected images"
 
-#: src/i18n/error-message.ts:37
+#: src/i18n/error-message.ts:38
 msgid "Could not read this directory"
 msgstr "Could not read this directory"
 
@@ -1194,7 +1255,7 @@ msgstr "Could not reconnect: {0}"
 msgid "Could not reload skills: {0}"
 msgstr "Could not reload skills: {0}"
 
-#: src/i18n/error-message.ts:61
+#: src/i18n/error-message.ts:62
 msgid "Could not remove the credential from Pi"
 msgstr "Could not remove the credential from Pi"
 
@@ -1206,19 +1267,19 @@ msgstr "Could not remove the stored credential."
 msgid "Could not request notification permission"
 msgstr "Could not request notification permission"
 
-#: src/i18n/error-message.ts:65
+#: src/i18n/error-message.ts:66
 msgid "Could not save Pi's default model or reasoning effort"
 msgstr "Could not save Pi's default model or reasoning effort"
 
-#: src/i18n/error-message.ts:33
+#: src/i18n/error-message.ts:34
 msgid "Could not save Pi's MCP configuration"
 msgstr "Could not save Pi's MCP configuration"
 
-#: src/i18n/error-message.ts:53
+#: src/i18n/error-message.ts:54
 msgid "Could not save Pi's models.json"
 msgstr "Could not save Pi's models.json"
 
-#: src/i18n/error-message.ts:62
+#: src/i18n/error-message.ts:63
 msgid "Could not save the API key in Pi"
 msgstr "Could not save the API key in Pi"
 
@@ -1230,11 +1291,11 @@ msgstr "Could not save the power setting."
 msgid "Could not save the provider."
 msgstr "Could not save the provider."
 
-#: src/i18n/error-message.ts:25
+#: src/i18n/error-message.ts:26
 msgid "Could not save the skill"
 msgstr "Could not save the skill"
 
-#: src/i18n/error-message.ts:44
+#: src/i18n/error-message.ts:45
 msgid "Could not save this file"
 msgstr "Could not save this file"
 
@@ -1242,7 +1303,7 @@ msgstr "Could not save this file"
 msgid "Could not share the presentation."
 msgstr "Could not share the presentation."
 
-#: src/i18n/error-message.ts:20
+#: src/i18n/error-message.ts:21
 msgid "Could not start the terminal"
 msgstr "Could not start the terminal"
 
@@ -1257,6 +1318,10 @@ msgstr "Create a project for a folder on the selected device"
 #: src/features/settings/integrations/add-integration-dialog.tsx:113
 msgid "Create a skill from a description and Markdown instructions."
 msgstr "Create a skill from a description and Markdown instructions."
+
+#: src/features/session-board/session-board.tsx:78
+msgid "Create a task or add an existing chat from its menu."
+msgstr "Create a task or add an existing chat from its menu."
 
 #: src/features/projects/project-select-menu.tsx:50
 msgid "Create new project…"
@@ -1321,6 +1386,7 @@ msgstr "Delete annotation"
 msgid "Delete archived chat: {0}"
 msgstr "Delete archived chat: {0}"
 
+#: src/features/session-board/task-card.tsx:126
 #: src/features/settings/archived/delete-chat-dialog.tsx:23
 msgid "Delete chat"
 msgstr "Delete chat"
@@ -1329,6 +1395,10 @@ msgstr "Delete chat"
 #: src/features/settings/model-providers/remove-provider-dialog.tsx:51
 msgid "Delete provider"
 msgstr "Delete provider"
+
+#: src/features/session-board/new-task-dialog.tsx:75
+msgid "Describe the task…"
+msgstr "Describe the task…"
 
 #: src/features/settings/integrations/add-integration-dialog.tsx:158
 msgid "Description"
@@ -1407,6 +1477,10 @@ msgstr "Display name"
 msgid "Do not trust"
 msgstr "Do not trust"
 
+#: src/features/session-board/columns.ts:12
+msgid "Done"
+msgstr "Done"
+
 #: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:80
 msgid "Download"
 msgstr "Download"
@@ -1472,7 +1546,7 @@ msgstr "Edit shortcut: {0}"
 msgid "Edit the display name of this paired host."
 msgstr "Edit the display name of this paired host."
 
-#: src/i18n/error-message.ts:55
+#: src/i18n/error-message.ts:56
 msgid "Edit this provider in Pi"
 msgstr "Edit this provider in Pi"
 
@@ -1555,7 +1629,7 @@ msgstr "Enter a URL"
 msgid "Enter a valid name, description, and instructions for the skill."
 msgstr "Enter a valid name, description, and instructions for the skill."
 
-#: src/i18n/error-message.ts:90
+#: src/i18n/error-message.ts:91
 msgid "Enter a valid pairing code"
 msgstr "Enter a valid pairing code"
 
@@ -1563,7 +1637,7 @@ msgstr "Enter a valid pairing code"
 msgid "Enter a valid URL or select a project to search files."
 msgstr "Enter a valid URL or select a project to search files."
 
-#: src/i18n/error-message.ts:91
+#: src/i18n/error-message.ts:92
 msgid "Enter a WebSocket relay URL without credentials or query parameters"
 msgstr "Enter a WebSocket relay URL without credentials or query parameters"
 
@@ -1571,7 +1645,7 @@ msgstr "Enter a WebSocket relay URL without credentials or query parameters"
 msgid "Enter Amazon Bedrock bearer token"
 msgstr "Enter Amazon Bedrock bearer token"
 
-#: src/i18n/error-message.ts:49
+#: src/i18n/error-message.ts:50
 msgid "Enter an absolute path to a local folder"
 msgstr "Enter an absolute path to a local folder"
 
@@ -1634,7 +1708,7 @@ msgstr "Enter the relay URL and the one-time pairing code."
 msgid "Enter this device code on the provider’s sign-in page."
 msgstr "Enter this device code on the provider’s sign-in page."
 
-#: src/features/composer/composer.tsx:264
+#: src/features/composer/composer.tsx:250
 msgid "Enter to steer · Alt+Enter to queue a follow-up"
 msgstr "Enter to steer · Alt+Enter to queue a follow-up"
 
@@ -1671,7 +1745,7 @@ msgstr "Expand all projects"
 msgid "Expand or collapse the sidebar"
 msgstr "Expand or collapse the sidebar"
 
-#: src/features/sidebar/thread-rows.tsx:62
+#: src/features/sidebar/thread-rows.tsx:63
 msgid "Expand side chats"
 msgstr "Expand side chats"
 
@@ -1746,7 +1820,7 @@ msgid "File view"
 msgstr "File view"
 
 #: src/features/right-panel/new-tab/launcher-search.tsx:112
-#: src/features/right-panel/new-tab/launcher.tsx:44
+#: src/features/right-panel/new-tab/launcher.tsx:39
 #: src/features/right-panel/tabs/tab-item.tsx:59
 msgid "Files"
 msgstr "Files"
@@ -1754,6 +1828,10 @@ msgstr "Files"
 #: src/features/right-panel/browser/operation-labels.ts:18
 msgid "Filling a form"
 msgstr "Filling a form"
+
+#: src/features/session-board/session-board.tsx:51
+msgid "Filter by project"
+msgstr "Filter by project"
 
 #: src/features/right-panel/changes/changes-panel.tsx:176
 #: src/features/right-panel/changes/changes-panel.tsx:177
@@ -1794,7 +1872,7 @@ msgid "For local servers that accept any key, enter a placeholder to make the mo
 msgstr "For local servers that accept any key, enter a placeholder to make the model available in Pi."
 
 #: src/features/right-panel/browser/browser-toolbar.tsx:52
-#: src/features/shell/titlebar.tsx:72
+#: src/features/shell/titlebar.tsx:77
 msgid "Forward"
 msgstr "Forward"
 
@@ -1819,8 +1897,9 @@ msgstr "General"
 msgid "Generate QR code"
 msgstr "Generate QR code"
 
+#: src/features/session-board/task-card.tsx:84
 #: src/features/sidebar/activity/activity-thread-row.tsx:17
-#: src/features/sidebar/thread-item.tsx:45
+#: src/features/sidebar/thread-item.tsx:46
 msgid "Generating"
 msgstr "Generating"
 
@@ -1828,7 +1907,7 @@ msgstr "Generating"
 msgid "Generating…"
 msgstr "Generating…"
 
-#: src/i18n/error-message.ts:67
+#: src/i18n/error-message.ts:68
 msgid "Generation ended. Send the message again."
 msgstr "Generation ended. Send the message again."
 
@@ -1873,8 +1952,12 @@ msgstr "Hide API key"
 msgid "Hide hidden files"
 msgstr "Hide hidden files"
 
-#: src/features/shell/app-shell.tsx:121
-#: src/features/shell/titlebar.tsx:57
+#: src/features/conversation/side-chat/side-chat-header.tsx:21
+msgid "Hide inherited context"
+msgstr "Hide inherited context"
+
+#: src/features/shell/app-shell.tsx:123
+#: src/features/shell/titlebar.tsx:62
 #: src/features/sidebar/sidebar-header.tsx:35
 msgid "Hide sidebar"
 msgstr "Hide sidebar"
@@ -1886,6 +1969,10 @@ msgstr "Hide tabs"
 #: src/features/composer/models.ts:12
 msgid "High"
 msgstr "High"
+
+#: src/features/conversation/side-chat/side-chat-header.tsx:18
+msgid "History from {source}"
+msgstr "History from {source}"
 
 #: src/features/remote/remote-host-dialog.tsx:106
 msgid "Host name"
@@ -1903,6 +1990,10 @@ msgstr "Hovering over an element"
 msgid "HTTP headers (optional)"
 msgstr "HTTP headers (optional)"
 
+#: src/features/session-board/review-fields.tsx:11
+msgid "Human review"
+msgstr "Human review"
+
 #: src/features/conversation/session-tree/branch-options.tsx:107
 #: src/features/settings/model-providers/provider-model-row.tsx:35
 msgid "Image"
@@ -1912,9 +2003,17 @@ msgstr "Image"
 msgid "Image attachments"
 msgstr "Image attachments"
 
+#: src/features/session-board/columns.ts:10
+msgid "In progress"
+msgstr "In progress"
+
 #: src/features/sidebar/activity/activity-options.tsx:63
 msgid "Include pinned chats"
 msgstr "Include pinned chats"
+
+#: src/features/session-board/review-dialog.tsx:19
+msgid "Input needed"
+msgstr "Input needed"
 
 #: src/features/conversation/tool-input-preview.tsx:15
 msgid "Input preview was truncated"
@@ -1946,6 +2045,10 @@ msgstr "Installed"
 msgid "Instructions (Markdown)"
 msgstr "Instructions (Markdown)"
 
+#: src/features/session-board/review-dialog.tsx:20
+msgid "Insufficient evidence"
+msgstr "Insufficient evidence"
+
 #: src/features/settings/integrations/integrations-panel.tsx:46
 msgid "Integration type"
 msgstr "Integration type"
@@ -1954,7 +2057,7 @@ msgstr "Integration type"
 msgid "Integrations"
 msgstr "Integrations"
 
-#: src/i18n/error-message.ts:108
+#: src/i18n/error-message.ts:109
 msgid "Internal server error"
 msgstr "Internal server error"
 
@@ -1963,11 +2066,11 @@ msgstr "Internal server error"
 msgid "Interrupted"
 msgstr "Interrupted"
 
-#: src/i18n/error-message.ts:105
+#: src/i18n/error-message.ts:106
 msgid "Invalid request"
 msgstr "Invalid request"
 
-#: src/i18n/error-message.ts:107
+#: src/i18n/error-message.ts:108
 msgid "Invalid request parameters"
 msgstr "Invalid request parameters"
 
@@ -2105,6 +2208,7 @@ msgstr "Loading providers…"
 #: src/features/right-panel/files/file-tree.tsx:105
 #: src/features/right-panel/files/files-panel.tsx:157
 #: src/features/right-panel/files/files-panel.tsx:175
+#: src/features/session-board/session-board.tsx:33
 #: src/features/settings/model-providers/radius-search.tsx:34
 msgid "Loading…"
 msgstr "Loading…"
@@ -2112,6 +2216,14 @@ msgstr "Loading…"
 #: src/features/composer/models.ts:10
 msgid "Low"
 msgstr "Low"
+
+#: src/features/session-board/review-fields.tsx:55
+msgid "Low-risk tasks can be approved or sent back for up to three fixes automatically."
+msgstr "Low-risk tasks can be approved or sent back for up to three fixes automatically."
+
+#: src/features/session-board/review-dialog.tsx:34
+msgid "Making changes"
+msgstr "Making changes"
 
 #: src/features/composer/commands/catalog.ts:67
 msgid "Manage MCP servers"
@@ -2141,6 +2253,10 @@ msgstr "Manage remote connections"
 msgid "Manual /skill invocation only"
 msgstr "Manual /skill invocation only"
 
+#: src/features/session-board/review-fields.tsx:10
+msgid "Manual status"
+msgstr "Manual status"
+
 #: src/features/settings/model-providers/reasoning-level-editor.tsx:43
 msgid "Map Pi’s levels to the values your API expects. Blank values use Pi’s default."
 msgstr "Map Pi’s levels to the values your API expects. Blank values use Pi’s default."
@@ -2161,7 +2277,7 @@ msgstr "Maximize panel"
 msgid "Maximum"
 msgstr "Maximum"
 
-#: src/i18n/error-message.ts:31
+#: src/i18n/error-message.ts:32
 msgid "MCP server configuration not found"
 msgstr "MCP server configuration not found"
 
@@ -2172,6 +2288,10 @@ msgstr "MCP server URL"
 #: src/features/composer/models.ts:11
 msgid "Medium"
 msgstr "Medium"
+
+#: src/features/session-board/review-dialog.tsx:16
+msgid "Meets requirements"
+msgstr "Meets requirements"
 
 #: src/features/conversation/user-message-editor.tsx:49
 msgid "Message"
@@ -2222,6 +2342,7 @@ msgstr "Models and providers"
 #: ../ui/src/components/powerpoint-preview/presentation-toolbar.tsx:94
 #: src/features/conversation/message-command-menu.tsx:41
 #: src/features/right-panel/browser/browser-menu.tsx:23
+#: src/features/right-panel/new-tab/launcher-options.tsx:42
 msgid "More actions"
 msgstr "More actions"
 
@@ -2246,7 +2367,7 @@ msgstr "Move chat"
 msgid "Move this chat to a different project in the sidebar. Its working directory stays the same."
 msgstr "Move this chat to a different project in the sidebar. Its working directory stays the same."
 
-#: src/features/threads/thread-actions-menu.tsx:72
+#: src/features/threads/thread-actions-menu.tsx:75
 msgid "Move to project"
 msgstr "Move to project"
 
@@ -2266,14 +2387,18 @@ msgstr "Navigating"
 msgid "Navigation"
 msgstr "Navigation"
 
+#: src/features/session-board/columns.ts:11
+msgid "Needs review"
+msgstr "Needs review"
+
 #: src/features/right-panel/browser/spaces/live-spaces.tsx:57
 msgid "New browser tab"
 msgstr "New browser tab"
 
 #: src/features/shortcuts/registry.ts:16
-#: src/features/sidebar/mobile-sidebar-footer.tsx:18
+#: src/features/sidebar/mobile-sidebar-footer.tsx:19
 #: src/features/sidebar/section-actions.tsx:70
-#: src/features/sidebar/sidebar-actions.tsx:23
+#: src/features/sidebar/sidebar-actions.tsx:24
 #: src/features/threads/search-dialog.tsx:41
 msgid "New chat"
 msgstr "New chat"
@@ -2286,6 +2411,11 @@ msgstr "New side chat"
 #: src/features/right-panel/tabs/tab-item.tsx:68
 msgid "New tab"
 msgstr "New tab"
+
+#: src/features/session-board/new-task-dialog.tsx:50
+#: src/features/session-board/session-board.tsx:71
+msgid "New task"
+msgstr "New task"
 
 #: src/features/extensions/text.ts:6
 msgid "No"
@@ -2380,6 +2510,10 @@ msgstr "No matching shortcuts"
 msgid "No matching skills"
 msgstr "No matching skills"
 
+#: src/features/session-board/session-board.tsx:77
+msgid "No matching tasks"
+msgstr "No matching tasks"
+
 #: src/features/right-panel/files/files-panel.tsx:193
 msgid "No matching workspace files"
 msgstr "No matching workspace files"
@@ -2392,7 +2526,7 @@ msgstr "No MCP servers are configured. Add a server to get started."
 msgid "No models are available in this workspace."
 msgstr "No models are available in this workspace."
 
-#: src/i18n/error-message.ts:74
+#: src/i18n/error-message.ts:75
 msgid "No models are available. Configure a model and credentials in Pi."
 msgstr "No models are available. Configure a model and credentials in Pi."
 
@@ -2495,6 +2629,10 @@ msgstr "Off"
 msgid "Offline"
 msgstr "Offline"
 
+#: src/features/session-board/columns.ts:13
+msgid "On hold"
+msgstr "On hold"
+
 #: src/features/settings/integrations/mcp-connection-fields.tsx:76
 msgid "One argument per line"
 msgstr "One argument per line"
@@ -2511,16 +2649,16 @@ msgstr "One-time phone pairing QR code"
 msgid "Only complete text files can be copied."
 msgstr "Only complete text files can be copied."
 
-#: src/i18n/error-message.ts:34
+#: src/i18n/error-message.ts:35
 msgid "Only files inside the project can be opened"
 msgstr "Only files inside the project can be opened"
 
-#: src/i18n/error-message.ts:39
+#: src/i18n/error-message.ts:40
 msgid "Only regular files can be previewed"
 msgstr "Only regular files can be previewed"
 
 #: ../ui/src/components/website-preview-card/website-preview-card.tsx:17
-#: src/features/right-panel/new-tab/launcher.tsx:29
+#: src/features/right-panel/new-tab/launcher.tsx:54
 msgid "Open"
 msgstr "Open"
 
@@ -2541,7 +2679,7 @@ msgid "Open file"
 msgstr "Open file"
 
 #: src/features/projects/project-actions-menu.tsx:72
-#: src/features/threads/thread-actions-menu.tsx:80
+#: src/features/threads/thread-actions-menu.tsx:83
 msgid "Open file sidebar"
 msgstr "Open file sidebar"
 
@@ -2570,7 +2708,7 @@ msgstr "Open in external browser"
 msgid "Open Pi Mobile on your phone and scan the pairing QR code to connect to this computer."
 msgstr "Open Pi Mobile on your phone and scan the pairing QR code to connect to this computer."
 
-#: src/features/right-panel/new-tab/launcher-tab.tsx:129
+#: src/features/right-panel/new-tab/launcher-tab.tsx:140
 msgid "Open project file"
 msgstr "Open project file"
 
@@ -2670,7 +2808,7 @@ msgstr "Pi catalog · npm data unavailable"
 msgid "Pi catalog and npm · monthly downloads by source"
 msgstr "Pi catalog and npm · monthly downloads by source"
 
-#: src/i18n/error-message.ts:28
+#: src/i18n/error-message.ts:29
 msgid "Pi could not change this package. Check npm access and the package configuration."
 msgstr "Pi could not change this package. Check npm access and the package configuration."
 
@@ -2710,11 +2848,11 @@ msgstr "Pi terminal editor is active. Desktop mentions are unavailable."
 msgid "Pi uses the credential stored in auth.json before this API key."
 msgstr "Pi uses the credential stored in auth.json before this API key."
 
-#: src/i18n/error-message.ts:52
+#: src/i18n/error-message.ts:53
 msgid "Pi's models.json changed. Reopen the provider settings and try again."
 msgstr "Pi's models.json changed. Reopen the provider settings and try again."
 
-#: src/i18n/error-message.ts:51
+#: src/i18n/error-message.ts:52
 msgid "Pi's models.json could not be loaded or edited. Check the file in Pi."
 msgstr "Pi's models.json could not be loaded or edited. Check the file in Pi."
 
@@ -2725,9 +2863,13 @@ msgstr "Pi’s models.json needs attention before custom providers can be edited
 #: src/features/projects/project-actions-menu.tsx:43
 #: src/features/sidebar/sidebar-panel.tsx:154
 #: src/features/sidebar/thread-quick-actions.tsx:18
-#: src/features/threads/thread-actions-menu.tsx:135
+#: src/features/threads/thread-actions-menu.tsx:140
 msgid "Pin"
 msgstr "Pin"
+
+#: src/features/right-panel/new-tab/launcher-options.tsx:55
+msgid "Pin {label}"
+msgstr "Pin {label}"
 
 #: src/features/settings/packages/marketplace.tsx:80
 msgid "Pinned"
@@ -2793,6 +2935,7 @@ msgid "Priorities"
 msgstr "Priorities"
 
 #: src/features/projects/project-select-menu.tsx:33
+#: src/features/session-board/new-task-dialog.tsx:55
 #: src/features/settings/archived/archived-chats-panel.tsx:50
 #: src/features/settings/integrations/mcp-settings.tsx:155
 #: src/features/settings/integrations/mcp-settings.tsx:220
@@ -2807,7 +2950,7 @@ msgstr "Project"
 msgid "Project actions for {label}"
 msgstr "Project actions for {label}"
 
-#: src/i18n/error-message.ts:26
+#: src/i18n/error-message.ts:27
 msgid "Project context is missing"
 msgstr "Project context is missing"
 
@@ -2821,7 +2964,7 @@ msgstr "Project device"
 msgid "Project name"
 msgstr "Project name"
 
-#: src/i18n/error-message.ts:47
+#: src/i18n/error-message.ts:48
 msgid "Project not found"
 msgstr "Project not found"
 
@@ -3007,6 +3150,10 @@ msgstr "Remove device"
 msgid "Remove device {name} ({id})"
 msgstr "Remove device {name} ({id})"
 
+#: src/features/session-board/membership.tsx:18
+msgid "Remove from tasks"
+msgstr "Remove from tasks"
+
 #. placeholder {0}: image.name
 #: src/features/composer/composer-attachments.tsx:36
 msgid "Remove image: {0}"
@@ -3041,7 +3188,7 @@ msgstr "Remove turn bookmark"
 msgid "Removing…"
 msgstr "Removing…"
 
-#: src/features/threads/thread-actions-menu.tsx:64
+#: src/features/threads/thread-actions-menu.tsx:67
 msgid "Rename"
 msgstr "Rename"
 
@@ -3066,7 +3213,15 @@ msgstr "Reply complete"
 msgid "Repository"
 msgstr "Repository"
 
-#: src/features/shell/app-shell.tsx:151
+#: src/features/session-board/review-dialog.tsx:150
+msgid "Request changes"
+msgstr "Request changes"
+
+#: src/features/right-panel/new-tab/launcher-options.tsx:68
+msgid "Reset to defaults"
+msgstr "Reset to defaults"
+
+#: src/features/shell/app-shell.tsx:153
 msgid "Resize sidebar"
 msgstr "Resize sidebar"
 
@@ -3141,10 +3296,34 @@ msgstr "Retrying summary ({0}/{1})…"
 msgid "Return to Agent"
 msgstr "Return to Agent"
 
+#: src/features/session-board/review-dialog.tsx:81
+msgid "Review failed. Check the model and task, then retry."
+msgstr "Review failed. Check the model and task, then retry."
+
+#: src/features/session-board/review-dialog.tsx:39
+msgid "Review interrupted"
+msgstr "Review interrupted"
+
+#: src/features/session-board/review-fields.tsx:33
+msgid "Review mode"
+msgstr "Review mode"
+
+#: src/features/session-board/review-fields.tsx:70
+msgid "Review model"
+msgstr "Review model"
+
+#: src/features/session-board/review-dialog.tsx:78
+msgid "Review timed out. Try again or check the task manually."
+msgstr "Review timed out. Try again or check the task manually."
+
 #. placeholder {0}: host?.name ?? t`This computer`
 #: src/features/remote/remote-location-menu.tsx:29
 msgid "Run location: {0}"
 msgstr "Run location: {0}"
+
+#: src/features/session-board/review-dialog.tsx:142
+msgid "Run review"
+msgstr "Run review"
 
 #: src/features/conversation/activity-summary.ts:7
 msgid "Running a command"
@@ -3158,10 +3337,15 @@ msgstr "Running a script"
 msgid "Running a script on the page"
 msgstr "Running a script on the page"
 
+#: src/features/session-board/review-fields.tsx:73
+msgid "Same as task model"
+msgstr "Same as task model"
+
 #: src/features/extensions/text.ts:11
 #: src/features/projects/edit-project-dialog.tsx:84
 #: src/features/remote/remote-host-dialog.tsx:164
 #: src/features/right-panel/file-editor/file-toolbar.tsx:101
+#: src/features/session-board/review-dialog.tsx:130
 #: src/features/settings/model-providers/builtin-provider-editor.tsx:172
 #: src/features/settings/model-providers/custom-provider-form.tsx:256
 #: src/features/threads/rename-thread-dialog.tsx:30
@@ -3278,6 +3462,11 @@ msgstr "Search shortcuts"
 msgid "Search skills"
 msgstr "Search skills"
 
+#: src/features/session-board/session-board.tsx:64
+#: src/features/session-board/session-board.tsx:65
+msgid "Search tasks"
+msgstr "Search tasks"
+
 #: src/features/right-panel/files/files-panel.tsx:137
 #: src/features/right-panel/files/files-panel.tsx:138
 #: src/features/right-panel/files/files-toolbar.tsx:41
@@ -3311,7 +3500,7 @@ msgstr "Select {provider} authentication method:"
 msgid "Select {provider} login method:"
 msgstr "Select {provider} login method:"
 
-#: src/features/right-panel/new-tab/launcher.tsx:51
+#: src/features/right-panel/new-tab/launcher.tsx:73
 msgid "Select a project to browse files."
 msgstr "Select a project to browse files."
 
@@ -3340,7 +3529,7 @@ msgstr "Selected text actions"
 msgid "Selecting an option"
 msgstr "Selecting an option"
 
-#: src/features/composer/composer.tsx:465
+#: src/features/composer/composer.tsx:441
 #: src/features/conversation/user-message-editor.tsx:65
 msgid "Send"
 msgstr "Send"
@@ -3470,7 +3659,7 @@ msgstr "Show priorities"
 msgid "Show recent chats only"
 msgstr "Show recent chats only"
 
-#: src/features/shell/titlebar.tsx:57
+#: src/features/shell/titlebar.tsx:62
 msgid "Show sidebar"
 msgstr "Show sidebar"
 
@@ -3486,7 +3675,8 @@ msgstr "Show system notifications when Pi Desktop is in the background"
 msgid "Show tabs"
 msgstr "Show tabs"
 
-#: src/features/conversation/side-chat/side-chat-pane.tsx:16
+#: src/features/conversation/side-chat/side-chat-pane.tsx:20
+#: src/features/right-panel/new-tab/launcher.tsx:37
 #: src/features/right-panel/tabs/tab-item.tsx:59
 msgid "Side chat"
 msgstr "Side chat"
@@ -3622,7 +3812,11 @@ msgstr "Status"
 msgid "Steering"
 msgstr "Steering"
 
-#: src/features/composer/composer.tsx:263
+#: src/features/session-board/review-dialog.tsx:135
+msgid "Stop"
+msgstr "Stop"
+
+#: src/features/composer/composer.tsx:249
 msgid "Stop generating"
 msgstr "Stop generating"
 
@@ -3660,16 +3854,33 @@ msgstr "Take over"
 msgid "Taking a screenshot"
 msgstr "Taking a screenshot"
 
+#: src/features/session-board/review-dialog.tsx:29
+#: src/features/session-board/task-card.tsx:107
+msgid "Task review"
+msgstr "Task review"
+
 #: src/features/right-panel/browser/spaces/browser-space-card.tsx:23
 msgid "Task space"
 msgstr "Task space"
 
+#: src/features/session-board/new-task-dialog.tsx:65
+#: src/features/session-board/task-card.tsx:109
+msgid "Task status"
+msgstr "Task status"
+
+#: src/features/session-board/board-button.tsx:25
+#: src/features/shell/titlebar.tsx:95
+#: src/features/shell/titlebar.tsx:100
+#: src/features/threads/thread-title-label.tsx:8
+msgid "Tasks"
+msgstr "Tasks"
+
 #: src/features/right-panel/files/open-file-applications.tsx:34
-#: src/features/right-panel/new-tab/launcher.tsx:33
+#: src/features/right-panel/new-tab/launcher.tsx:36
 msgid "Terminal"
 msgstr "Terminal"
 
-#: src/i18n/error-message.ts:19
+#: src/i18n/error-message.ts:20
 msgid "Terminal limit reached. Close a terminal before opening another."
 msgstr "Terminal limit reached. Close a terminal before opening another."
 
@@ -3677,63 +3888,67 @@ msgstr "Terminal limit reached. Close a terminal before opening another."
 msgid "Text"
 msgstr "Text"
 
-#: src/i18n/error-message.ts:88
+#: src/features/conversation/side-chat/use-side-chat.ts:47
+msgid "The active editor does not support inline references"
+msgstr "The active editor does not support inline references"
+
+#: src/i18n/error-message.ts:89
 msgid "The backend request timed out"
 msgstr "The backend request timed out"
 
-#: src/i18n/error-message.ts:89
+#: src/i18n/error-message.ts:90
 msgid "The backend returned an invalid response"
 msgstr "The backend returned an invalid response"
 
-#: src/i18n/error-message.ts:73
+#: src/i18n/error-message.ts:74
 msgid "The chat moved to another project. Select the file references again."
 msgstr "The chat moved to another project. Select the file references again."
 
-#: src/i18n/error-message.ts:77
+#: src/i18n/error-message.ts:78
 msgid "The connection credentials are invalid. Reopen Pi Desktop."
 msgstr "The connection credentials are invalid. Reopen Pi Desktop."
 
-#: src/i18n/error-message.ts:109
+#: src/i18n/error-message.ts:110
 msgid "The connection is not authorized"
 msgstr "The connection is not authorized"
 
-#: src/i18n/error-message.ts:86
+#: src/i18n/error-message.ts:87
 msgid "The connection to the local backend timed out"
 msgstr "The connection to the local backend timed out"
 
-#: src/i18n/error-message.ts:83
+#: src/i18n/error-message.ts:84
 msgid "The connection to the local backend was lost"
 msgstr "The connection to the local backend was lost"
 
-#: src/i18n/error-message.ts:87
+#: src/i18n/error-message.ts:88
 msgid "The connection to the remote host timed out"
 msgstr "The connection to the remote host timed out"
 
-#: src/i18n/error-message.ts:84
+#: src/i18n/error-message.ts:85
 msgid "The connection to the remote host was lost"
 msgstr "The connection to the remote host was lost"
 
-#: src/i18n/error-message.ts:80
+#: src/i18n/error-message.ts:81
 msgid "The connection was closed"
 msgstr "The connection was closed"
 
-#: src/i18n/error-message.ts:100
+#: src/i18n/error-message.ts:101
 msgid "The desktop window did not respond"
 msgstr "The desktop window did not respond"
 
-#: src/i18n/error-message.ts:57
+#: src/i18n/error-message.ts:58
 msgid "The endpoint rejected the model list request. Check the API key."
 msgstr "The endpoint rejected the model list request. Check the API key."
 
-#: src/i18n/error-message.ts:35
+#: src/i18n/error-message.ts:36
 msgid "The file does not exist or cannot be accessed"
 msgstr "The file does not exist or cannot be accessed"
 
-#: src/i18n/error-message.ts:38
+#: src/i18n/error-message.ts:39
 msgid "The file does not exist or cannot be read"
 msgstr "The file does not exist or cannot be read"
 
-#: src/i18n/error-message.ts:50
+#: src/i18n/error-message.ts:51
 msgid "The folder does not exist or cannot be accessed"
 msgstr "The folder does not exist or cannot be accessed"
 
@@ -3749,28 +3964,33 @@ msgstr "The local service is not configured. Open this page from Pi Desktop or t
 msgid "The local service is not configured. Run pnpm dev from the repository root."
 msgstr "The local service is not configured. Run pnpm dev from the repository root."
 
+#: src/features/conversation/side-chat/use-side-chat.ts:69
 #: src/features/conversation/use-message-command.ts:17
 msgid "The message has not been saved yet"
 msgstr "The message has not been saved yet"
 
-#: src/i18n/error-message.ts:15
+#: src/i18n/error-message.ts:16
 msgid "The message no longer exists"
 msgstr "The message no longer exists"
 
-#: src/features/composer/composer.tsx:145
-#: src/features/composer/composer.tsx:271
+#: src/features/session-board/review-dialog.tsx:79
+msgid "The model returned an invalid verdict. Try again or choose another model."
+msgstr "The model returned an invalid verdict. Try again or choose another model."
+
+#: src/features/composer/composer.tsx:142
+#: src/features/composer/composer.tsx:257
 msgid "The operation failed. Try again."
 msgstr "The operation failed. Try again."
 
-#: src/i18n/error-message.ts:68
+#: src/i18n/error-message.ts:69
 msgid "The original message has nothing to resend"
 msgstr "The original message has nothing to resend"
 
-#: src/i18n/error-message.ts:81
+#: src/i18n/error-message.ts:82
 msgid "The page has no local backend connection configured"
 msgstr "The page has no local backend connection configured"
 
-#: src/i18n/error-message.ts:98
+#: src/i18n/error-message.ts:99
 msgid "The pairing connection was closed"
 msgstr "The pairing connection was closed"
 
@@ -3778,23 +3998,23 @@ msgstr "The pairing connection was closed"
 msgid "The pairing QR code has expired."
 msgstr "The pairing QR code has expired."
 
-#: src/i18n/error-message.ts:94
+#: src/i18n/error-message.ts:95
 msgid "The pairing response was invalid"
 msgstr "The pairing response was invalid"
 
-#: src/i18n/error-message.ts:66
+#: src/i18n/error-message.ts:67
 msgid "The previous reply is still generating"
 msgstr "The previous reply is still generating"
 
-#: src/i18n/error-message.ts:93
+#: src/i18n/error-message.ts:94
 msgid "The relay connection timed out"
 msgstr "The relay connection timed out"
 
-#: src/i18n/error-message.ts:95
+#: src/i18n/error-message.ts:96
 msgid "The relay rejected the connection from this computer."
 msgstr "The relay rejected the connection from this computer."
 
-#: src/i18n/error-message.ts:79
+#: src/i18n/error-message.ts:80
 msgid "The request is too large. Shorten the text or remove some images."
 msgstr "The request is too large. Shorten the text or remove some images."
 
@@ -3802,27 +4022,39 @@ msgstr "The request is too large. Shorten the text or remove some images."
 msgid "The response reached the output limit."
 msgstr "The response reached the output limit."
 
+#: src/features/session-board/review-fields.tsx:53
+msgid "The reviewer can inspect chat history, images, tool results and project files. Include a page URL for browser checks."
+msgstr "The reviewer can inspect chat history, images, tool results and project files. Include a page URL for browser checks."
+
 #: src/features/remote/remote-host-settings.tsx:135
 msgid "The run location will switch back to this computer."
 msgstr "The run location will switch back to this computer."
 
-#: src/i18n/error-message.ts:63
+#: src/i18n/error-message.ts:64
 msgid "The selected model is unavailable. Check Pi's model and authentication settings."
 msgstr "The selected model is unavailable. Check Pi's model and authentication settings."
 
-#: src/i18n/error-message.ts:60
+#: src/i18n/error-message.ts:61
 msgid "The sign-in step has changed"
 msgstr "The sign-in step has changed"
 
-#: src/i18n/error-message.ts:23
+#: src/i18n/error-message.ts:24
 msgid "The skill is missing or the project is not trusted"
 msgstr "The skill is missing or the project is not trusted"
 
-#: src/i18n/error-message.ts:21
+#: src/features/session-board/review-dialog.tsx:80
+msgid "The task exceeds the review context limit. Check it manually."
+msgstr "The task exceeds the review context limit. Check it manually."
+
+#: src/i18n/error-message.ts:13
+msgid "The task moved. Please try again."
+msgstr "The task moved. Please try again."
+
+#: src/i18n/error-message.ts:22
 msgid "The terminal does not exist or has exited"
 msgstr "The terminal does not exist or has exited"
 
-#: src/i18n/error-message.ts:22
+#: src/i18n/error-message.ts:23
 msgid "The terminal working directory does not exist"
 msgstr "The terminal working directory does not exist"
 
@@ -3838,7 +4070,7 @@ msgstr "theme light dark system text size density"
 msgid "Themes"
 msgstr "Themes"
 
-#: src/i18n/error-message.ts:17
+#: src/i18n/error-message.ts:18
 msgid "There are no messages to export"
 msgstr "There are no messages to export"
 
@@ -3866,7 +4098,7 @@ msgstr "Thinking"
 msgid "Thinking…"
 msgstr "Thinking…"
 
-#: src/i18n/error-message.ts:78
+#: src/i18n/error-message.ts:79
 msgid "This action requires a local desktop window"
 msgstr "This action requires a local desktop window"
 
@@ -3879,12 +4111,12 @@ msgstr "This changes global Pi packages for both Pi Desktop and Pi TUI on the se
 msgid "This changes Pi packages for project {0} and affects Pi TUI in this project."
 msgstr "This changes Pi packages for project {0} and affects Pi TUI in this project."
 
-#: src/features/conversation/use-conversation-content.tsx:62
-#: src/i18n/error-message.ts:70
+#: src/features/conversation/use-conversation-content.tsx:75
+#: src/i18n/error-message.ts:71
 msgid "This chat is archived"
 msgstr "This chat is archived"
 
-#: src/i18n/error-message.ts:76
+#: src/i18n/error-message.ts:77
 msgid "This chat's project has changed"
 msgstr "This chat's project has changed"
 
@@ -3900,7 +4132,7 @@ msgstr "This clears unsent drafts, pending images, file references, and local no
 msgid "This computer"
 msgstr "This computer"
 
-#: src/i18n/error-message.ts:85
+#: src/i18n/error-message.ts:86
 msgid "This device is no longer paired. Pair it again to connect."
 msgstr "This device is no longer paired. Pair it again to connect."
 
@@ -3908,15 +4140,15 @@ msgstr "This device is no longer paired. Pair it again to connect."
 msgid "This device will disconnect and will need to pair again."
 msgstr "This device will disconnect and will need to pair again."
 
-#: src/i18n/error-message.ts:43
+#: src/i18n/error-message.ts:44
 msgid "This file changed on disk. Copy your edits before reloading the file."
 msgstr "This file changed on disk. Copy your edits before reloading the file."
 
-#: src/i18n/error-message.ts:45
+#: src/i18n/error-message.ts:46
 msgid "This file does not support text editing"
 msgstr "This file does not support text editing"
 
-#: src/i18n/error-message.ts:40
+#: src/i18n/error-message.ts:41
 msgid "This file does not support text preview"
 msgstr "This file does not support text preview"
 
@@ -3924,7 +4156,7 @@ msgstr "This file does not support text preview"
 msgid "This file is empty"
 msgstr "This file is empty"
 
-#: src/i18n/error-message.ts:46
+#: src/i18n/error-message.ts:47
 msgid "This file is too large to edit here"
 msgstr "This file is too large to edit here"
 
@@ -3932,7 +4164,7 @@ msgstr "This file is too large to edit here"
 msgid "This file is too long to preview in full."
 msgstr "This file is too long to preview in full."
 
-#: src/i18n/error-message.ts:48
+#: src/i18n/error-message.ts:49
 msgid "This folder is already a project"
 msgstr "This folder is already a project"
 
@@ -3944,11 +4176,11 @@ msgstr "This folder is trusted"
 msgid "This folder is untrusted"
 msgstr "This folder is untrusted"
 
-#: src/i18n/error-message.ts:42
+#: src/i18n/error-message.ts:43
 msgid "This image is too large to preview"
 msgstr "This image is too large to preview"
 
-#: src/i18n/error-message.ts:75
+#: src/i18n/error-message.ts:76
 msgid "This model does not support images. Choose another model to send them."
 msgstr "This model does not support images. Choose another model to send them."
 
@@ -3960,7 +4192,7 @@ msgstr "This presentation changed. Annotations from earlier versions were not mo
 msgid "This presentation has no slides."
 msgstr "This presentation has no slides."
 
-#: src/i18n/error-message.ts:41
+#: src/i18n/error-message.ts:42
 msgid "This presentation is too large to preview"
 msgstr "This presentation is too large to preview"
 
@@ -3972,7 +4204,7 @@ msgstr "This project is untrusted. Only global packages are available."
 msgid "This project is untrusted. Only user integrations are available."
 msgstr "This project is untrusted. Only user integrations are available."
 
-#: src/i18n/error-message.ts:54
+#: src/i18n/error-message.ts:55
 msgid "This provider ID already exists"
 msgstr "This provider ID already exists"
 
@@ -3984,7 +4216,7 @@ msgstr "This server is disabled and will not connect."
 msgid "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
 msgstr "This server requires authentication. Authenticate in the Pi CLI, then reconnect."
 
-#: src/i18n/error-message.ts:58
+#: src/i18n/error-message.ts:59
 msgid "This sign-in method is unavailable"
 msgstr "This sign-in method is unavailable"
 
@@ -3992,9 +4224,13 @@ msgstr "This sign-in method is unavailable"
 msgid "This site blocks embedding through X-Frame-Options or Content Security Policy."
 msgstr "This site blocks embedding through X-Frame-Options or Content Security Policy."
 
-#: src/i18n/error-message.ts:71
+#: src/i18n/error-message.ts:72
 msgid "This skill is disabled. Enable it in Settings to use it."
 msgstr "This skill is disabled. Enable it in Settings to use it."
+
+#: src/features/session-board/columns.ts:9
+msgid "To do"
+msgstr "To do"
 
 #: src/features/conversation/format-time.ts:15
 #: src/features/sidebar/activity/activity-sidebar.tsx:81
@@ -4034,7 +4270,7 @@ msgstr "Transport"
 msgid "Trust folder"
 msgstr "Trust folder"
 
-#: src/i18n/error-message.ts:30
+#: src/i18n/error-message.ts:31
 msgid "Trust this project to add resources to it"
 msgstr "Trust this project to add resources to it"
 
@@ -4103,7 +4339,7 @@ msgid "Unknown chat"
 msgstr "Unknown chat"
 
 #: src/features/right-panel/terminal/use-terminal.ts:72
-#: src/i18n/error-message.ts:120
+#: src/i18n/error-message.ts:121
 msgid "Unknown error"
 msgstr "Unknown error"
 
@@ -4111,18 +4347,23 @@ msgstr "Unknown error"
 msgid "Unknown project"
 msgstr "Unknown project"
 
-#: src/i18n/error-message.ts:106
+#: src/i18n/error-message.ts:107
 msgid "Unknown request method"
 msgstr "Unknown request method"
 
 #: src/features/projects/project-actions-menu.tsx:43
 #: src/features/sidebar/thread-quick-actions.tsx:18
-#: src/features/threads/thread-actions-menu.tsx:135
+#: src/features/threads/thread-actions-menu.tsx:140
 msgid "Unpin"
 msgstr "Unpin"
 
+#: src/features/right-panel/new-tab/launcher-options.tsx:55
+msgid "Unpin {label}"
+msgstr "Unpin {label}"
+
+#: src/features/session-board/task-card.tsx:87
 #: src/features/sidebar/activity/activity-thread-row.tsx:17
-#: src/features/sidebar/thread-item.tsx:45
+#: src/features/sidebar/thread-item.tsx:46
 msgid "Unread"
 msgstr "Unread"
 
@@ -4200,11 +4441,15 @@ msgstr "Use Pi on this computer to sign in with this method."
 msgid "Use Pi terminal editor"
 msgstr "Use Pi terminal editor"
 
+#: src/features/session-board/review-dialog.tsx:105
+msgid "Use suggested changes"
+msgstr "Use suggested changes"
+
 #: src/features/shortcuts/shortcuts-panel.tsx:29
 msgid "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
 msgstr "Use the pencil to record a shortcut, the trash icon to clear it, or Restore default to reset it."
 
-#: src/i18n/error-message.ts:92
+#: src/i18n/error-message.ts:93
 msgid "Use wss:// for a public relay. Local testing can use ws://."
 msgstr "Use wss:// for a public relay. Local testing can use ws://."
 
@@ -4254,6 +4499,10 @@ msgstr "View details for {0}"
 #: src/features/conversation/tool-row.tsx:56
 msgid "View file in split view"
 msgstr "View file in split view"
+
+#: src/features/conversation/side-chat/side-chat-header.tsx:21
+msgid "View inherited context"
+msgstr "View inherited context"
 
 #: src/features/conversation/run-lifecycle-status.tsx:36
 msgid "Waiting for a response…"
@@ -4310,6 +4559,8 @@ msgstr "When off, press ⌘/Ctrl + Enter to send or Enter for a new line"
 msgid "When should Pi use this skill?"
 msgstr "When should Pi use this skill?"
 
+#: src/features/session-board/new-task-dialog.tsx:58
+#: src/features/session-board/session-board.tsx:56
 #: src/features/settings/archived/archived-chats-panel.tsx:27
 #: src/features/settings/archived/use-archived-groups.ts:32
 #: src/features/threads/move-thread-dialog.tsx:52
@@ -4353,6 +4604,10 @@ msgstr "Yesterday"
 msgid "You control the browser"
 msgstr "You control the browser"
 
+#: src/features/session-board/review-fields.tsx:56
+msgid "You decide whether to approve or request changes."
+msgstr "You decide whether to approve or request changes."
+
 #: src/features/conversation/turn-header.tsx:54
 msgid "You stopped after {seconds, plural, one {# second} other {# seconds}}"
 msgstr "You stopped after {seconds, plural, one {# second} other {# seconds}}"
@@ -4373,24 +4628,3 @@ msgstr "Your edits to {0} will be lost."
 #: src/features/settings/model-providers/radius-search-check.tsx:20
 msgid "Your organization has web search turned off. An owner or admin can enable it in Radius."
 msgstr "Your organization has web search turned off. An owner or admin can enable it in Radius."
-
-msgid "History from {source}"
-msgstr "History from {source}"
-
-msgid "The active editor does not support inline references"
-msgstr "The active editor does not support inline references"
-
-msgid "Pin {label}"
-msgstr "Pin {label}"
-
-msgid "Unpin {label}"
-msgstr "Unpin {label}"
-
-msgid "Reset to defaults"
-msgstr "Reset to defaults"
-
-msgid "View inherited context"
-msgstr "View inherited context"
-
-msgid "Hide inherited context"
-msgstr "Hide inherited context"
