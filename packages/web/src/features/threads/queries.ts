@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { MethodParams, MethodResult } from "@pi-desktop/protocol";
+import type { ReviewConfig, BoardColumn, MethodParams, MethodResult } from "@pi-desktop/protocol";
 import { useRpc } from "../rpc/rpc-provider";
 
 export const threadsKey = ["threads"] as const;
@@ -10,13 +10,16 @@ export function useThreads() {
   return useQuery({ queryKey: threadsKey, queryFn: () => rpc.request("threads.list", {}) });
 }
 
-export function useCreateThread() {
+export function useCreateThread(boardColumn?: BoardColumn, review?: ReviewConfig) {
   const rpc = useRpc();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (projectId: string | null) => rpc.request("threads.create", { projectId }),
+    mutationFn: (projectId: string | null) => rpc.request("threads.create", { projectId, boardColumn, review }),
     onSuccess: (thread) => {
-      queryClient.setQueryData<ListedThread[]>(threadsKey, (list = []) => [thread, ...list]);
+      queryClient.setQueryData<ListedThread[]>(threadsKey, (list = []) => [
+        thread,
+        ...list.filter((item) => item.id !== thread.id),
+      ]);
     },
   });
 }

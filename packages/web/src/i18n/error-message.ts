@@ -10,6 +10,7 @@ import {
 } from "@pi-desktop/protocol";
 
 const applicationMessages = {
+  boardPlacementChanged: msg`The task moved. Please try again.`,
   threadNotFound: msg`Chat not found`,
   conversationWorkspaceUnavailable: msg`Could not create the chat working directory. Check conversationWorkspaceRoot in the Pi Desktop config.`,
   messageNotFound: msg`The message no longer exists`,

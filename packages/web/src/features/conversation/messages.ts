@@ -134,6 +134,9 @@ export function useChatStream() {
       });
     });
     document.addEventListener("visibilitychange", flush);
+    const offBoardChanged = rpc.on("threads.boardChanged", () => {
+      void queryClient.invalidateQueries({ queryKey: threadsKey });
+    });
     const offReadChanged = rpc.on("threads.readChanged", () => {
       void queryClient.invalidateQueries({ queryKey: threadsKey });
     });
@@ -258,6 +261,7 @@ export function useChatStream() {
       document.removeEventListener("visibilitychange", flush);
       flush();
       disposed = true;
+      offBoardChanged();
       offReadChanged();
       offReplaced();
       offThreadChanged();
