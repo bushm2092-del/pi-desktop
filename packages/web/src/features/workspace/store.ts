@@ -18,6 +18,14 @@ export type SettingsSection =
 
 /** 草稿和未归属任何会话的输入使用这个 key。 */
 export const HOME_DRAFT_KEY = "home";
+const BOARD_DRAFT_PREFIX = "board:";
+export function boardDraftKey(projectId: string | null) {
+  return BOARD_DRAFT_PREFIX + (projectId ?? "none");
+}
+
+function isDraft(key: string) {
+  return key === HOME_DRAFT_KEY || key.startsWith(BOARD_DRAFT_PREFIX);
+}
 export const DEFAULT_MODEL_CHOICE: ComposerModelChoice = { model: null, effort: null };
 
 export interface DraftImage extends ChatImage {
@@ -43,7 +51,7 @@ interface WorkspaceState extends WorkspaceNavigation {
   createProjectOpen: boolean;
   editingProjectId: string | null;
   removingProjectId: string | null;
-  homeModelChoice: ComposerModelChoice;
+  draftModelChoices: Record<string, ComposerModelChoice>;
   modelChoices: WorkspaceView["modelChoices"];
   readingPositions: WorkspaceView["readingPositions"];
   settingsOpen: boolean;
@@ -79,13 +87,18 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get, store) => {
     createProjectOpen: false,
     editingProjectId: null,
     removingProjectId: null,
-    homeModelChoice: DEFAULT_MODEL_CHOICE,
+    draftModelChoices: {},
     modelChoices: {},
     readingPositions: {},
     settingsOpen: false,
     settingsSection: "general",
     searchOpen: false,
 
+    openBoard: () => {
+      if (get().browserWorkspace) set({ browserWorkspace: null });
+      navigation.openBoard();
+      if (isCompactWorkspace()) set({ sidebarOpen: false });
+    },
     openThread: (id) => {
       if (get().browserWorkspace) set({ browserWorkspace: null });
       navigation.openThread(id);
@@ -109,7 +122,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get, store) => {
     startNewChat: (projectId) => {
       if (isCompactWorkspace()) set({ sidebarOpen: false });
       if (projectId !== undefined) set({ draftProjectId: projectId });
-      set({ homeModelChoice: DEFAULT_MODEL_CHOICE });
+      get().setModelChoice(HOME_DRAFT_KEY, DEFAULT_MODEL_CHOICE);
       get().goHome();
     },
     toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
@@ -133,8 +146,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get, store) => {
       })),
     setModelChoice: (key, choice) =>
       set((state) =>
-        key === HOME_DRAFT_KEY
-          ? { homeModelChoice: choice }
+        isDraft(key)
+          ? { draftModelChoices: { ...state.draftModelChoices, [key]: choice } }
           : { modelChoices: { ...state.modelChoices, [key]: choice } },
       ),
     setReadingPosition: (threadId, top) =>
@@ -148,5 +161,5 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get, store) => {
 });
 
 export function modelChoiceFor(state: WorkspaceState, key: string) {
-  return key === HOME_DRAFT_KEY ? state.homeModelChoice : (state.modelChoices[key] ?? DEFAULT_MODEL_CHOICE);
+  return (isDraft(key) ? state.draftModelChoices : state.modelChoices)[key] ?? DEFAULT_MODEL_CHOICE;
 }

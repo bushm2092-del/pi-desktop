@@ -109,7 +109,7 @@ export function Composer({
   const text = serializeComposer(value).trim();
   const thread = useThreads().data?.find((item) => item.id === threadId);
   const hasFileScope = projectId !== null || threadId !== undefined;
-  const defaults = useModelDefaults(projectId);
+  const defaults = useModelDefaults(projectId, draftKey);
   const composerError = attachments.error ?? error ?? (defaults.error && errorMessage(defaults.error));
   const saveDefault: SaveModelDefault | undefined = threadId
     ? undefined

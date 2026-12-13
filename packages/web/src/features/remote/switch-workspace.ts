@@ -1,11 +1,15 @@
+import { resetBoardView } from "../session-board/board-view";
 import { useComposerOptions } from "../composer/composer-options";
 import { useRightPanelStore } from "../right-panel/store";
 import { forgetWorkspaceConnection } from "../rpc/workspaces";
-import { DEFAULT_MODEL_CHOICE, HOME_DRAFT_KEY, useWorkspaceStore } from "../workspace/store";
+import { HOME_DRAFT_KEY, useWorkspaceStore } from "../workspace/store";
 import { rememberMobileHost, remoteHostKey, useRemoteHosts, type RemoteHost } from "./remote-hosts";
 
 type WorkspaceState = ReturnType<typeof useWorkspaceStore.getState>;
-type WorkspaceDrafts = Pick<WorkspaceState, "drafts" | "draftImages" | "draftProjectId" | "homeModelChoice">;
+type WorkspaceDrafts = Pick<
+  WorkspaceState,
+  "drafts" | "draftImages" | "draftProjectId" | "draftModelChoices"
+>;
 type ComposerReferences = ReturnType<typeof useComposerOptions.getState>["references"];
 const drafts = new Map<string | null, WorkspaceDrafts>();
 const references = new Map<string | null, ComposerReferences>();
@@ -20,21 +24,23 @@ export function switchWorkspace(host: RemoteHost | null) {
     drafts: current.drafts,
     draftImages: current.draftImages,
     draftProjectId: current.draftProjectId,
-    homeModelChoice: current.homeModelChoice,
+    draftModelChoices: current.draftModelChoices,
   });
   references.set(activeKey, useComposerOptions.getState().references);
   const next = drafts.get(key);
 
+  resetBoardView();
   rememberMobileHost(key);
   useRemoteHosts.setState({ activeKey: key, revision: revision + 1 });
   useWorkspaceStore.setState({
     activeThreadId: null,
+    boardOpen: false,
     backHistory: [],
     forwardHistory: [],
     draftProjectId: next?.draftProjectId ?? null,
     drafts: { ...next?.drafts, [HOME_DRAFT_KEY]: current.drafts[HOME_DRAFT_KEY] ?? "" },
     draftImages: { ...next?.draftImages, [HOME_DRAFT_KEY]: current.draftImages[HOME_DRAFT_KEY] ?? [] },
-    homeModelChoice: next?.homeModelChoice ?? DEFAULT_MODEL_CHOICE,
+    draftModelChoices: next?.draftModelChoices ?? {},
     modelChoices: {},
     readingPositions: {},
     expandedProjects: {},

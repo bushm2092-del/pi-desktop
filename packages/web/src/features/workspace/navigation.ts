@@ -1,9 +1,18 @@
 import type { StateCreator } from "zustand";
 
-type Destination = string | null;
+export const BOARD = Symbol("session-board");
+type Destination = string | null | typeof BOARD;
+function currentView(state: WorkspaceNavigation): Destination {
+  return state.boardOpen ? BOARD : state.activeThreadId;
+}
+function show(destination: Destination) {
+  return { boardOpen: destination === BOARD, activeThreadId: destination === BOARD ? null : destination };
+}
 
 export interface WorkspaceNavigation {
-  activeThreadId: Destination;
+  activeThreadId: string | null;
+  boardOpen: boolean;
+  openBoard: () => void;
   backHistory: Destination[];
   forwardHistory: Destination[];
   openThread: (id: string) => void;
@@ -13,11 +22,11 @@ export interface WorkspaceNavigation {
   retainThreads: (ids: ReadonlySet<string>) => void;
 }
 
-function visit(state: WorkspaceNavigation, destination: Destination) {
-  if (state.activeThreadId === destination) return state;
+function visit(state: WorkspaceNavigation, destination: Destination): Partial<WorkspaceNavigation> {
+  if (currentView(state) === destination) return state;
   return {
-    activeThreadId: destination,
-    backHistory: [...state.backHistory, state.activeThreadId],
+    ...show(destination),
+    backHistory: [...state.backHistory, currentView(state)],
     forwardHistory: [],
   };
 }
@@ -31,6 +40,8 @@ function pruneHistory(history: Destination[], current: Destination, available: (
 
 export const createWorkspaceNavigation: StateCreator<WorkspaceNavigation> = (set) => ({
   activeThreadId: null,
+  boardOpen: false,
+  openBoard: () => set((state) => visit(state, BOARD)),
   backHistory: [],
   forwardHistory: [],
   openThread: (id) => set((state) => visit(state, id)),
@@ -40,9 +51,9 @@ export const createWorkspaceNavigation: StateCreator<WorkspaceNavigation> = (set
       const previous = state.backHistory.at(-1);
       if (previous === undefined) return state;
       return {
-        activeThreadId: previous,
+        ...show(previous),
         backHistory: state.backHistory.slice(0, -1),
-        forwardHistory: [...state.forwardHistory, state.activeThreadId],
+        forwardHistory: [...state.forwardHistory, currentView(state)],
       };
     }),
   goForward: () =>
@@ -50,17 +61,25 @@ export const createWorkspaceNavigation: StateCreator<WorkspaceNavigation> = (set
       const next = state.forwardHistory.at(-1);
       if (next === undefined) return state;
       return {
-        activeThreadId: next,
-        backHistory: [...state.backHistory, state.activeThreadId],
+        ...show(next),
+        backHistory: [...state.backHistory, currentView(state)],
         forwardHistory: state.forwardHistory.slice(0, -1),
       };
     }),
   retainThreads: (ids) =>
     set((state) => {
-      const available = (id: Destination) => id === null || ids.has(id);
+      const available = (id: Destination) => id === BOARD || id === null || ids.has(id);
       const activeThreadId = available(state.activeThreadId) ? state.activeThreadId : null;
-      const backHistory = pruneHistory(state.backHistory, activeThreadId, available);
-      const forwardHistory = pruneHistory(state.forwardHistory, activeThreadId, available);
+      const backHistory = pruneHistory(
+        state.backHistory,
+        state.boardOpen ? BOARD : activeThreadId,
+        available,
+      );
+      const forwardHistory = pruneHistory(
+        state.forwardHistory,
+        state.boardOpen ? BOARD : activeThreadId,
+        available,
+      );
       if (
         activeThreadId === state.activeThreadId &&
         backHistory === state.backHistory &&

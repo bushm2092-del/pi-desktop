@@ -138,8 +138,8 @@ const emptyPanel: PanelView = {
 };
 
 export function useCurrentRightPanel<T>(select: (panel: PanelView) => T) {
-  const owner = useWorkspaceStore((state) => state.activeThreadId);
-  return useRightPanelStore((state) => select(state.panels.get(owner) ?? emptyPanel));
+  const owner = useWorkspaceStore((state) => state.boardOpen ? undefined : state.activeThreadId);
+  return useRightPanelStore((state) => select(owner === undefined ? emptyPanel : state.panels.get(owner) ?? emptyPanel));
 }
 
 export function isBrowserVisible(panel: PanelView | undefined): boolean {

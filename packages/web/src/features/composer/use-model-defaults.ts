@@ -2,13 +2,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { MethodParams } from "@pi-desktop/protocol";
 import { useRemoteHosts } from "../remote/remote-hosts";
 import { useRpc } from "../rpc/rpc-provider";
-import { HOME_DRAFT_KEY, useWorkspaceStore } from "../workspace/store";
+import { modelChoiceFor, HOME_DRAFT_KEY, useWorkspaceStore } from "../workspace/store";
 import { defaultModelKey, sameModel } from "./models";
 
 export type ModelDefaultsChange = MethodParams<"models.updateDefault">["change"];
 export type SaveModelDefault = (change: ModelDefaultsChange) => Promise<void>;
 
-export function useModelDefaults(projectId: string | null) {
+export function useModelDefaults(projectId: string | null, draftKey: string) {
   const rpc = useRpc();
   const cache = useQueryClient();
 
@@ -20,13 +20,17 @@ export function useModelDefaults(projectId: string | null) {
       if (useRemoteHosts.getState().revision !== revision) return;
       cache.setQueryData(defaultModelKey(projectId), effective);
       const workspace = useWorkspaceStore.getState();
-      if (workspace.activeThreadId !== null || workspace.draftProjectId !== projectId) return;
+      if (
+        workspace.activeThreadId !== null ||
+        (draftKey === HOME_DRAFT_KEY && workspace.draftProjectId !== projectId)
+      )
+        return;
 
       // A trusted project can override the global settings. Keep the user's explicit choice for this draft.
       const matches = sameModel(effective, change.model);
-      const current = workspace.homeModelChoice;
+      const current = modelChoiceFor(workspace, draftKey);
       workspace.setModelChoice(
-        HOME_DRAFT_KEY,
+        draftKey,
         change.kind === "model"
           ? { model: matches ? null : change.model, effort: null }
           : {
