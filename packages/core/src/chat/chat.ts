@@ -1,3 +1,4 @@
+import { TaskReviews } from "../task-review/coordinator.js";
 import type { ExtensionEvents } from "../extensions/ui.js";
 import type { AgentSessionRuntime } from "@earendil-works/pi-coding-agent";
 import {
@@ -36,6 +37,7 @@ interface ActiveRun {
 }
 
 export class Chat {
+  readonly reviews: TaskReviews;
   readonly runtimes: ThreadRuntimes;
   private readonly transitions = new Map<string, Promise<unknown>>();
   private readonly activations = new Map<string, Promise<void>>();
@@ -56,6 +58,7 @@ export class Chat {
     private readonly getPreferences: () => Pick<WorkspacePreferences, "browserAutomationEnabled" | "codeModeEnabled">,
     extensionEvents: ExtensionEvents,
   ) {
+    this.reviews = new TaskReviews(sessions, this, events.boardChanged, () => getPreferences().browserAutomationEnabled);
     this.runtimes = new ThreadRuntimes(
       sessions,
       (id) => this.runs.has(id),
@@ -99,6 +102,7 @@ export class Chat {
 
   async release<T>(ids: string[], action: () => T) {
     return this.transition(ids, async () => {
+      ids.forEach(id => this.reviews.cancel(id));
       await Promise.all(ids.map((id) => this.runtimes.release(id)));
       return action();
     });
@@ -165,6 +169,7 @@ export class Chat {
 
   async replace({ threadId, targetId, forkBefore }: MethodParams<"threads.replace">, host: ChatHost) {
     await this.activations.get(threadId);
+    this.reviews.cancel(threadId);
     return this.transition([threadId], () =>
       this.runtimes.replace(
         this.unarchivedThread(threadId),
@@ -190,12 +195,14 @@ export class Chat {
       const thread = this.unarchivedThread(threadId);
       if (!thread.sessionFile) throw new CoreError("NotFound", "消息已不存在", "messageNotFound");
       const { session } = await this.runtimes.acquire(thread, host);
+      this.reviews.cancel(threadId);
       return switchSessionBranch(session, entryId);
     });
   }
 
   compact(threadId: string, instructions: string | undefined, host: ChatHost) {
     const thread = this.editableThread(threadId);
+    this.reviews.cancel(threadId);
     const controller = new AbortController();
     if (!thread.sessionFile) throw new CoreError("Conflict", "会话没有可压缩的上下文", "compactionFailed");
     const done = this.runtimes.acquire(thread, host).then(async ({ session }) => {
@@ -237,10 +244,13 @@ export class Chat {
     }
   }
 
-  async prepare({ threadId, text, images, references, ...choice }: ChatInput, host: ChatHost) {
+  async prepare({ threadId, text, images, references, ...choice }: ChatInput, host: ChatHost, correctionRevision?: string) {
     await this.activations.get(threadId);
     const thread = this.editableThread(threadId);
-    const { prompt, source } = await resolvePromptReferences(text, references ?? [], thread, this.skills);
+    // A proposed correction is plain text, never a skill, slash command or file mention.
+    const { prompt, source } = correctionRevision
+      ? { prompt: text, source: text }
+      : await resolvePromptReferences(text, references ?? [], thread, this.skills);
     const current = this.editableThread(threadId);
     if (current.cwd !== thread.cwd || current.projectId !== thread.projectId) {
       throw new CoreError("Conflict", "会话的项目已改变，请重新选择引用文件", "fileReferenceProjectChanged");
@@ -259,6 +269,10 @@ export class Chat {
       }
       const latest = this.sessions.require(threadId);
       if (latest.archived) throw new CoreError("Conflict", "会话已经归档", "threadArchived");
+      if (command) this.reviews.cancel(threadId);
+      const revision = command || (!latest.review && !correctionRevision)
+        ? undefined
+        : this.reviews.begin(threadId, correctionRevision);
       if (!command) this.sessions.updateRunIndex(threadId, manager.getSessionFile(), { prompt: source });
       const run = new ChatRun(threadId, { prompt, source, images }, manager, this.events);
       if (this.stoppedTransitions.has(threadId)) run.stop();
@@ -271,7 +285,7 @@ export class Chat {
         result: run.accepted,
         start: () => {
           this.runtimes.components(threadId, host.audience)?.sent(text);
-          const done = this.execute(threadId, runtime, run, manager.getSessionFile());
+          const done = this.execute(threadId, runtime, run, host, revision, manager.getSessionFile());
           if (previous !== manager) host.registered(threadId);
           return done;
         },
@@ -307,6 +321,7 @@ export class Chat {
   async stop(threadId: string) {
     this.sessions.require(threadId);
     if (this.transitions.has(threadId)) this.stoppedTransitions.add(threadId);
+    this.reviews.cancel(threadId);
     this.runtimes.cancel(threadId);
     this.compactions.get(threadId)?.stop();
     const active = this.runs.get(threadId);
@@ -315,6 +330,7 @@ export class Chat {
   }
 
   async close() {
+    await this.reviews.close();
     await Promise.allSettled(this.transitions.values());
     const compacting = [...this.compactions.values()];
     compacting.forEach(({ stop }) => stop());
@@ -331,7 +347,7 @@ export class Chat {
     await this.runtimes.close();
   }
 
-  private async execute(threadId: string, runtime: AgentSessionRuntime, run: ChatRun, sessionFile?: string) {
+  private async execute(threadId: string, runtime: AgentSessionRuntime, run: ChatRun, host: ChatHost, revision?: string, sessionFile?: string) {
     let result: Awaited<ReturnType<ChatRun["execute"]>> | undefined;
     try {
       result = await run.execute(runtime.session);
@@ -345,6 +361,14 @@ export class Chat {
       this.runs.delete(threadId);
       run.discard();
       if (result) this.events.finished({ threadId, ...result });
+      if (revision && this.runtimes.owns(threadId, runtime)) {
+        const {session} = runtime;
+        const final = session.messages.filter(message => message.role === "assistant").at(-1);
+        const success = run.completed && final?.stopReason === "stop" &&
+          result?.message.status === "done" && !!result.message.entryId &&
+          result.message.compaction !== "interrupted" && session.isIdle && !session.pendingMessageCount;
+        this.reviews.settled(threadId, revision, host, success, session.model);
+      }
     }
   }
 }

@@ -14,6 +14,7 @@ import { ChatTurn } from "./chat-turn.js";
 import { RunQueue } from "./run-queue.js";
 
 export interface ChatEvents {
+  boardChanged(): void;
   started(event: NotificationParams<"chat.started">): void;
   delta(event: { threadId: string; messageId: string; offset: number; delta: string }): void;
   reasoning(event: NotificationParams<"chat.reasoning">): void;
@@ -35,6 +36,11 @@ export class ChatRun {
   private awaitingTurnStart = false;
   private delivered = 0;
   private stopped = false;
+  private drained = false;
+
+  get completed() {
+    return this.drained && !this.stopped;
+  }
   private running = false;
   private accepting = true;
   private stoppedPromise?: Promise<void>;
@@ -165,6 +171,7 @@ export class ChatRun {
           await Promise.all(this.operations);
         } while (pending !== this.submissions);
         this.accepting = false;
+        this.drained = !failed && !session.pendingMessageCount;
         if (session.pendingMessageCount) session.clearQueue();
       } finally {
         this.running = false;
