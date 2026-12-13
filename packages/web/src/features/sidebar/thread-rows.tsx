@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { IconButton } from "@pi-desktop/ui/components/icon-button";
 import { ChevronRightIcon } from "@pi-desktop/ui/components/icons";
+import { cn } from "@pi-desktop/ui/lib/utils";
 import { useState } from "react";
 import { useCurrentRightPanel, useRightPanelStore } from "../right-panel/store";
 import type { ListedThread } from "../threads/queries";
@@ -73,7 +74,7 @@ function ThreadTreeRow({
     <div role="presentation">
       {row}
       {expanded && (
-        <div role="list" className="ms-4 border-s border-default ps-2">
+        <div role="list" className={cn("border-s border-default ps-2", nested ? "ms-10" : "ms-4")}>
           {children.map((child) => (
             <ThreadTreeRow key={child.id} thread={child} childrenByParent={childrenByParent} panelOwner={panelOwner ?? thread.id} />
           ))}

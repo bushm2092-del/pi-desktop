@@ -2,7 +2,8 @@ import { ArchiveIcon, FolderExpandedIcon, PinIcon } from "@/components/icons";
 import { SidebarActionMenuContent } from "@/components/sidebar-action-menu";
 import { errorMessage } from "@/i18n/error-message";
 import { useLingui } from "@lingui/react/macro";
-import { useRef, useState } from "react";
+import { BoardMenuItem } from "../session-board/membership";
+import { useRef, useState, type ReactNode } from "react";
 import { FolderInput } from "lucide-react";
 import type { Thread } from "@pi-desktop/protocol";
 import { IconButton } from "@pi-desktop/ui/components/icon-button";
@@ -17,8 +18,10 @@ import { MoveThreadDialog } from "./move-thread-dialog";
 export function ThreadActionsMenu({
   thread,
   statusActions,
+  extra,
 }: {
   thread: Thread;
+  extra?: ReactNode;
   statusActions?: ReturnType<typeof useThreadStatusActions>;
 }) {
   const { t } = useLingui();
@@ -79,6 +82,7 @@ export function ThreadActionsMenu({
           >
             {t`Open file sidebar`}
           </MenuItem>
+          <BoardMenuItem thread={thread} />
           {statusActions ? (
             <ThreadStatusMenuItems
               pinned={thread.pinned}
@@ -86,6 +90,7 @@ export function ThreadActionsMenu({
               onSuccess={() => setOpen(false)}
             />
           ) : null}
+          {extra}
         </SidebarActionMenuContent>
       </Menu>
       {moveOpen ? (
