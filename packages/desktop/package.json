@@ -13,7 +13,7 @@
     "test": "node --test test/*.test.mjs",
     "package": "electron-builder --publish never",
     "package:dir": "electron-builder --dir --publish never",
-    "test:browser": "electron test/fixtures/browser-automation.mjs"
+    "test:browser": "electron test/fixtures/browser-automation.mjs && electron test/fixtures/review-browser.mjs"
   },
   "devDependencies": {
     "@types/node": "catalog:",
