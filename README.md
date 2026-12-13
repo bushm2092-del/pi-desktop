@@ -4,27 +4,27 @@
 
 <h1 align="center">Pi Desktop</h1>
 
-<p align="center">An independent desktop client for Pi, inspired by the ChatGPT desktop app.<br>
-一个把 ChatGPT 桌面端的交互方式带给 Pi 的独立桌面客户端。</p>
+<p align="center">A desktop workspace for coding with Pi, from the first prompt to task review.<br>
+和 Pi 一起写代码，从提出需求到验收任务。</p>
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-Switch projects and conversations on the left, chat with Pi in the center, and open a file Pi just changed on the right. Ask a follow-up question while you read the code, or open a terminal to check the result.
+Pi Desktop brings your Pi conversations, project files, terminal, and task board into one workspace. Open a project and ask Pi to make a change. While you check the diff, select part of the reply to ask a question in a side chat without interrupting the original task.
 
-[![Pi Desktop demo. Click to open the HD video.](docs/media/pi-desktop.gif)](https://github.com/bushm2092-del/pi-desktop/raw/refs/heads/main/docs/media/pi-desktop.mp4)
+[![Open a timer task, inspect the TypeScript reply, and approve it on the board](docs/media/pi-desktop.gif)](docs/media/pi-desktop.mp4?raw=true)
 
-**[Watch or download the 28-second HD demo](https://github.com/bushm2092-del/pi-desktop/raw/refs/heads/main/docs/media/pi-desktop.mp4)** · [Workspace configuration (Chinese)](docs/configuration.md) · [Mobile app (Chinese)](packages/mobile/README.md)
+**[Watch the HD demo (MP4)](docs/media/pi-desktop.mp4?raw=true)** · [Workspace configuration (Chinese)](docs/configuration.md) · [Mobile setup (Chinese)](packages/mobile/README.md)
 
-In the demo, Pi writes a TypeScript function for a timer. Watch the tool call and streaming response, then click the filename to inspect the source, switch to dark mode, and search the conversation history.
-
-The recording uses the interface and backend shared by the desktop and web apps, with Chinese captions. A local demo service supplies the model responses. Pi actually writes the file in a separate workspace.
+The demo follows a countdown formatter from **Needs review** to **Done**. Open the conversation, compare the examples against the acceptance criteria, then approve the task. The recording uses the shared desktop and web interface in Chinese, with a local test model supplying the answer and review.
 
 ## What you can do
 
-- **Pick up where you left off.** Start a conversation in a local project folder, review tool calls and file changes, and reopen the conversation when you return.
-- **Try a different approach.** Branch from an earlier message while keeping the original conversation intact. Jump to a specific turn in a long chat.
-- **Check results alongside the conversation.** Preview or edit files, inspect diffs, and open a terminal in tabs on the right. The desktop app also includes an embedded browser.
-- **Connect your tools.** Manage model providers, MCP servers, skills, and plugins in Settings. If you already use Pi, you can keep your local configuration.
+- **Turn chats into tasks.** Create a task or add an existing conversation to the board. Filter by project, search by title or preview, and drag cards to change their status or order.
+- **Choose who signs off.** Review the work yourself, get a recommendation from a separate Pi session, or let AI approve low-risk work and request up to three rounds of fixes. Set acceptance criteria and choose a review model for each task.
+- **Explore alternatives.** Ask about a selected passage in a side chat that inherits the conversation context, or branch from an earlier message to try another implementation.
+- **Check the result.** Open files, edit code, inspect diffs, and run commands in tabs beside the chat. The desktop app also includes an embedded browser.
+- **Keep your Pi setup.** Reuse local Pi models, credentials, and session history. Manage providers, MCP servers, skills, and plugins in Settings.
+- **Continue on another device.** Open the web client or pair Pi Mobile by QR code through a configured [relay](packages/relay/README.md). Projects and sessions stay on the Pi host.
 
 ## Run from source
 

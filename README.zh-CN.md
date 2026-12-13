@@ -4,25 +4,27 @@
 
 <h1 align="center">Pi Desktop</h1>
 
-<p align="center">An independent desktop client for Pi, inspired by the ChatGPT desktop app.<br>
-一个把 ChatGPT 桌面端的交互方式带给 Pi 的独立桌面客户端。</p>
+<p align="center">A desktop workspace for coding with Pi, from the first prompt to task review.<br>
+和 Pi 一起写代码，从提出需求到验收任务。</p>
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
-在左侧切换项目和会话，在中间和 Pi 对话，在右侧打开它刚刚修改的文件。你可以一边看代码，一边追问实现细节，或者打开终端验证结果。
+Pi Desktop 把 Pi 会话、项目文件、终端和任务看板放在同一个工作区。打开项目，让 Pi 修改代码，然后在右侧查看差异。遇到不明白的地方，选中回复中的一段话就能在侧聊里追问，不打断原来的任务。
 
-[![Pi Desktop 演示，点击查看高清 MP4](docs/media/pi-desktop.gif)](https://github.com/bushm2092-del/pi-desktop/raw/refs/heads/main/docs/media/pi-desktop.mp4)
+[![从看板打开倒计时任务，查看 TypeScript 实现并确认通过](docs/media/pi-desktop.gif)](docs/media/pi-desktop.mp4?raw=true)
 
-**[观看或下载 28 秒高清演示](https://github.com/bushm2092-del/pi-desktop/raw/refs/heads/main/docs/media/pi-desktop.mp4)** · [工作区配置](docs/configuration.md) · [移动端](packages/mobile/README.md)
+**[观看高清演示（MP4）](docs/media/pi-desktop.mp4?raw=true)** · [工作区配置](docs/configuration.md) · [移动端配对](packages/mobile/README.md)
 
-视频演示了一个小任务。让 Pi 为计时器写一个 TypeScript 函数，观察工具调用和流式回复，点击文件名查看源码，再切换深色主题、搜索历史消息。录制使用桌面端和 Web 端共用的真实界面与后端。模型回复由本地演示服务提供，写入文件的操作在独立工作区中实际执行。
+演示从「待确认」中的倒计时任务开始：打开会话查看格式化函数，对照验收标准检查边界示例，点击「通过」，任务就会移到「已完成」。视频录制自桌面端和 Web 端共用的界面，回答和审核建议由本地测试模型提供。
 
 ## 可以用它做什么
 
-- **跟进一个项目。** 选择本地目录发起对话，查看 Pi 执行的工具和文件变更。回到项目时，可以从历史会话接着做。
-- **尝试另一种实现。** 从某条历史消息创建分支，保留原来的讨论过程。用轮次导航跳转到长对话中的某一轮。
-- **边聊边看结果。** 在右侧标签页预览或编辑文件、查看差异、打开终端。桌面端还提供内嵌浏览器。
-- **接入自己的工具。** 在设置中管理模型供应商、MCP 服务器、技能和插件。已有的 Pi 用户可以继续使用本机的 Pi 配置。
+- **把会话变成任务。** 在看板上新建任务，或从会话菜单把已有对话加入看板。按项目筛选、搜索标题和摘要，拖动卡片调整顺序或切换状态。
+- **决定如何验收。** 可以自己审核，让独立的 Pi 会话给出建议，或让 AI 自动通过低风险任务、发回修改（最多三轮）。每个任务都能单独填写验收标准、选择审核模型。
+- **沿着不同思路探索。** 选中一段回复，在继承上下文的侧聊里追问；想尝试另一种实现时，从历史消息创建分支，保留原来的对话。
+- **边聊边验证。** 在右侧标签页预览和编辑文件、查看代码差异、打开终端运行命令。桌面端还可以用内嵌浏览器查看页面。
+- **沿用 Pi 环境。** 复用本机 Pi 的模型、凭据和会话历史，在设置中管理供应商、MCP 服务器、技能和插件。
+- **换设备接着做。** 在浏览器中打开 Web 端，或配置[中转服务](packages/relay/README.md)后用 Pi Mobile 扫码配对。项目和会话仍由运行 Pi 的主机管理。
 
 ## 从源码启动
 
