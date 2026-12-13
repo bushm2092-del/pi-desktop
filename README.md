@@ -9,22 +9,35 @@
 
 <p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-Pi Desktop brings your Pi conversations, project files, terminal, and task board into one workspace. Open a project and ask Pi to make a change. While you check the diff, select part of the reply to ask a question in a side chat without interrupting the original task.
+Pi Desktop is a coding workspace for the Pi plugin ecosystem. Turn an existing chat into a task, let Pi check the result in the built-in browser, and review the work against your acceptance criteria.
+
+## Download Pi Desktop · [v0.1.0](https://github.com/bushm2092-del/pi-desktop/releases/tag/v0.1.0)
+
+| Platform | x64 (Intel / AMD) | ARM64 |
+| --- | --- | --- |
+| macOS | [Intel · DMG](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-mac-x64.dmg) | [Apple Silicon · DMG](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-mac-arm64.dmg) |
+| Windows | [x64 · EXE](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-win-x64.exe) | [ARM64 · EXE](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-win-arm64.exe) |
+| Linux | [x86_64 · AppImage](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-linux-x86_64.AppImage) | [ARM64 · AppImage](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-linux-arm64.AppImage) |
+
+On a Mac, check **About This Mac** and choose Apple Silicon for M-series chips. On Linux, make the AppImage executable before opening it.
+
+The macOS builds are ad-hoc signed and not notarized. The Windows installers are unsigned. Download `SHA256SUMS` from the release page to verify your installer.
+
+## Features
+
+- **Pi plugin support.** Reuse your Pi TUI settings, model credentials, sessions, and installed extensions. Manage Pi packages in the marketplace and connect skills and MCP servers.
+- **Built-in browser automation inspired by Ego Lite.** Pi can open pages in a dedicated task space, inspect page structure, click controls, fill forms, and capture screenshots. Take over for steps like signing in, then hand the page back to Pi.
+- **A task board for development.** Create a task or add an existing chat. Filter by project and drag cards between To do, In progress, Needs review, Done, and On hold. Open a card to pick up the conversation and inspect tool calls and code changes.
+- **Automated review.** Set acceptance criteria and choose a model. A separate Pi session checks the conversation, tool results, and project files. Include a URL for browser checks. Keep the final decision yourself, or let AI approve low-risk work and request up to three rounds of fixes.
+- **Code and conversation side by side.** Open diffs, files, terminals, and browser tabs beside the chat. Select text to ask a follow-up in a side chat, or branch from an earlier message to try a different implementation.
+
+## Demo
 
 [![Open a timer task, inspect the TypeScript reply, and approve it on the board](docs/media/pi-desktop.gif)](docs/media/pi-desktop.mp4?raw=true)
 
-**[Watch the HD demo (MP4)](docs/media/pi-desktop.mp4?raw=true)** · [Workspace configuration (Chinese)](docs/configuration.md) · [Mobile setup (Chinese)](packages/mobile/README.md)
+**[Watch the HD demo (MP4)](docs/media/pi-desktop.mp4?raw=true)** · [Workspace configuration (Chinese)](docs/configuration.md)
 
 The demo follows a countdown formatter from **Needs review** to **Done**. Open the conversation, compare the examples against the acceptance criteria, then approve the task. The recording uses the shared desktop and web interface in Chinese, with a local test model supplying the answer and review.
-
-## What you can do
-
-- **Turn chats into tasks.** Create a task or add an existing conversation to the board. Filter by project, search by title or preview, and drag cards to change their status or order.
-- **Choose who signs off.** Review the work yourself, get a recommendation from a separate Pi session, or let AI approve low-risk work and request up to three rounds of fixes. Set acceptance criteria and choose a review model for each task.
-- **Explore alternatives.** Ask about a selected passage in a side chat that inherits the conversation context, or branch from an earlier message to try another implementation.
-- **Check the result.** Open files, edit code, inspect diffs, and run commands in tabs beside the chat. The desktop app also includes an embedded browser.
-- **Keep your Pi setup.** Reuse local Pi models, credentials, and session history. Manage providers, MCP servers, skills, and plugins in Settings.
-- **Continue on another device.** Open the web client or pair Pi Mobile by QR code through a configured [relay](packages/relay/README.md). Projects and sessions stay on the Pi host.
 
 ## Run from source
 
@@ -56,5 +69,3 @@ The Pi SDK manages conversation history, models, and credentials. Pi Desktop sto
 ## Interface inspiration and asset sources
 
 Pi Desktop draws on interaction patterns from the ChatGPT desktop app, including the conversation sidebar, message actions, composer, and right-hand workspace. **Some static files and SVG icons in this project were obtained by inspecting the ChatGPT desktop app’s interface and the resources it loads.**
-
-Pi Desktop is an independent community project with no official affiliation with OpenAI. The ChatGPT and OpenAI names, trademarks, and related assets belong to their respective rights holders. Public access to this repository does not grant permission to redistribute third-party assets. Check the applicable permissions before reusing or distributing those assets.

@@ -9,22 +9,35 @@
 
 <p align="center"><a href="README.md">English</a> · <strong>简体中文</strong></p>
 
-Pi Desktop 把 Pi 会话、项目文件、终端和任务看板放在同一个工作区。打开项目，让 Pi 修改代码，然后在右侧查看差异。遇到不明白的地方，选中回复中的一段话就能在侧聊里追问，不打断原来的任务。
+Pi Desktop 是兼容 Pi 插件体系的桌面编程工作区。你可以把已有会话放上任务看板，让 Pi 写代码、在内置浏览器里验证页面，再按你写的验收标准审核结果。
+
+## 下载桌面端 · [v0.1.0](https://github.com/bushm2092-del/pi-desktop/releases/tag/v0.1.0)
+
+| 系统 | x64 (Intel / AMD) | ARM64 |
+| --- | --- | --- |
+| macOS | [Intel · DMG](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-mac-x64.dmg) | [Apple Silicon · DMG](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-mac-arm64.dmg) |
+| Windows | [x64 · EXE](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-win-x64.exe) | [ARM64 · EXE](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-win-arm64.exe) |
+| Linux | [x86_64 · AppImage](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-linux-x86_64.AppImage) | [ARM64 · AppImage](https://github.com/bushm2092-del/pi-desktop/releases/download/v0.1.0/pi-desktop-0.1.0-linux-arm64.AppImage) |
+
+Mac 用户可在「关于本机」查看芯片：M 系列选 Apple Silicon。Linux 下载后需给 AppImage 添加执行权限。
+
+macOS 版采用临时签名，未经 Apple 公证；Windows 版未签名。可在发布页下载 `SHA256SUMS` 校验安装包。
+
+## 核心功能
+
+- **兼容 Pi 插件体系。** 沿用 Pi TUI 的配置、模型凭据、会话和已安装的扩展。在插件市场管理 Pi 包，也可以接入 Skills 和 MCP 服务。
+- **内置 Ego Lite 式浏览器自动化。** Pi 可以在独立的浏览器任务空间里打开页面、读取页面结构、点击、填写表单和截图。遇到登录等需要你操作的步骤，可以先接管页面，完成后再交给 Pi 继续。
+- **在任务看板上推进开发。** 新建任务或把已有会话加入看板。按项目筛选，在「待办」「进行中」「待确认」「已完成」「搁置」之间拖动卡片。打开卡片就能回到对应会话，查看工具调用和代码变更。
+- **按验收标准自动审核。** 指定审核模型，让独立的 Pi 会话检查对话、工具结果和项目文件。提供页面地址后还可以进行浏览器验收。选择「AI 仅建议」由你决定是否通过，或让 AI 自动通过低风险任务、发回修改，最多自动修正三轮。
+- **边写边验证。** 在对话旁打开代码差异、文件编辑器、终端和浏览器。选中回复中的一段话即可在侧聊里追问，也可以从历史消息创建分支，尝试另一种实现。
+
+## 演示
 
 [![从看板打开倒计时任务，查看 TypeScript 实现并确认通过](docs/media/pi-desktop.gif)](docs/media/pi-desktop.mp4?raw=true)
 
-**[观看高清演示（MP4）](docs/media/pi-desktop.mp4?raw=true)** · [工作区配置](docs/configuration.md) · [移动端配对](packages/mobile/README.md)
+**[观看高清演示（MP4）](docs/media/pi-desktop.mp4?raw=true)** · [工作区配置](docs/configuration.md)
 
 演示从「待确认」中的倒计时任务开始：打开会话查看格式化函数，对照验收标准检查边界示例，点击「通过」，任务就会移到「已完成」。视频录制自桌面端和 Web 端共用的界面，回答和审核建议由本地测试模型提供。
-
-## 可以用它做什么
-
-- **把会话变成任务。** 在看板上新建任务，或从会话菜单把已有对话加入看板。按项目筛选、搜索标题和摘要，拖动卡片调整顺序或切换状态。
-- **决定如何验收。** 可以自己审核，让独立的 Pi 会话给出建议，或让 AI 自动通过低风险任务、发回修改（最多三轮）。每个任务都能单独填写验收标准、选择审核模型。
-- **沿着不同思路探索。** 选中一段回复，在继承上下文的侧聊里追问；想尝试另一种实现时，从历史消息创建分支，保留原来的对话。
-- **边聊边验证。** 在右侧标签页预览和编辑文件、查看代码差异、打开终端运行命令。桌面端还可以用内嵌浏览器查看页面。
-- **沿用 Pi 环境。** 复用本机 Pi 的模型、凭据和会话历史，在设置中管理供应商、MCP 服务器、技能和插件。
-- **换设备接着做。** 在浏览器中打开 Web 端，或配置[中转服务](packages/relay/README.md)后用 Pi Mobile 扫码配对。项目和会话仍由运行 Pi 的主机管理。
 
 ## 从源码启动
 
@@ -56,5 +69,3 @@ Pi SDK 管理会话历史、模型和凭据。Pi Desktop 默认使用 `~/.pi/pi-
 ## 界面参考与资源来源
 
 Pi Desktop 参考了 ChatGPT 桌面软件的交互方式，包括会话侧栏、消息操作、输入框和右侧工作区。**项目中的部分静态文件和 SVG 图标通过检查 ChatGPT 桌面软件的界面及其加载的资源获得。**
-
-本项目由社区独立开发，与 OpenAI 没有官方关联。ChatGPT 和 OpenAI 的名称、商标及相关资源归各自权利人所有。仓库公开不代表第三方资源已获再分发许可。复用或分发相关资源前，请确认相应的使用权限。
