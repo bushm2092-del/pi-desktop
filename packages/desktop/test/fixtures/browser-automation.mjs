@@ -136,7 +136,7 @@ async function verify() {
         "active conversation and theme",
       );
     }
-    async function openPlugins(settingsLabel, pluginsLabel) {
+    async function openPlugins(settingsLabel, pluginsLabel, builtinsLabel) {
       await evaluate(`document.querySelector('button[aria-label="${settingsLabel}"]').click()`);
       await until(() => evaluate(`(() => {
         const section = [...document.querySelectorAll('nav[aria-label="${settingsLabel}"] button')]
@@ -144,6 +144,12 @@ async function verify() {
         section?.click();
         return Boolean(section);
       })()`), pluginsLabel);
+      await until(() => evaluate(`(() => {
+        const tab = [...document.querySelectorAll('[role="tab"]')]
+          .find(item => item.textContent.trim() === ${JSON.stringify(builtinsLabel)});
+        tab?.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+        return Boolean(tab);
+      })()`), builtinsLabel);
     }
     const checkedSwitch = (label, checked) => `button[role="switch"][aria-label="${label}"][aria-checked="${checked}"]:enabled`;
     const waitSwitch = (label, checked) => until(
@@ -336,7 +342,7 @@ async function verify() {
     assert.equal(await chatWidth(), 0, "viewing a session-sourced page stays in the browser workspace");
     assert.equal((await rpc("workspace.get", {})).activeThreadId, projectThread.id, "browsing never changes the active chat");
     await evaluate(`document.querySelector('button[aria-label="Close browser workspace"]').click()`);
-    await openPlugins("Settings", "Plugins");
+    await openPlugins("Settings", "Plugins", "Built-in capabilities");
     await waitSwitch("CodeMode", true);
     await toggleSwitch("Browser automation", false);
     assert.equal((await rpc("settings.get", {})).browserAutomationEnabled, false);
@@ -393,7 +399,7 @@ async function verify() {
     assert.ok(Array.isArray(JSON.parse(direct.output)));
     assert.ok(browserToolNames(direct.request).includes("browser_list_spaces"));
     assert.ok(!direct.request.tools.some(({ function: tool }) => tool.name === "codemode"));
-    await openPlugins("设置", "插件");
+    await openPlugins("设置", "插件", "内置能力");
     await waitSwitch("浏览器自动化", true);
     await toggleSwitch("CodeMode", true);
     assert.equal((await rpc("settings.get", {})).codeModeEnabled, true);
