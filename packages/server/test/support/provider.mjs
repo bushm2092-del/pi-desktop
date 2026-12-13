@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 export const fixtureModel = { provider: "pi-test-provider", id: "fixture-chat" };
 
-export async function startProvider(agentDir, selectTool, usage) {
+export async function startProvider(agentDir, selectTool, usage, reply) {
   const requests = [];
   const { promise: writeArgumentsReady, resolve: finishWriteArguments } = Promise.withResolvers();
   const endpoint = createServer(async (request, response) => {
@@ -111,6 +111,14 @@ export async function startProvider(agentDir, selectTool, usage) {
         role: "assistant",
         reasoning_details: [{ type: "reasoning.encrypted", data: "opaque-reasoning-fixture" }],
       });
+      chunk({}, "stop");
+      response.end("data: [DONE]\n\n");
+      return;
+    }
+
+    const custom = await reply?.(text, body);
+    if (custom !== undefined) {
+      chunk({ role: "assistant", content: custom });
       chunk({}, "stop");
       response.end("data: [DONE]\n\n");
       return;
